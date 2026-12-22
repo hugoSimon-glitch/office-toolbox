@@ -31,6 +31,32 @@
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--log`，必須）
+- 審批紀錄表，欄位：Document、Amount、Step、Approver、Date，可加 Creator、Action
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Document | 必填 | - |
+| Amount | 必填 | 金額 |
+| Step | 必填 | - |
+| Approver | 必填 | - |
+| Date | 必填 | 日期 |
+| Creator | 可選 | - |
+| Action | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--limits`，必須）
+- 額度表，欄位：Approver、Limit（留空代表冇上限），可加 Level
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Approver | 必填 | - |
+| Limit | 必填 | - |
+| Level | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Document=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

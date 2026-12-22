@@ -32,6 +32,41 @@
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Cause（原因），可加 Severity、Module、Created、Closed
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Cause | 必填 | - |
+| Severity | 可選 | 嚴重程度 |
+| Module | 可選 | 模組、功能模組 |
+| Created | 可選 | 開單日期、Created Date |
+| Closed | 可選 | 關閉日期、Closed Date |
+
+**2. 第一張工作表（名稱任意）**（參數 `--delays`，可選）
+- 延誤表，欄位：Task、Planned、Actual，可加 Reason
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Task | 必填 | - |
+| Planned | 必填 | - |
+| Actual | 必填 | 實際結果、Actual Result |
+| Reason | 可選 | - |
+
+**3. 第一張工作表（名稱任意）**（參數 `--survey`，可選）
+- 問卷表，欄位：Module、Score，可加 Comment
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Module | 必填 | 模組、功能模組 |
+| Score | 必填 | - |
+| Comment | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

@@ -30,6 +30,22 @@
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--rounds`，必須）
+- 各輪結果表，欄位：Round、Table、Rows、Errors，可加 Expected Rows、Difference
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Round | 必填 | 輪次、Cycle |
+| Table | 必填 | - |
+| Rows | 必填 | - |
+| Errors | 必填 | - |
+| Expected Rows | 可選 | - |
+| Difference | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Round=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

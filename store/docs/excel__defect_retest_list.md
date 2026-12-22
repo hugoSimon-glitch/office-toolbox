@@ -33,6 +33,33 @@
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Version、Status、Severity，可加 Case ID、Title
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Version | 必填 | 版本 |
+| Status | 必填 | 狀態 |
+| Severity | 必填 | 嚴重程度 |
+| Case ID | 可選 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Title | 可選 | 標題、名稱、Summary |
+
+**2. 第一張工作表（名稱任意）**（參數 `--cases`，可選）
+- 個案表，欄位：Case ID，可加 Tester、Title、Module、Hours
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Tester | 可選 | 測試員、Tested By |
+| Title | 可選 | 標題、名稱、Summary |
+| Module | 可選 | 模組、功能模組 |
+| Hours | 可選 | 時數、工時 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

@@ -34,6 +34,30 @@
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Severity、Status、Created，可加 Closed、Owner、Title
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Severity | 必填 | 嚴重程度 |
+| Status | 必填 | 狀態 |
+| Created | 必填 | 開單日期、Created Date |
+| Closed | 可選 | 關閉日期、Closed Date |
+| Owner | 可選 | 負責人、Assignee |
+| Title | 可選 | 標題、名稱、Summary |
+
+**2. 第一張工作表（名稱任意）**（參數 `--holidays`，可選）
+- 公眾假期表，欄位：Date
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Date | 必填 | 日期 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

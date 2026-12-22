@@ -2,6 +2,7 @@
 
 > 每次由 Antigravity 或 Claude 完成重要改動，於最頂加 1-2 行，方便下一個 AI 快速接手。
 
+- **2026-12-22** [Claude] 全部 537 個工具（275 Python + 262 VBA）補回「要準備嘅工作表 + 欄位對照」：資料喺 `tool_specs.json`，`tool_specs.py` 供介面（卡片、執行 / 預覽視窗）同說明文件使用；`tests/check_tool_specs.py` 會檢查有冇漏。以後新工具必須加規格（見 `CLAUDE.md`）。
 - **2026-12-22** [Claude] 300 個 `n300_*` 點子全部開發完成並標 Done：150 個 `store/**/*.py`（Store 共 275）、150 個 `vba_store/store/**/mod_*.bas`（共 262），用假資料測試；`store/DOCS.md` 已更新，舊版 `vba_store/INDEX.md`、`data/catalog.js` 未更新。`app.py` 修正：標明「必填」嘅 `--log` / `--history` 當輸入檔處理。
 - **2026-12-22** [Claude] 建議頁新增 300 個未開發點子（Python 150 + VBA 150，其中 240 個 UAT；ID `n300_py_001`–`150`、`n300_vba_001`–`150`），`topic` 欄記主題；頁面加搜尋框同主題篩選。寫工具時用 `(covers <ID>)` / `@Covers:`，批量匯入會自動標 Done。
 - **2026-12-22** [Claude] `start.bat` 加「揀 Python」選單：上次用、搵已安裝、搜尋 Portable（本資料夾 / 上一層 / Desktop / Documents / 各磁碟兩層）、輸入或拖入 `python.exe`；記錄於 `python_choice.txt`。換 Python 會重建 `.venv`；建唔到 venv（例如 embeddable）就直接用嗰個 Python 裝套件（`.direct_python.txt`）。`app.py` 經 `runpy` 啟動。`--setup-only` 唔會顯示選單。

@@ -31,6 +31,33 @@
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--master`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Round | 必填 | 輪次、Cycle |
+| Result | 必填 | 結果、測試結果 |
+| Tester | 可選 | 測試員、Tested By |
+| Actual | 可選 | 實際結果、Actual Result |
+| Date | 可選 | 日期 |
+
+**2. 每個檔案嘅第一張工作表（名稱任意）**（參數 `--folder`，必須）
+- 測試員交回嘅結果檔資料夾
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Round | 必填 | 輪次、Cycle |
+| Result | 必填 | 結果、測試結果 |
+| Tester | 可選 | 測試員、Tested By |
+| Actual | 可選 | 實際結果、Actual Result |
+| Date | 可選 | 日期 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

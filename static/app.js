@@ -423,6 +423,37 @@ async function openHistoryItem(idx) {
 
 // ---------- Store ----------
 
+// 要準備嘅工作表同欄位對照（資料：tool_specs.json）
+function sheetSpecHtml(io) {
+  const spec = io && io.sheet_spec;
+  if (!spec) {
+    return `<div class="spec-block"><strong>📋 要準備嘅工作表：</strong>${escapeHtml(io.input_summary)} <span class="tag">自動估計，未核對</span></div>`;
+  }
+  const items = spec.sheets.map((s, i) => {
+    if (s.kind === "none") return `<div>${escapeHtml(s.note || "唔使準備工作表")}</div>`;
+    const need = s.auto ? "自動建立" : s.need === "optional" ? "可選" : s.need === "either" ? "同其他來源揀一樣" : "必須";
+    const hasOther = (s.fields || []).some((f) => f.option || (f.aliases || []).length);
+    const rows = (s.fields || [])
+      .map((f) => {
+        const other = f.option
+          ? `<code>${escapeHtml(f.option)}</code> 可以改`
+          : escapeHtml((f.aliases || []).join("、")) || "—";
+        return `<tr><td>${f.col ? `<strong>${escapeHtml(f.col)} 欄</strong> ` : ""}${escapeHtml(f.name)}</td><td>${f.required ? "必填" : s.auto ? "標題已建立" : "可選"}</td>${hasOther ? `<td>${other}</td>` : ""}</tr>`;
+      })
+      .join("");
+    return (
+      `<div class="spec-sheet"><div><strong>${i + 1}. ${escapeHtml(s.sheet)}</strong>` +
+      `${s.param ? ` <code>${escapeHtml(s.param)}</code>` : ""} <span class="tag">${need}</span></div>` +
+      `${s.note ? `<div class="spec-note">${escapeHtml(s.note)}</div>` : ""}` +
+      `${rows ? `<div class="spec-scroll"><table class="spec-table"><thead><tr><th>欄位</th><th>必填？</th>${hasOther ? "<th>亦認得 / 改欄名參數</th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div>` : ""}</div>`
+    );
+  });
+  return (
+    `<div class="spec-block"><strong>📋 要準備嘅工作表同欄位對照</strong>${items.join("")}` +
+    `${spec.remap ? `<div>🔁 ${escapeHtml(spec.remap)}</div>` : ""}</div>`
+  );
+}
+
 function storeCard(t) {
   const pinned = (_favorites.py || []).includes(t.id);
   return `
@@ -433,7 +464,7 @@ function storeCard(t) {
     </div>
     <h3 class="tool-title">${escapeHtml(t.title)}</h3>
     <p class="tool-desc">${escapeHtml(t.description)}</p>
-    ${t.io_spec ? `<div class="history-sub" style="background:#f8fafc;padding:4px 8px;border-radius:6px;border:1px solid #e2e8f0;">📥 ${escapeHtml(t.io_spec.input_summary)}</div>` : ""}
+    ${t.io_spec ? `<div class="spec-card">📥 ${escapeHtml(t.io_spec.input_summary)}</div>` : ""}
     <div class="tag-row">
       ${(t.tags || []).map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}
     </div>
@@ -605,12 +636,13 @@ async function openToolModal(toolId) {
     const io = currentTool.io_spec;
     ioBox.innerHTML =
       `<div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">` +
-      `<div><strong>📥 輸入來源（<span id="mt-active-in-dir"><code>workspace/data_in/</code></span>）：</strong>${escapeHtml(io.input_summary)}</div>` +
+      `<div><strong>📥 輸入來源（<span id="mt-active-in-dir"><code>workspace/data_in/</code></span>）</strong></div>` +
       `<div class="btn-row">` +
       `<button type="button" class="btn btn-sm btn-ghost" onclick="pickCustomDataInFolder()">📁 選擇其他資料夾</button>` +
       `<label class="btn btn-sm btn-primary upload-label" style="margin:0;">📤 選擇 / 上傳檔案<input type="file" multiple hidden onchange="uploadFromToolModal(this.files); this.value='';" /></label>` +
       `</div>` +
       `</div>` +
+      sheetSpecHtml(io) +
       `<div><strong>📤 預期輸出結果：</strong>${escapeHtml(io.output_summary)}</div>` +
       `<div id="mt-data-in-chips" class="tag-row" style="margin-top:4px;align-items:center;"></div>` +
       `<datalist id="mt-data-in-datalist"></datalist>`;
@@ -1482,7 +1514,7 @@ async function loadVbaStore() {
         </div>
         <h3 class="tool-title">${escapeHtml(m.title)}</h3>
         <p class="tool-desc">${escapeHtml(m.summary || m.filename)}</p>
-        ${m.io_spec ? `<div class="history-sub" style="background:#f8fafc;padding:4px 8px;border-radius:6px;border:1px solid #e2e8f0;">📥 ${escapeHtml(m.io_spec.input_summary)}</div>` : ""}
+        ${m.io_spec ? `<div class="spec-card">📥 ${escapeHtml(m.io_spec.input_summary)}</div>` : ""}
         <div class="tag-row">
           ${(m.tags || []).map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}
         </div>
@@ -1536,7 +1568,7 @@ async function openVbaModal(modId) {
   const mvIoBox = document.getElementById("mv-io-box");
   if (mvIoBox && m.io_spec) {
     mvIoBox.innerHTML =
-      `<div><strong>📥 需要準備：</strong>${escapeHtml(m.io_spec.input_summary)}</div>` +
+      sheetSpecHtml(m.io_spec) +
       `<div><strong>📤 預期輸出：</strong>${escapeHtml(m.io_spec.output_summary)}</div>`;
   }
   document.getElementById("mv-code").textContent = m.code || "";

@@ -7,6 +7,7 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+import tool_specs
 from json_store import read_json
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -120,7 +121,7 @@ def check_vba_quality(code: str) -> dict:
     return {"score": score, "total": len(checks), "checks": checks}
 
 
-def extract_vba_io_spec(code: str, summary: str = "") -> dict:
+def extract_vba_io_spec(code: str, summary: str = "", stem: str = "") -> dict:
     """自動推斷 VBA 模組需要準備嘅工作表、檔案類型同預期輸出。"""
     src = code or ""
     sheets = []
@@ -159,7 +160,12 @@ def extract_vba_io_spec(code: str, summary: str = "") -> dict:
     else:
         out_summary = "直接更新工作表或彈出結果視窗"
 
+    spec = tool_specs.get_spec("vba", stem) if stem else None
+    if spec:
+        in_summary = tool_specs.summary(spec)
+
     return {
+        "sheet_spec": spec,
         "input_sheets": sheets[:6],
         "file_types": file_types[:4],
         "input_summary": in_summary,
@@ -198,7 +204,7 @@ def list_vba_modules(category: str = "", q: str = "") -> list[dict]:
             "line_count": len(code.splitlines()),
             "has_doc": doc_path.exists(),
             "quality_score": f"{quality['score']}/{quality['total']}",
-            "io_spec": extract_vba_io_spec(code, meta["summary"]),
+            "io_spec": extract_vba_io_spec(code, meta["summary"], p.stem),
         }
         # "word" 唔係資料夾分類，而係按適用軟件篩選
         if category == "word":
@@ -248,7 +254,7 @@ def get_vba_module(mod_id: str) -> dict | None:
                 "code": code,
                 "doc_md": doc_md,
                 "quality": check_vba_quality(code),
-                "io_spec": extract_vba_io_spec(code, meta["summary"]),
+                "io_spec": extract_vba_io_spec(code, meta["summary"], p.stem),
             }
     return None
 
@@ -319,6 +325,8 @@ def render_vba_md(mod: dict) -> str:
     lines.append("## 準備資料與輸出")
     lines.append(f"- **需要準備**：{io.get('input_summary', '目前工作表')}")
     lines.append(f"- **預期輸出**：{io.get('output_summary', '直接更新工作表')}")
+    if io.get("sheet_spec"):
+        lines.extend(["", tool_specs.to_markdown(io["sheet_spec"]).rstrip()])
     if mod.get("comment_doc"):
         lines.extend(["", "```text", mod["comment_doc"], "```"])
     lines.append("")

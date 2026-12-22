@@ -35,6 +35,26 @@
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--file`，必須）
+- CSV 介面檔；欄名同次序要跟規格表
+
+**2. 第一張工作表（名稱任意）**（參數 `--spec`，必須）
+- 規格表，欄位：Field、Type（text / number / date），可加 Required、MaxLen、Values、Format、Unique
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Field | 必填 | - |
+| Type | 必填 | 類型 |
+| Required | 可選 | - |
+| MaxLen | 可選 | - |
+| Values | 可選 | - |
+| Format | 可選 | - |
+| Unique | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Field=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

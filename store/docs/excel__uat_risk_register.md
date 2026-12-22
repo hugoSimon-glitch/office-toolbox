@@ -32,6 +32,25 @@
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--register`，必須）
+- 風險問題表，欄位：ID、Description、Impact、Likelihood（1 至 5），可加 Owner、Due Date、Status、Updated、Type
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | 編號、Req ID、需求編號、Requirement ID |
+| Description | 必填 | 描述、內容、說明 |
+| Impact | 必填 | - |
+| Likelihood | 必填 | - |
+| Owner | 可選 | 負責人、Assignee |
+| Due Date | 可選 | 到期日 |
+| Status | 可選 | 狀態 |
+| Updated | 可選 | - |
+| Type | 可選 | 類型 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

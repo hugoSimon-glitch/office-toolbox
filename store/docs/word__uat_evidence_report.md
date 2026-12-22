@@ -32,6 +32,25 @@
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- 證據資料夾，每個個案一個子資料夾，名稱＝Case ID
+
+**2. 第一張工作表（名稱任意）**（參數 `--cases`，可選）
+- 個案表，欄位：Case ID，可加 Title、Tester、Result、Actual、Expected
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Title | 可選 | 標題、名稱、Summary |
+| Tester | 可選 | 測試員、Tested By |
+| Result | 可選 | 結果、測試結果 |
+| Actual | 可選 | 實際結果、Actual Result |
+| Expected | 可選 | 預期結果、Expected Result |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

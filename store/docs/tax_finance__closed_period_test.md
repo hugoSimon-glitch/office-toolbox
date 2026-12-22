@@ -31,6 +31,32 @@
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--txns`，必須）
+- 入帳紀錄表，欄位：Document、Posting Date（會計日期）、Created（實際入帳時間），可加 Company、User、Module
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Document | 必填 | - |
+| Posting Date | 必填 | - |
+| Created | 必填 | 開單日期、Created Date |
+| Company | 可選 | 公司 |
+| User | 可選 | 用戶、使用者 |
+| Module | 可選 | 模組、功能模組 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--periods`，必須）
+- 期間狀態表，欄位：Period（例如 2026-01）、Closed（關閉時間，未關就留空），可加 Reopened、Company
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Period | 必填 | - |
+| Closed | 必填 | 關閉日期、Closed Date |
+| Reopened | 可選 | - |
+| Company | 可選 | 公司 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Document=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

@@ -8,6 +8,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import tool_specs
 from json_store import read_json
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -275,6 +276,10 @@ def render_script_md(info: dict, include_title_heading: bool = True) -> str:
         lines.append(f"- {act}")
     lines.append("")
 
+    spec = tool_specs.get_spec("py", Path(info["path"]).stem) if info["path"].startswith("store/") else None
+    if spec:
+        lines.append(tool_specs.to_markdown(spec))
+
     lines.append("## 輸入與輸出")
     if info["io_inputs"]:
         lines.append("**讀取 / 輸入來源**：")
@@ -487,7 +492,13 @@ def extract_py_io_spec(code: str, meta: dict | None = None) -> dict:
     else:
         summary = "無須輸入檔（直接填參數）"
 
+    rel = str(meta.get("path", "")).replace("\\", "/")
+    spec = tool_specs.get_spec("py", Path(rel).stem) if rel.startswith("store/") else None
+    if spec:
+        summary = tool_specs.summary(spec)
+
     return {
+        "sheet_spec": spec,
         "needs_file": needs_data_in,
         "input_files": input_names,
         "file_types": exts[:4],

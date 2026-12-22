@@ -1,6 +1,6 @@
 # Office Toolbox — 工具庫自動說明文件（中文版）
 
-> 自動產生時間：`2026-12-22 12:53` · 共掃描 **275** 個 Python 工具 · 語法正常 **275/275** · 檢查提示 **30** 項
+> 自動產生時間：`2026-12-22 14:59` · 共掃描 **275** 個 Python 工具 · 語法正常 **275/275** · 檢查提示 **30** 項
 
 ## 工具總覽表
 
@@ -303,6 +303,11 @@
 - 讀取外部檔案或 `data_in/` 資料
 - 複製 / 歸檔檔案
 
+## 要準備嘅工作表同欄位對照
+
+**1. 每個檔案嘅第一張工作表（名稱任意）**（必須）
+- 處理成個 workspace/data_in，任何檔案，欄位不限
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - 環境變數 `PYSTORE_DATA_IN`（`workspace/data_in/`）
@@ -346,6 +351,10 @@ python store/automation/auto_archive_files.py --mode <值>
 
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
+
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，自動讀 store/ 入面嘅腳本
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -399,6 +408,32 @@ python store/automation/auto_doc_generator.py
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--uat`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Key | 必填 | - |
+| Value | 必填 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--prod`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Key | 必填 | - |
+| Value | 必填 | - |
+
+**3. 第一張工作表（名稱任意）**（參數 `--approved`，可選）
+- 已批准差異表，欄位：Key，可加 Reason（Key 可以用 *）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Key | 必填 | - |
+| Reason | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Key=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -477,6 +512,22 @@ python store/automation/config_env_compare.py --uat <值> --prod <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--file`，必須）
+- 只收 CSV；Repeat＝monthly / quarterly / yearly；可以用 --make-sample 產生範本
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Client | 必填 | - |
+| Task | 必填 | - |
+| Due | 必填 | - |
+| Repeat | 可選 | - |
+| Owner | 可選 | - |
+| Done | 可選 | - |
+
+**唔同名點算**：欄名唔同：將標題改成一樣；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `open()` 讀取檔案
@@ -540,6 +591,11 @@ python store/automation/deadline_reminder.py --file <值> --days <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- EML 電郵檔資料夾
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -613,6 +669,11 @@ python store/automation/eml_extract_attachments.py --folder <值> --types <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- EML 電郵檔資料夾
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `open()` 讀取檔案
@@ -683,6 +744,11 @@ python store/automation/eml_index.py --folder <值> --word <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- 任何檔案資料夾
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `open()` 讀取檔案
@@ -752,6 +818,23 @@ python store/automation/find_duplicate_files.py --folder <值> --min-kb <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- 任何檔案資料夾
+
+**2. Snapshot**（參數 `--old`，可選）
+- 上次由呢個工具產生嘅紀錄檔
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| 檔案 | 必填 | - |
+| 大小 | 必填 | - |
+| 修改時間 | 必填 | - |
+| 雜湊值 | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 檔案=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -829,6 +912,26 @@ python store/automation/folder_snapshot.py --folder <值> --old <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--file`，必須）
+- CSV 介面檔；欄名同次序要跟規格表
+
+**2. 第一張工作表（名稱任意）**（參數 `--spec`，必須）
+- 規格表，欄位：Field、Type（text / number / date），可加 Required、MaxLen、Values、Format、Unique
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Field | 必填 | - |
+| Type | 必填 | 類型 |
+| Required | 可選 | - |
+| MaxLen | 可選 | - |
+| Values | 可選 | - |
+| Format | 可選 | - |
+| Unique | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Field=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -908,6 +1011,30 @@ python store/automation/iface_csv_check.py --file <值> --spec <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--txns`，必須）
+- 重送後目標系統交易表，欄位：Document、Reference、Amount，可加 Party、Date、Created
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Document | 必填 | - |
+| Reference | 必填 | - |
+| Amount | 必填 | 金額 |
+| Party | 可選 | - |
+| Date | 可選 | 日期 |
+| Created | 可選 | 開單日期、Created Date |
+
+**2. 第一張工作表（名稱任意）**（參數 `--source`，可選）
+- 來源檔，欄位：Reference、Amount（用嚟確認冇漏）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Reference | 必填 | - |
+| Amount | 必填 | 金額 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Document=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -989,6 +1116,26 @@ python store/automation/iface_duplicate_post.py --txns <值> --source <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--file`，必須）
+- 固定長度文字檔；欄位位置由規格表決定
+
+**2. 第一張工作表（名稱任意）**（參數 `--spec`，必須）
+- 規格表，欄位：Field、Start、Length、Type（text / number / date），可加 Required、Format（例如 yyyymmdd）、Values
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Field | 必填 | - |
+| Start | 必填 | - |
+| Length | 必填 | - |
+| Type | 必填 | 類型 |
+| Required | 可選 | - |
+| Format | 可選 | - |
+| Values | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Field=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -1069,6 +1216,28 @@ python store/automation/iface_fixed_width.py --file <值> --spec <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--sent`，必須）
+- 來源傳送紀錄，欄位：Message ID、Time，可加 Type
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Message ID | 必填 | - |
+| Time | 必填 | - |
+| Type | 可選 | 類型 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--received`，必須）
+- 目標接收紀錄，欄位：Message ID、Time，可加 Status
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Message ID | 必填 | - |
+| Time | 必填 | - |
+| Status | 可選 | 狀態 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Message ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -1144,6 +1313,14 @@ python store/automation/iface_send_receive.py --sent <值> --received <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- XML 檔資料夾
+
+**2. 唔係工作表**（參數 `--xsd`，必須）
+- XSD 規格檔
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -1215,6 +1392,11 @@ python store/automation/iface_xml_xsd.py --folder <值> --xsd <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- 任何檔案資料夾
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -1284,6 +1466,18 @@ python store/automation/path_name_check.py --folder <值> --target <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--data`，必須）
+- 清單，欄位：Code，可加 Label
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Code | 必填 | - |
+| Label | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Code=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -1362,6 +1556,27 @@ python store/automation/qr_label_sheet.py --data <值> --cols <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--log`，必須）
+- 執行時間表，欄位：Report、Round、Seconds
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Report | 必填 | - |
+| Round | 必填 | 輪次、Cycle |
+| Seconds | 必填 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--targets`，可選）
+- 目標表，欄位：Report、Target（秒）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Report | 必填 | - |
+| Target | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Report=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -1438,6 +1653,11 @@ python store/automation/report_timing.py --log <值> --targets <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- 任何資料夾；Excel 會掃描全部工作表，欄位不限
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -1513,6 +1733,22 @@ python store/automation/sensitive_scan.py --folder <值> --allow <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 - 處理 PDF 單據或月結單
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--modules`，必須）
+- 模組表，欄位：Module，可加 Department、Version（預期版本）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Module | 必填 | 模組、功能模組 |
+| Department | 可選 | 部門 |
+| Version | 可選 | 版本 |
+
+**2. 唔係工作表**（參數 `--folder`，必須）
+- 簽收文件資料夾（docx / pdf），檔名要包括模組名稱
+
+**唔同名點算**：欄名唔同：填 --map，例如 Module=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -1592,6 +1828,21 @@ python store/automation/signoff_docs_check.py --modules <值> --folder <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- UAT 文件資料夾
+
+**2. 第一張工作表（名稱任意）**（參數 `--required`，可選）
+- 必備文件表，欄位：Type、Module
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Type | 必填 | 類型 |
+| Module | 必填 | 模組、功能模組 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Type=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -1665,6 +1916,19 @@ python store/automation/uat_doc_naming.py --folder <值> --pattern <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 個案表，欄位：Case ID，可加 Module、Title
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Module | 可選 | 模組、功能模組 |
+| Title | 可選 | 標題、名稱、Summary |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -1732,6 +1996,23 @@ python store/automation/uat_evidence_folders.py --cases <值> --round <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 個案表，欄位：Case ID、Result，可加 Date（執行日期）、Tester
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Result | 必填 | 結果、測試結果 |
+| Date | 可選 | 日期 |
+| Tester | 可選 | 測試員、Tested By |
+
+**2. 唔係工作表**（參數 `--folder`，必須）
+- 證據資料夾，每個個案一個子資料夾，名稱＝Case ID
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -1807,6 +2088,21 @@ python store/automation/uat_evidence_gaps.py --cases <值> --folder <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- 證據資料夾
+
+**2. Files**（參數 `--old`，可選）
+- 上次由呢個工具產生嘅清單
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| 檔案 | 必填 | - |
+| SHA-256 | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 檔案=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `open()` 讀取檔案
@@ -1880,6 +2176,11 @@ python store/automation/uat_evidence_hash.py --folder <值> --old <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- 證據資料夾，第一層子資料夾＝模組
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -1948,6 +2249,14 @@ python store/automation/uat_evidence_zip.py --folder <值> --max-mb <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--before`，必須）
+- 修改前截圖
+
+**2. 唔係工作表**（參數 `--after`，必須）
+- 修改後截圖
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -2013,6 +2322,24 @@ python store/automation/uat_image_diff.py --before <值> --after <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- 截圖資料夾
+
+**2. 第一張工作表（名稱任意）**（參數 `--boxes`，必須）
+- 遮蓋區域表，欄位：Left、Top、Width、Height，可加 File（留空代表全部圖片，可用 *）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Left | 必填 | - |
+| Top | 必填 | - |
+| Width | 必填 | - |
+| Height | 必填 | - |
+| File | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Left=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -2086,6 +2413,23 @@ python store/automation/uat_redact_screenshots.py --folder <值> --boxes <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- 截圖資料夾
+
+**2. 第一張工作表（名稱任意）**（參數 `--log`，必須）
+- 執行紀錄表，欄位：Case ID、Start，可加 End、Step
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Start | 必填 | - |
+| End | 可選 | - |
+| Step | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -2163,6 +2507,20 @@ python store/automation/uat_rename_screenshots.py --folder <值> --log <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 每個檔案嘅第一張工作表（名稱任意）**（參數 `--folder`，必須）
+- 匯入檔資料夾；冇呢個金額欄嘅檔案只計列數
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Amount | 可選 | `--amount-col` |
+
+**2. 唔係工作表**（參數 `--check`，可選）
+- 之前由呢個工具產生嘅 ZIP
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -2232,6 +2590,11 @@ python store/automation/uat_reset_pack.py --folder <值> --name <值>
 **自動推斷主要動作**：
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- ZIP 檔資料夾
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -2304,6 +2667,31 @@ python store/automation/zip_content_search.py --folder <值> --word <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--audit`，必須）
+- 審計紀錄表，欄位：User、Time、Document、Old、New，可加 Field、Action
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| User | 必填 | 用戶、使用者 |
+| Time | 必填 | - |
+| Document | 必填 | - |
+| Old | 必填 | - |
+| New | 必填 | - |
+| Field | 可選 | - |
+| Action | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--txns`，可選）
+- 改動過嘅交易表，欄位：Document，可加 User（用嚟搵漏記）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Document | 必填 | - |
+| User | 可選 | 用戶、使用者 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 User=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -2382,6 +2770,11 @@ python store/database/audit_trail_check.py --audit <值> --txns <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--csv`，必須）
+- 大型 CSV，第 1 列係標題，欄位不限；欄名會變成資料庫欄名
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -2452,6 +2845,14 @@ python store/database/big_csv_to_sqlite.py --csv <值> --db <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--input`，同其他來源揀一樣）
+- 任何表格，欄位不限
+
+**2. 唔係工作表**（參數 `--db`，同其他來源揀一樣）
+- 改用資料庫時：SQLite 檔，資料表用 --table 指定
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -2520,6 +2921,20 @@ python store/database/data_quality_audit.py --input <值> --sheet <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--input`，必須）
+- ERP 匯出檔；其他欄名要同資料表一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --key 填嘅欄名） | 必填 | `--key` |
+
+**2. 唔係工作表**（參數 `--db`，必須）
+- SQLite 資料庫；資料表用 --table 指定
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -2585,6 +3000,11 @@ python store/database/erp_upsert_sync.py --db <值> --table <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- Excel / CSV 資料夾；每張工作表會變成一個資料表，欄位不限
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -2657,6 +3077,10 @@ python store/database/excel_to_sqlite.py --folder <值> --db <值>
 
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
+
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填參數就得
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -2743,6 +3167,17 @@ python store/database/fake_test_data.py --db <值> --customers <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--rules`，必須）
+- JSON 對照規則檔，列明每種檔案嘅「來源欄名 → 資料庫欄名」
+
+**2. 每個檔案嘅第一張工作表（名稱任意）**（參數 `--folder`，必須）
+- Excel / CSV 資料夾；欄名由規則檔嘅 map 決定
+
+**3. 唔係工作表**（參數 `--db`，必須）
+- SQLite 資料庫
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -2813,6 +3248,21 @@ python store/database/mapping_rules_import.py --rules <值> --folder <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--file`，同其他來源揀一樣）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --id-col 填嘅欄名） | 必填 | `--id-col` |
+| （你用 --name-col 填嘅欄名） | 必填 | `--name-col` |
+| （你用 --phone-col 填嘅欄名） | 可選 | `--phone-col` |
+
+**2. 唔係工作表**（參數 `--db`，同其他來源揀一樣）
+- 改用資料庫時：SQLite 檔，資料表用 --table 指定，欄位同上
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -2887,6 +3337,14 @@ python store/database/master_fuzzy_dedupe.py --db <值> --table <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--old`，必須）
+- 每張工作表＝一個資料表；工作表名自由，但新舊要一樣；數字欄會自動計總數
+
+**2. 全部工作表（名稱任意）**（參數 `--new`，必須）
+- 工作表名同欄名要同舊系統檔一樣
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -2963,6 +3421,24 @@ python store/database/mig_control_totals.py --old <值> --new <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--old`，必須）
+- 日期欄可以用 --cols 指定，留空自動搵
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | `--id` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--new`，必須）
+- 欄名要同舊系統表一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | `--id` |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -3046,6 +3522,32 @@ python store/database/mig_date_swap.py --old <值> --new <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--base`，必須）
+- 其他欄逐欄比較
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | `--id` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--final`，必須）
+- 欄名要同 base 一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | `--id` |
+
+**3. 第一張工作表（名稱任意）**（參數 `--delta`，必須）
+- Action 填 I / U / D；其他欄名要同 base 一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | `--id` |
+| Action | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Action=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -3127,6 +3629,28 @@ python store/database/mig_delta_check.py --base <值> --final <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--headers`，必須）
+- 單頭表，欄位：Document、Amount，可加 Lines（預期明細列數）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Document | 必填 | - |
+| Amount | 必填 | 金額 |
+| Lines | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--lines`，必須）
+- 明細表，欄位：Document、Amount，可加 Line
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Document | 必填 | - |
+| Amount | 必填 | 金額 |
+| Line | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Document=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -3210,6 +3734,32 @@ python store/database/mig_header_lines.py --headers <值> --lines <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--old`，必須）
+- 其他欄逐欄比較
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | `--id` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--new`，必須）
+- 欄名要同舊系統表一樣；唔同就用欄位對照表或者 --map
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | `--id` |
+
+**3. 第一張工作表（名稱任意）**（參數 `--xref`，可選）
+- 編號對照表，欄位：Old ID、New ID（編號冇改就留空）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Old ID | 必填 | - |
+| New ID | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Old ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -3291,6 +3841,21 @@ python store/database/mig_master_compare.py --old <值> --new <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 每個檔案嘅第一張工作表（名稱任意）**（參數 `--folder`，必須）
+- 拒絕檔資料夾；冇 Reason 欄嘅檔案會略過
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Reason | 必填 | - |
+| Table | 可選 | - |
+| Field | 可選 | - |
+| ID | 可選 | 編號、Req ID、需求編號、Requirement ID |
+| Value | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Reason=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -3360,6 +3925,22 @@ python store/database/mig_reject_summary.py --folder <值> --map <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--rounds`，必須）
+- 各輪結果表，欄位：Round、Table、Rows、Errors，可加 Expected Rows、Difference
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Round | 必填 | 輪次、Cycle |
+| Table | 必填 | - |
+| Rows | 必填 | - |
+| Errors | 必填 | - |
+| Expected Rows | 可選 | - |
+| Difference | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Round=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -3439,6 +4020,26 @@ python store/database/mig_round_compare.py --rounds <值> --map <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--old`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | `--id` |
+| Amount | 可選 | `--amount-col` |
+| （你用 --type-col 填嘅欄名） | 可選 | `--type-col` |
+| （你用 --status-col 填嘅欄名） | 可選 | `--status-col` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--new`，必須）
+- 欄名要同舊系統表一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | `--id` |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -3527,6 +4128,24 @@ python store/database/mig_sample_sheet.py --old <值> --new <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--old`，必須）
+- 文字欄可以用 --cols 指定，留空檢查全部共同欄
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | `--id` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--new`，必須）
+- 欄名要同舊系統表一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | `--id` |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -3609,6 +4228,32 @@ python store/database/mig_truncation.py --old <值> --new <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--xref`，必須）
+- 對照表，欄位：Old ID、New ID
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Old ID | 必填 | - |
+| New ID | 必填 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--old`，可選）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | 編號、Req ID、需求編號、Requirement ID |
+| Status | 可選 | 狀態 |
+
+**3. 第一張工作表（名稱任意）**（參數 `--new`，可選）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | 編號、Req ID、需求編號、Requirement ID |
+| Status | 可選 | 狀態 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Old ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -3689,6 +4334,27 @@ python store/database/mig_xref_quality.py --xref <值> --old <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--master`，必須）
+- 主檔；用 --db 時就填資料表名
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --master-key 填嘅欄名） | 必填 | `--master-key` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--detail`，必須）
+- 明細；用 --db 時就填資料表名
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --detail-key 填嘅欄名） | 必填 | `--detail-key` |
+
+**3. 唔係工作表**（參數 `--db`，可選）
+- 改用資料庫時：SQLite 檔
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -3763,6 +4429,24 @@ python store/database/orphan_check.py --db <值> --master <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--before`，必須）
+- 每張工作表＝一個設定表；前後工作表名要一樣；鍵值欄用 --keys 指定
+
+**2. 全部工作表（名稱任意）**（參數 `--after`，必須）
+- 工作表名同欄名要同改動前一樣
+
+**3. 第一張工作表（名稱任意）**（參數 `--impact`，可選）
+- 影響對照表，欄位：Field、Module（Field 可以係欄名、鍵值或者工作表名）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Field | 必填 | - |
+| Module | 必填 | 模組、功能模組 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Field=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -3844,6 +4528,11 @@ python store/database/param_change_track.py --before <值> --after <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--db`，必須）
+- SQLite 資料庫
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -3908,6 +4597,11 @@ python store/database/schema_to_markdown.py --db <值> --out <值>
 
 **自動推斷主要動作**：
 - 搬移 / 重新整理檔案
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- 資料庫備份檔資料夾
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -3975,6 +4669,14 @@ python store/database/snapshot_rotation.py --folder <值> --pattern <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- .sql 檔資料夾
+
+**2. 唔係工作表**（參數 `--db`，必須）
+- SQLite 資料庫
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -4036,6 +4738,17 @@ python store/database/sql_batch_runner.py --db <值> --folder <值>
 
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--sql-file`，同其他來源揀一樣）
+- .sql 檔
+
+**2. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- .sql 檔資料夾
+
+**3. 唔係工作表**（參數 `--db`，必須）
+- SQLite 資料庫
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -4100,6 +4813,11 @@ python store/database/sql_query_timer.py --db <值> --sql-file <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--db`，必須）
+- SQLite 資料庫
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 - **寫入 / 輸出結果**：主要透過畫面 `print()` 輸出文字結果
@@ -4163,6 +4881,14 @@ python store/database/sqlite_backup.py --db <值> --backup-dir <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--a`，必須）
+- 舊 SQLite 資料庫
+
+**2. 唔係工作表**（參數 `--b`，必須）
+- 新 SQLite 資料庫
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -4233,6 +4959,11 @@ python store/database/sqlite_db_compare.py --a <值> --b <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--db`，必須）
+- SQLite 資料庫
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -4297,6 +5028,14 @@ python store/database/sqlite_export_json_sql.py --db <值> --tables <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--db`，必須）
+- SQLite 資料庫
+
+**2. 唔係工作表**（參數 `--sql-file`，同其他來源揀一樣）
+- .sql 檔；或者用 --sql
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -4366,6 +5105,11 @@ python store/database/sqlite_query_to_excel.py --db <值> --sql <值>
 **自動推斷主要動作**：
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--db`，可選）
+- SQLite 登記資料庫，第一次用會自動建立
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -4442,6 +5186,11 @@ python store/database/uat_data_registry.py --db <值> --action <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--book`，必須）
+- 每張工作表＝一個資料表，名稱同欄名要同 --root、--links 填嘅一樣，例如 Invoices.CustID=Customers.CustID
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_excel()` 讀取資料檔
@@ -4515,6 +5264,10 @@ python store/database/uat_sample_with_links.py --book <值> --root <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填參數就得
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -4582,6 +5335,17 @@ python store/database/uat_volume_csv.py --rows <值> --customers <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--file`，必須）
+- 要加下拉選單嘅活頁簿；套用範圍用 --rule 指定，例如 Sheet1!C2:C500=Accounts
+
+**2. Lists**（參數 `--file`，必須）
+- 每欄一個清單，第 1 列係清單名；工作表名用 --lists-sheet 改
+
+**3. Lists**（參數 `--lists-file`，可選）
+- 清單放喺另一個檔案先需要，格式同上
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -4653,6 +5417,17 @@ python store/excel/add_dropdowns.py --file <值> --lists-sheet <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--input`，同其他來源揀一樣）
+- 只轉一個金額可以唔使檔案，用 --amount
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --amount-col 填嘅欄名） | 必填 | `--amount-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -4730,6 +5505,32 @@ python store/excel/amount_in_words.py --input <值> --amount-col <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--log`，必須）
+- 審批紀錄表，欄位：Document、Amount、Step、Approver、Date，可加 Creator、Action
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Document | 必填 | - |
+| Amount | 必填 | 金額 |
+| Step | 必填 | - |
+| Approver | 必填 | - |
+| Date | 必填 | 日期 |
+| Creator | 可選 | - |
+| Action | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--limits`，必須）
+- 額度表，欄位：Approver、Limit（留空代表冇上限），可加 Level
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Approver | 必填 | - |
+| Limit | 必填 | - |
+| Level | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Document=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -4818,6 +5619,32 @@ python store/excel/approval_history_check.py --log <值> --limits <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--book`，必須）
+- 收款正數、付款負數
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Date | 必填 | `--date-col` |
+| Description | 必填 | `--desc-col` |
+| Amount | 必填 | `--amt-col` |
+| Ref | 可選 | `--ref-col` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--bank`，必須）
+- 用收入／支出兩欄就填 --in-col、--out-col，唔使 Amount
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Date | 必填 | `--date-col` |
+| Description | 必填 | `--desc-col` |
+| Amount | 必填 | `--amt-col` |
+| Ref | 可選 | `--ref-col` |
+| （你用 --in-col 填嘅欄名） | 可選 | `--in-col` |
+| （你用 --out-col 填嘅欄名） | 可選 | `--out-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -4901,6 +5728,11 @@ python store/excel/bank_reconciliation.py --book <值> --bank <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--input`，必須）
+- 任何工作表；可以用 --sheets 揀；要轉數字嘅欄名用 --num-cols 指定
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -4971,6 +5803,24 @@ python store/excel/clean_text_numbers.py --input <值> --sheets <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--old`，必須）
+- 工作表用 --old-sheet 揀；填咗 --key 會按鍵值配對，唔填就逐行比較
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --key 填嘅欄名） | 可選 | `--key` |
+
+**2. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--new`，必須）
+- 工作表用 --new-sheet 揀；欄名要同舊檔一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --key 填嘅欄名） | 可選 | `--key` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -5052,6 +5902,23 @@ python store/excel/compare_workbooks.py --old <值> --new <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--input`，同其他來源揀一樣）
+- 借方正數、貸方負數
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Date | 必填 | `--date-col` |
+| Party | 必填 | `--party-col` |
+| Ref | 必填 | `--ref-col` |
+| Amount | 必填 | `--amt-col` |
+
+**2. 唔係工作表**（參數 `--db`，同其他來源揀一樣）
+- 改用資料庫時：SQLite 檔，資料表用 --table 指定，欄位同上
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -5125,6 +5992,21 @@ python store/excel/cross_month_recon.py --input <值> --db <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--tasks`，必須）
+- 任務表，欄位：Task ID、Hours、Depends On（多個用 ; 分隔），可加 Task、Owner
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Task ID | 必填 | - |
+| Hours | 必填 | 時數、工時 |
+| Depends On | 必填 | - |
+| Task | 可選 | - |
+| Owner | 可選 | 負責人、Assignee |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Task ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -5213,6 +6095,14 @@ python store/excel/cutover_critical_path.py --tasks <值> --start <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--input`，必須）
+- 要遮蓋嘅欄用 --mask 指定，例如 Customer=name;Phone=phone
+
+**2. 唔係工作表**（參數 `--key`，可選）
+- 對照表檔案，第一次執行會自動建立
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -5288,6 +6178,30 @@ python store/excel/data_masking.py --input <值> --mask <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Severity、Status、Created，可加 Closed、Owner、Title
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Severity | 必填 | 嚴重程度 |
+| Status | 必填 | 狀態 |
+| Created | 必填 | 開單日期、Created Date |
+| Closed | 可選 | 關閉日期、Closed Date |
+| Owner | 可選 | 負責人、Assignee |
+| Title | 可選 | 標題、名稱、Summary |
+
+**2. 第一張工作表（名稱任意）**（參數 `--holidays`，可選）
+- 公眾假期表，欄位：Date
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Date | 必填 | 日期 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -5368,6 +6282,19 @@ python store/excel/defect_aging_sla.py --defects <值> --sla <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Created、Closed
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Created | 必填 | 開單日期、Created Date |
+| Closed | 必填 | 關閉日期、Closed Date |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -5441,6 +6368,20 @@ python store/excel/defect_close_forecast.py --defects <值> --days <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Created、Closed，可加 Severity
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Created | 必填 | 開單日期、Created Date |
+| Closed | 必填 | 關閉日期、Closed Date |
+| Severity | 可選 | 嚴重程度 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -5516,6 +6457,21 @@ python store/excel/defect_daily_trend.py --defects <值> --to <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Title，可加 Description、Module、Status
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Title | 必填 | 標題、名稱、Summary |
+| Description | 可選 | 描述、內容、說明 |
+| Module | 可選 | 模組、功能模組 |
+| Status | 可選 | 狀態 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -5589,6 +6545,28 @@ python store/excel/defect_duplicates.py --defects <值> --threshold <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Module、Severity，可加 Status
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Module | 必填 | 模組、功能模組 |
+| Severity | 必填 | 嚴重程度 |
+| Status | 可選 | 狀態 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--cases`，可選）
+- 個案表，欄位：Case ID、Module（有就計每 100 個個案幾多缺陷）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Module | 必填 | 模組、功能模組 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -5669,6 +6647,29 @@ python store/excel/defect_heatmap.py --defects <值> --open-only <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 執行表，欄位：Case ID、Result、Defect ID，可加 Tester、Module
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Result | 必填 | 結果、測試結果 |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Tester | 可選 | 測試員、Tested By |
+| Module | 可選 | 模組、功能模組 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Status
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Status | 必填 | 狀態 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -5744,6 +6745,26 @@ python store/excel/defect_missing_for_fails.py --cases <值> --defects <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Title、Description，可加 Steps、Expected、Actual、Environment、Evidence、Severity、Reporter
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Title | 必填 | 標題、名稱、Summary |
+| Description | 必填 | 描述、內容、說明 |
+| Steps | 可選 | 步驟、測試步驟 |
+| Expected | 可選 | 預期結果、Expected Result |
+| Actual | 可選 | 實際結果、Actual Result |
+| Environment | 可選 | - |
+| Evidence | 可選 | - |
+| Severity | 可選 | 嚴重程度 |
+| Reporter | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -5815,6 +6836,21 @@ python store/excel/defect_quality_score.py --defects <值> --pass <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--history`，必須）
+- 狀態歷史表，欄位：Defect ID、Status、Date，可加 Module、Version
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Status | 必填 | 狀態 |
+| Date | 必填 | 日期 |
+| Module | 可選 | 模組、功能模組 |
+| Version | 可選 | 版本 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -5893,6 +6929,33 @@ python store/excel/defect_reopen_rate.py --history <值> --reopened <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Version、Status、Severity，可加 Case ID、Title
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Version | 必填 | 版本 |
+| Status | 必填 | 狀態 |
+| Severity | 必填 | 嚴重程度 |
+| Case ID | 可選 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Title | 可選 | 標題、名稱、Summary |
+
+**2. 第一張工作表（名稱任意）**（參數 `--cases`，可選）
+- 個案表，欄位：Case ID，可加 Tester、Title、Module、Hours
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Tester | 可選 | 測試員、Tested By |
+| Title | 可選 | 標題、名稱、Summary |
+| Module | 可選 | 模組、功能模組 |
+| Hours | 可選 | 時數、工時 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -5968,6 +7031,28 @@ python store/excel/defect_retest_list.py --defects <值> --version <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Title，可加 Description、Resolution
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Title | 必填 | 標題、名稱、Summary |
+| Description | 可選 | 描述、內容、說明 |
+| Resolution | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--rules`，可選）
+- 關鍵字規則表，欄位：Cause、Keywords（留空就用內置規則）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Cause | 必填 | - |
+| Keywords | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -6039,6 +7124,21 @@ python store/excel/defect_root_cause.py --defects <值> --rules <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 任何缺陷匯出檔；常見欄名會自動對照，認唔到就用 --map
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 可選 | 缺陷編號、Bug ID、Issue Key |
+| Title | 可選 | 標題、名稱、Summary |
+| Status | 可選 | 狀態 |
+| Severity | 可選 | 嚴重程度 |
+| Priority | 可選 | 優先級、優先次序 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -6114,6 +7214,29 @@ python store/excel/defect_standardize.py --defects <值> --source <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--history`，必須）
+- 狀態歷史表，欄位：Defect ID、Status、Date，可加 Version、User
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Status | 必填 | 狀態 |
+| Date | 必填 | 日期 |
+| Version | 可選 | 版本 |
+| User | 可選 | 用戶、使用者 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--flow`，可選）
+- 允許流程表，欄位：From、To（留空就用標準流程）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| From | 必填 | - |
+| To | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -6191,6 +7314,28 @@ python store/excel/defect_status_jumps.py --history <值> --flow <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--master`，必須）
+- --compare 填咗嘅欄都要有
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Status | 必填 | 狀態 |
+| Remark | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--reply`，必須）
+- --compare 填咗嘅欄都要有
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Status | 必填 | 狀態 |
+| Remark | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -6271,6 +7416,14 @@ python store/excel/defect_vendor_reply.py --master <值> --reply <值>
 - 產生 / 匯出 Excel (.xlsx) 報表
 - 複製 / 歸檔檔案
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- Excel 檔資料夾，工作表名同欄位不限
+
+**2. 全部工作表（名稱任意）**（參數 `--file`，同其他來源揀一樣）
+- 任何工作表，欄位不限
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -6343,6 +7496,29 @@ python store/excel/excel_autofit_freeze.py --folder <值> --file <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--data`，必須）
+- 每列填一份；其他欄名要同位置對照表嘅 Field 一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --name-col 填嘅欄名） | 必填 | `--name-col` |
+
+**2. 唔係工作表**（參數 `--template`，必須）
+- Excel 範本；工作表名要同位置對照表嘅 Sheet 一樣（冇填就用第一張）
+
+**3. 第一張工作表（名稱任意）**（參數 `--cells`，必須）
+- 位置對照表，欄位：Field（資料欄名）、Cell，可加 Sheet
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Field | 必填 | - |
+| Cell | 必填 | - |
+| Sheet | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Field=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -6417,6 +7593,20 @@ python store/excel/excel_batch_fill.py --data <值> --template <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cells`，必須）
+- 設定表，欄位：Label、File、Sheet、Cell（File 可以係相對設定表嘅路徑）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Label | 必填 | - |
+| File | 必填 | - |
+| Sheet | 必填 | - |
+| Cell | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Label=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -6497,6 +7687,31 @@ python store/excel/excel_cell_snapshot.py --cells <值> --log <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- 問卷 Excel 資料夾；工作表名同儲存格由題目表嘅 Sheet、Cell 決定（冇填 Sheet 就用第一張）
+
+**2. 第一張工作表（名稱任意）**（參數 `--spec`，必須）
+- 題目表，欄位：Question、Cell，可加 Sheet、Required、Options（用 ; 分隔）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Question | 必填 | - |
+| Cell | 必填 | - |
+| Sheet | 可選 | - |
+| Required | 可選 | - |
+| Options | 可選 | - |
+
+**3. 第一張工作表（名稱任意）**（參數 `--people`，可選）
+- 應交名單，欄位：Name（用嚟核對檔名或者姓名題）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Name | 必填 | 姓名、名稱 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Question=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -6573,6 +7788,11 @@ python store/excel/excel_form_collect.py --folder <值> --spec <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--file`，必須）
+- 任何有公式嘅 Excel，欄位不限
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -6642,6 +7862,11 @@ python store/excel/excel_formula_consistency.py --file <值> --min <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--file`，必須）
+- 任何有公式嘅 Excel，欄位不限
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -6710,6 +7935,11 @@ python store/excel/excel_hardcoded_numbers.py --file <值> --allow <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--file`，必須）
+- 任何 Excel，欄位不限
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -6765,6 +7995,11 @@ python store/excel/excel_hidden_audit.py --file <值> --out <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 每個檔案嘅第一張工作表（名稱任意）**（必須）
+- 合併成個 workspace/data_in 嘅 Excel / CSV；每份只讀第一張工作表，欄名一樣先會排埋同一欄
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -6812,6 +8047,25 @@ python store/excel/excel_merger.py --output <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--file-a`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Ref | 必填 | `--key` |
+| Amount | 必填 | `--amount` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--file-b`，必須）
+- 欄名要同表 A 一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Ref | 必填 | `--key` |
+| Amount | 必填 | `--amount` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -6876,6 +8130,11 @@ python store/excel/excel_reconcile.py --file-a <值> --file-b <值>
 **自動推斷主要動作**：
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- 任何 Excel 檔資料夾
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -6949,6 +8208,11 @@ python store/excel/excel_security_list.py --folder <值> --out <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--file`，必須）
+- 任何工作表，欄位不限
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -7016,6 +8280,14 @@ python store/excel/excel_slim_cleanup.py --file <值> --report <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
+
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--input`，同其他來源揀一樣）
+- 任何工作表；可以用 --sheet 揀一張
+
+**2. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- Excel 檔資料夾
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -7089,6 +8361,19 @@ python store/excel/excel_to_csv_parquet.py --input <值> --folder <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--input`，必須）
+- --group-cols、--value-cols 可以填多欄，用逗號分隔
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --date-col 填嘅欄名） | 必填 | `--date-col` |
+| （你用 --group-cols 填嘅欄名） | 可選 | `--group-cols` |
+| （你用 --value-cols 填嘅欄名） | 可選 | `--value-cols` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -7169,6 +8454,11 @@ python store/excel/fill_missing_months.py --input <值> --date-col <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--input`，必須）
+- 多層標題報表，欄位不限；標題有幾多列用 --header-rows 填
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -7244,6 +8534,11 @@ python store/excel/flatten_multiheader.py --input <值> --sheet <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--input`，必須）
+- 任何工作表；可以用 --sheets 揀
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -7310,6 +8605,11 @@ python store/excel/format_accounting.py --input <值> --sheets <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--file`，必須）
+- 任何有公式嘅 Excel
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -7387,6 +8687,24 @@ python store/excel/formula_dependency_map.py --file <值> --out <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--left`，必須）
+- 要配對嘅名單
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --left-col 填嘅欄名） | 必填 | `--left-col` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--right`，必須）
+- 主檔名單
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --right-col 填嘅欄名） | 必填 | `--right-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -7458,6 +8776,28 @@ python store/excel/fuzzy_match_names.py --left <值> --left-col <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--modules`，必須）
+- 模組表，欄位：Module，可加 Owner、Items（自訂檢查項目，用 ; 分隔）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Module | 必填 | 模組、功能模組 |
+| Owner | 可選 | 負責人、Assignee |
+| Items | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--interfaces`，可選）
+- 介面表，欄位：Name，可加 Module、Time
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Name | 必填 | 姓名、名稱 |
+| Module | 可選 | 模組、功能模組 |
+| Time | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Module=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -7537,6 +8877,26 @@ python store/excel/golive_day1_checklist.py --modules <值> --date <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--a`，必須）
+- 工作表用 --sheet-a 揀
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Ref | 必填 | `--ref-col` |
+| Amount | 必填 | `--amt-col` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--b`，必須）
+- 工作表用 --sheet-b 揀；欄名要同 A 一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Ref | 必填 | `--ref-col` |
+| Amount | 必填 | `--amt-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -7618,6 +8978,30 @@ python store/excel/ic_recon.py --a <值> --b <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--staff`，必須）
+- 員工狀態表，欄位：Staff ID、Status，可加 Name、Last Day
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Staff ID | 必填 | - |
+| Status | 必填 | 狀態 |
+| Name | 可選 | 姓名、名稱 |
+| Last Day | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--accounts`，必須）
+- 系統帳戶表，欄位：User、Staff ID、Status，可加 Last Login
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| User | 必填 | 用戶、使用者 |
+| Staff ID | 必填 | - |
+| Status | 必填 | 狀態 |
+| Last Login | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Staff ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -7697,6 +9081,14 @@ python store/excel/leaver_access_review.py --staff <值> --accounts <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--input`，同其他來源揀一樣）
+- 每張工作表都會合併，欄名一樣先會排埋同一欄；標題列用 --header-row 改
+
+**2. 每個檔案嘅第一張工作表（名稱任意）**（參數 `--folder`，同其他來源揀一樣）
+- Excel / CSV 資料夾；讀全部工作表要加 --all-sheets
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -7770,6 +9162,22 @@ python store/excel/merge_sheets.py --input <值> --folder <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--input`，必須）
+- 第一欄係月份／標籤，其他欄係系列；第 1 列標題
+
+**2. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--input`，必須）
+- 用 --from-transactions（交易明細）先係呢個格式
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Date | 必填 | `--date-col` |
+| Amount | 必填 | `--value-col` |
+| （你用 --cat-col 填嘅欄名） | 可選 | `--cat-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -7840,6 +9248,26 @@ python store/excel/monthly_trend_chart.py --input <值> --sheet <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--matrix`，必須）
+- 已批核矩陣表：欄位 Role、Permission；或者 Permission 做首欄、每個角色一欄並填 Y
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Permission | 必填 | 權限 |
+| Role | 可選 | 角色 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--system`，必須）
+- 系統角色匯出表，欄位：Role、Permission
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Role | 必填 | 角色 |
+| Permission | 必填 | 權限 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Permission=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -7913,6 +9341,18 @@ python store/excel/perm_matrix_compare.py --matrix <值> --system <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--matrix`，必須）
+- 權限矩陣表：Permission 做首欄、每個角色一欄並填 Y；或者欄位 Role、Permission
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Permission | 必填 | 權限 |
+| Role | 可選 | 角色 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Permission=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -7991,6 +9431,19 @@ python store/excel/perm_test_cases.py --matrix <值> --prefix <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--input`，必須）
+- --rows 填 1 至 2 個分類欄
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Date | 必填 | `--date-col` |
+| Amount | 必填 | `--value-col` |
+| （你用 --rows 填嘅欄名） | 必填 | `--rows` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -8066,6 +9519,24 @@ python store/excel/pivot_summary.py --input <值> --sheet <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--old`，必須）
+- 其他欄逐欄比較；標題列用 --header 改
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --keys 填嘅欄名） | 必填 | `--keys` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--new`，必須）
+- 欄名要同舊報表一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --keys 填嘅欄名） | 必填 | `--keys` |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -8150,6 +9621,34 @@ python store/excel/report_diff.py --old <值> --new <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 每個檔案嘅第一張工作表（名稱任意）**（參數 `--folder`，必須）
+- 各角色匯出檔資料夾，檔名＝角色名稱
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Company | 必填 | 公司 |
+| Department | 可選 | 部門 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--matrix`，必須）
+- 授權表，欄位：Role、Company，可加 Department（多個用 ; 分隔，* 代表全部）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Role | 必填 | 角色 |
+| Company | 必填 | 公司 |
+| Department | 可選 | 部門 |
+
+**3. 第一張工作表（名稱任意）**（參數 `--full`，可選）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Company | 必填 | 公司 |
+| Department | 可選 | 部門 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Company=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -8225,6 +9724,25 @@ python store/excel/report_role_filter.py --folder <值> --matrix <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--report`，必須）
+- 系統匯出報表；欄名要同規格表嘅 Field 一樣；標題列用 --header 改
+
+**2. 第一張工作表（名稱任意）**（參數 `--spec`，必須）
+- 規格表，欄位：Field、Type（text / number / date），可加 Required、Decimals、Format（日期，例如 yyyy-mm-dd）、MaxLen
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Field | 必填 | - |
+| Type | 必填 | 類型 |
+| Required | 可選 | - |
+| Decimals | 可選 | - |
+| Format | 可選 | - |
+| MaxLen | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Field=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -8304,6 +9822,25 @@ python store/excel/report_spec_check.py --report <值> --spec <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--report`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --group 填嘅欄名） | 必填 | `--group` |
+| Amount | 必填 | `--amount-col` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--detail`，必須）
+- 分組欄名要同報表一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --group 填嘅欄名） | 必填 | `--group` |
+| Amount | 必填 | `--amount-col` |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -8386,6 +9923,11 @@ python store/excel/report_total_trace.py --report <值> --detail <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- Excel 檔資料夾，工作表名同欄位不限
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -8445,6 +9987,14 @@ python store/excel/scan_formula_errors.py --folder <值> --recursive <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--file`，同其他來源揀一樣）
+- 任何工作表，欄位不限
+
+**2. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- Excel 檔資料夾
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -8510,6 +10060,45 @@ python store/excel/sheets_to_csv.py --file <值> --folder <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--users`，必須）
+- 用戶角色表，欄位：User、Role（多個用 ; 分隔）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| User | 必填 | 用戶、使用者 |
+| Role | 必填 | 角色 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--roles`，必須）
+- 角色權限表，欄位：Role、Permission
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Role | 必填 | 角色 |
+| Permission | 必填 | 權限 |
+
+**3. 第一張工作表（名稱任意）**（參數 `--rules`，必須）
+- 衝突規則表，欄位：Permission A、Permission B，可加 Risk、Description
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Permission A | 必填 | - |
+| Permission B | 必填 | - |
+| Risk | 可選 | - |
+| Description | 可選 | 描述、內容、說明 |
+
+**4. 第一張工作表（名稱任意）**（參數 `--approved`，可選）
+- 已批准例外表，欄位：User、Permission A、Permission B
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| User | 必填 | 用戶、使用者 |
+| Permission A | 必填 | - |
+| Permission B | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 User=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -8585,6 +10174,18 @@ python store/excel/sod_conflicts.py --users <值> --roles <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--input`，必須）
+- 其他欄照輸出
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --by 填嘅欄名） | 必填 | `--by` |
+| （你用 --sum-col 填嘅欄名） | 可選 | `--sum-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -8656,6 +10257,30 @@ python store/excel/split_by_column.py --input <值> --sheet <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--grants`，必須）
+- 臨時授權清單，欄位：User、Permission、Expiry，可加 Approver、Reason、Revoked
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| User | 必填 | 用戶、使用者 |
+| Permission | 必填 | 權限 |
+| Expiry | 必填 | - |
+| Approver | 可選 | - |
+| Reason | 可選 | - |
+| Revoked | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--system`，可選）
+- 系統現有權限表，欄位：User、Permission
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| User | 必填 | 用戶、使用者 |
+| Permission | 必填 | 權限 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 User=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -8736,6 +10361,36 @@ python store/excel/temp_access_expiry.py --grants <值> --system <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--po`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| PO No. | 必填 | `--po-col` |
+| Item | 必填 | `--item-col` |
+| Qty | 必填 | `--qty-col` |
+| Unit Price | 必填 | `--price-col` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--grn`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| PO No. | 必填 | `--po-col` |
+| Item | 必填 | `--item-col` |
+| Qty | 必填 | `--qty-col` |
+
+**3. 第一張工作表（名稱任意）**（參數 `--invoice`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| PO No. | 必填 | `--po-col` |
+| Item | 必填 | `--item-col` |
+| Qty | 必填 | `--qty-col` |
+| Unit Price | 必填 | `--price-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -8811,6 +10466,37 @@ python store/excel/three_way_match.py --po <值> --grn <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--training`，必須）
+- 培訓出席表，欄位：Name、Course、Attended（Y / N），可加 Date
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Name | 必填 | 姓名、名稱 |
+| Course | 必填 | - |
+| Attended | 必填 | - |
+| Date | 可選 | 日期 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--testers`，必須）
+- 測試員分派表，欄位：Name、Case ID，可加 Module
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Name | 必填 | 姓名、名稱 |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Module | 可選 | 模組、功能模組 |
+
+**3. 第一張工作表（名稱任意）**（參數 `--courses`，可選）
+- 模組所需課程表，欄位：Module、Course（留空就只檢查有冇出席任何培訓）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Module | 必填 | 模組、功能模組 |
+| Course | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Name=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -8885,6 +10571,29 @@ python store/excel/training_check.py --training <值> --testers <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 個案表，欄位：Case ID、Role（多個用 ; 分隔）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Role | 必填 | 角色 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--accounts`，必須）
+- 測試帳戶表，欄位：User、Role、Status，可加 Expiry、Tester（使用人，多個用 ; 分隔）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| User | 必填 | 用戶、使用者 |
+| Role | 必填 | 角色 |
+| Status | 必填 | 狀態 |
+| Expiry | 可選 | - |
+| Tester | 可選 | 測試員、Tested By |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -8962,6 +10671,29 @@ python store/excel/uat_account_ready.py --cases <值> --accounts <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 個案表，欄位：Case ID、Hours，可加 Module、Priority
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Hours | 必填 | 時數、工時 |
+| Module | 可選 | 模組、功能模組 |
+| Priority | 可選 | 優先級、優先次序 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--testers`，必須）
+- 測試員表，欄位：Name、Hours（可用時數），可加 Module（熟悉模組，多個用 ; 分隔）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Name | 必填 | 姓名、名稱 |
+| Hours | 必填 | 時數、工時 |
+| Module | 可選 | 模組、功能模組 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -9034,6 +10766,11 @@ python store/excel/uat_assign_testers.py --cases <值> --testers <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--good`，必須）
+- 一份可以成功匯入嘅正確檔案，欄位不限；必填欄用 --required 指定
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -9111,6 +10848,24 @@ python store/excel/uat_bad_data_pack.py --good <值> --required <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--spec`，必須）
+- 欄位規格表，欄位：Field、Type（text / number / date），可加 Min、Max、MinLen、MaxLen、Required、Step
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Field | 必填 | - |
+| Type | 必填 | 類型 |
+| Min | 可選 | - |
+| Max | 可選 | - |
+| MinLen | 可選 | - |
+| MaxLen | 可選 | - |
+| Required | 可選 | - |
+| Step | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Field=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -9185,6 +10940,19 @@ python store/excel/uat_boundary_cases.py --spec <值> --map <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 個案表，欄位：Case ID、Result、Date（執行日期）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Result | 必填 | 結果、測試結果 |
+| Date | 必填 | 日期 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -9263,6 +11031,21 @@ python store/excel/uat_burndown.py --cases <值> --start <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 個案表，欄位：Case ID、Steps、Expected，可加 Title、Precondition
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Steps | 必填 | 步驟、測試步驟 |
+| Expected | 必填 | 預期結果、Expected Result |
+| Title | 可選 | 標題、名稱、Summary |
+| Precondition | 可選 | 前置條件 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -9336,6 +11119,20 @@ python store/excel/uat_case_lint.py --cases <值> --vague <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--req`，必須）
+- 需求表，欄位：ID、Description，可加 Role、Module
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | 編號、Req ID、需求編號、Requirement ID |
+| Description | 必填 | 描述、內容、說明 |
+| Role | 可選 | 角色 |
+| Module | 可選 | 模組、功能模組 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -9407,6 +11204,31 @@ python store/excel/uat_case_skeleton.py --req <值> --prefix <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--old`，必須）
+- --compare 填咗嘅欄都會比較
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Steps | 必填 | 步驟、測試步驟 |
+| Expected | 必填 | 預期結果、Expected Result |
+| Title | 可選 | 標題、名稱、Summary |
+| Precondition | 可選 | 前置條件 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--new`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Steps | 必填 | 步驟、測試步驟 |
+| Expected | 必填 | 預期結果、Expected Result |
+| Title | 可選 | 標題、名稱、Summary |
+| Precondition | 可選 | 前置條件 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -9481,6 +11303,33 @@ python store/excel/uat_case_version_diff.py --old <值> --new <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--changes`，必須）
+- 變更表，欄位：Change ID、Module，可加 Field、Description
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Change ID | 必填 | - |
+| Module | 必填 | 模組、功能模組 |
+| Field | 可選 | - |
+| Description | 可選 | 描述、內容、說明 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 個案表，欄位：Case ID、Module，可加 Steps、Expected、Title、Tags、Priority
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Module | 必填 | 模組、功能模組 |
+| Steps | 可選 | 步驟、測試步驟 |
+| Expected | 可選 | 預期結果、Expected Result |
+| Title | 可選 | 標題、名稱、Summary |
+| Tags | 可選 | - |
+| Priority | 可選 | 優先級、優先次序 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Change ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -9561,6 +11410,27 @@ python store/excel/uat_change_impact.py --changes <值> --cases <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 個案引用表，欄位：Case ID、Data Type、Data ID（多個用 ; 分隔）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Data Type | 必填 | - |
+| Data ID | 必填 | - |
+
+**2. （同 Data Type 一樣嘅工作表名）**（參數 `--master`，必須）
+- 每種資料一張工作表，例如 Customer、Vendor
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | `--id-col` |
+| Status | 可選 | `--status-col` |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -9636,6 +11506,10 @@ python store/excel/uat_data_precheck.py --cases <值> --master <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填參數就得
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -9702,6 +11576,18 @@ python store/excel/uat_date_boundaries.py --from-year <值> --years <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--table`，必須）
+- 條件欄名以 C: 開頭、動作欄名以 A: 開頭；- 代表任何值
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| C:…… | 必填 | - |
+| A:…… | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 C:……=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -9777,6 +11663,22 @@ python store/excel/uat_decision_table.py --table <值> --map <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--checklist`，必須）
+- 準備清單，欄位：Area（環境、資料、帳戶、個案、培訓）、Item、Status，可加 Owner、Due、Mandatory
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Area | 必填 | - |
+| Item | 必填 | - |
+| Status | 必填 | 狀態 |
+| Owner | 可選 | 負責人、Assignee |
+| Due | 可選 | - |
+| Mandatory | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Area=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -9859,6 +11761,30 @@ python store/excel/uat_entry_criteria.py --checklist <值> --start <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Result | 必填 | 結果、測試結果 |
+| Priority | 可選 | 優先級、優先次序 |
+| Module | 可選 | 模組、功能模組 |
+| Evidence | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Severity、Status
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Severity | 必填 | 嚴重程度 |
+| Status | 必填 | 狀態 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -9940,6 +11866,10 @@ python store/excel/uat_exit_criteria.py --cases <值> --defects <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填參數就得
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -10008,6 +11938,22 @@ python store/excel/uat_fake_vendors.py --count <值> --seed <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--log`，必須）
+- 執行紀錄表，欄位：Case ID、Result、Date，可加 Version、Environment、Tester
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Result | 必填 | 結果、測試結果 |
+| Date | 必填 | 日期 |
+| Version | 可選 | 版本 |
+| Environment | 可選 | - |
+| Tester | 可選 | 測試員、Tested By |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -10086,6 +12032,19 @@ python store/excel/uat_flaky_cases.py --log <值> --passed <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--rates`，必須）
+- 匯率表，欄位：Currency、Rate（1 外幣等於幾多本位幣），可加 Decimals（外幣小數位）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Currency | 必填 | 幣別、貨幣 |
+| Rate | 必填 | - |
+| Decimals | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Currency=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -10160,6 +12119,30 @@ python store/excel/uat_fx_expected.py --rates <值> --count <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--tests`，必須）
+- 測試執行表，欄位：Case ID、User、Start，可加 End
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| User | 必填 | 用戶、使用者 |
+| Start | 必填 | - |
+| End | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--system`，必須）
+- 系統操作紀錄匯出檔，欄位：User、Time、Txn，可加 Action
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| User | 必填 | 用戶、使用者 |
+| Time | 必填 | - |
+| Txn | 必填 | - |
+| Action | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -10236,6 +12219,33 @@ python store/excel/uat_match_system_log.py --tests <值> --system <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--master`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Round | 必填 | 輪次、Cycle |
+| Result | 必填 | 結果、測試結果 |
+| Tester | 可選 | 測試員、Tested By |
+| Actual | 可選 | 實際結果、Actual Result |
+| Date | 可選 | 日期 |
+
+**2. 每個檔案嘅第一張工作表（名稱任意）**（參數 `--folder`，必須）
+- 測試員交回嘅結果檔資料夾
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Round | 必填 | 輪次、Cycle |
+| Result | 必填 | 結果、測試結果 |
+| Tester | 可選 | 測試員、Tested By |
+| Actual | 可選 | 實際結果、Actual Result |
+| Date | 可選 | 日期 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -10306,6 +12316,11 @@ python store/excel/uat_merge_results.py --master <值> --folder <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--params`，必須）
+- 每欄＝一個參數，第 1 列係參數名，下面逐行列可選值
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -10378,6 +12393,22 @@ python store/excel/uat_pairwise_cases.py --params <值> --map <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 個案表，欄位：Case ID、Impact、Likelihood（1 至 5），可加 Change（1 至 5）、Module、Title
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Impact | 必填 | - |
+| Likelihood | 必填 | - |
+| Change | 可選 | - |
+| Module | 可選 | 模組、功能模組 |
+| Title | 可選 | 標題、名稱、Summary |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -10454,6 +12485,25 @@ python store/excel/uat_risk_priority.py --cases <值> --must <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--register`，必須）
+- 風險問題表，欄位：ID、Description、Impact、Likelihood（1 至 5），可加 Owner、Due Date、Status、Updated、Type
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | 編號、Req ID、需求編號、Requirement ID |
+| Description | 必填 | 描述、內容、說明 |
+| Impact | 必填 | - |
+| Likelihood | 必填 | - |
+| Owner | 可選 | 負責人、Assignee |
+| Due Date | 可選 | 到期日 |
+| Status | 可選 | 狀態 |
+| Updated | 可選 | - |
+| Type | 可選 | 類型 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -10529,6 +12579,20 @@ python store/excel/uat_risk_register.py --register <值> --asof <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--log`，必須）
+- 各輪結果表，欄位：Case ID、Round、Result，可加 Module
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Round | 必填 | 輪次、Cycle |
+| Result | 必填 | 結果、測試結果 |
+| Module | 可選 | 模組、功能模組 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -10601,6 +12665,24 @@ python store/excel/uat_rounds_compare.py --log <值> --map <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--spec`，必須）
+- 欄位規格表，欄位：Field、Type（text / number / date / list），可加 Min、Max、MaxLen、Required、Values、Unique
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Field | 必填 | - |
+| Type | 必填 | 類型 |
+| Min | 可選 | - |
+| Max | 可選 | - |
+| MaxLen | 可選 | - |
+| Required | 可選 | - |
+| Values | 可選 | - |
+| Unique | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Field=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -10677,6 +12759,27 @@ python store/excel/uat_rows_from_spec.py --spec <值> --count <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--req`，必須）
+- 需求表，欄位：ID，可加 Description、Module
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | 編號、Req ID、需求編號、Requirement ID |
+| Description | 可選 | 描述、內容、說明 |
+| Module | 可選 | 模組、功能模組 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 個案表，欄位：Case ID、Requirement ID（多個用 ; 分隔）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Requirement ID | 必填 | 需求編號、Req ID |
+
+**唔同名點算**：欄名唔同：填 --map，例如 ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -10748,6 +12851,20 @@ python store/excel/uat_rtm_coverage.py --req <值> --cases <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 個案表，欄位：Case ID、Depends On（多個用 ; 分隔），可加 Hours、Title
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Depends On | 必填 | - |
+| Hours | 可選 | 時數、工時 |
+| Title | 可選 | 標題、名稱、Summary |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -10822,6 +12939,20 @@ python store/excel/uat_schedule_order.py --cases <值> --map <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 個案表，欄位：Case ID、Steps、Expected，可加 Title
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Steps | 必填 | 步驟、測試步驟 |
+| Expected | 必填 | 預期結果、Expected Result |
+| Title | 可選 | 標題、名稱、Summary |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -10891,6 +13022,10 @@ python store/excel/uat_similar_cases.py --cases <值> --threshold <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填參數就得
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -10959,6 +13094,20 @@ python store/excel/uat_special_text.py --field <值> --max <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--flow`，必須）
+- 狀態轉換表，欄位：From、To，可加 Action、Role
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| From | 必填 | - |
+| To | 必填 | - |
+| Action | 可選 | - |
+| Role | 可選 | 角色 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 From=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -11033,6 +13182,29 @@ python store/excel/uat_state_cases.py --flow <值> --start <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--answers`，必須）
+- 問卷答案表，欄位：Name、Module、Score，可加 Comment、Question
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Name | 必填 | 姓名、名稱 |
+| Module | 必填 | 模組、功能模組 |
+| Score | 必填 | - |
+| Comment | 可選 | - |
+| Question | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--people`，可選）
+- 應回覆名單，欄位：Name，可加 Department
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Name | 必填 | 姓名、名稱 |
+| Department | 可選 | 部門 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Name=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -11109,6 +13281,21 @@ python store/excel/uat_survey_analysis.py --answers <值> --people <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--log`，必須）
+- 執行紀錄表，欄位：Case ID、Estimate、Actual Hours，可加 Module、Tester
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Estimate | 必填 | - |
+| Actual Hours | 必填 | - |
+| Module | 可選 | 模組、功能模組 |
+| Tester | 可選 | 測試員、Tested By |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -11181,6 +13368,10 @@ python store/excel/uat_time_overrun.py --log <值> --over <值>
 **自動推斷主要動作**：
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填參數就得
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -11262,6 +13453,11 @@ python store/excel/uat_transaction_chain.py --count <值> --side <值>
 - 產生 / 匯出 Excel (.xlsx) 報表
 - 處理 PDF 單據或月結單
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--pdf`，必須）
+- 文字版銀行月結單 PDF（掃描件唔得）
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -11338,6 +13534,19 @@ python store/invoice_pdf/bank_statement_pdf_to_excel.py --pdf <值> --password <
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--input`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Vendor | 必填 | `--vendor-col` |
+| Invoice | 必填 | `--inv-col` |
+| Date | 必填 | `--date-col` |
+| Amount | 必填 | `--amt-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -11405,6 +13614,14 @@ python store/invoice_pdf/duplicate_invoices.py --input <值> --sheet <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 處理 PDF 單據或月結單
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--files`，同其他來源揀一樣）
+- 圖片檔，用 ; 分隔
+
+**2. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- 圖片資料夾
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - 環境變數 `PYSTORE_DATA_IN`（`workspace/data_in/`）
@@ -11456,6 +13673,18 @@ python store/invoice_pdf/images_to_pdf.py --files <值> --folder <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--file`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Vendor | 必填 | `--vendor` |
+| Category | 必填 | `--cat` |
+| Amount | 必填 | `--amount` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -11525,6 +13754,23 @@ python store/invoice_pdf/invoice_csv_summary.py --file <值> --vendor <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 - 處理 PDF 單據或月結單
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- PDF 發票資料夾
+
+**2. 第一張工作表（名稱任意）**（參數 `--invoices`，必須）
+- 系統交易明細表，欄位：Invoice、Amount，可加 Date、Customer
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Invoice | 必填 | 發票編號、Invoice No |
+| Amount | 必填 | 金額 |
+| Date | 可選 | 日期 |
+| Customer | 可選 | 客戶 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Invoice=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -11604,6 +13850,25 @@ python store/invoice_pdf/invoice_pdf_verify.py --folder <值> --invoices <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--input`，必須）
+- 同一個 Doc No 嘅列會變成一張單
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Doc No | 必填 | `--doc-col` |
+| Date | 必填 | - |
+| Customer | 必填 | - |
+| Description | 必填 | - |
+| Qty | 必填 | - |
+| Unit Price | 必填 | - |
+| Address | 可選 | - |
+| Due Date | 可選 | - |
+| Discount % | 可選 | - |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -11670,6 +13935,14 @@ python store/invoice_pdf/invoice_receipt_generator.py --input <值> --type <值>
 - 產生 / 匯出 Excel (.xlsx) 報表
 - 處理 PDF 單據或月結單
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--old`，必須）
+- 舊版 PDF
+
+**2. 唔係工作表**（參數 `--new`，必須）
+- 新版 PDF
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pdfplumber.open()` 讀取資料檔
@@ -11730,6 +14003,11 @@ python store/invoice_pdf/pdf_compare.py --old <值> --new <值>
 
 **自動推斷主要動作**：
 - 處理 PDF 單據或月結單
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--pdf`，必須）
+- 一份 PDF
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -11792,6 +14070,11 @@ python store/invoice_pdf/pdf_compress.py --pdf <值> --quality <值>
 
 **自動推斷主要動作**：
 - 處理 PDF 單據或月結單
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--pdf`，必須）
+- 一份 PDF
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -11864,6 +14147,14 @@ python store/invoice_pdf/pdf_extract_pages.py --pdf <值> --pages <值>
 **自動推斷主要動作**：
 - 處理 PDF 單據或月結單
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- PDF 資料夾
+
+**2. 唔係工作表**（參數 `--db`，可選）
+- 索引檔，第一次用會自動建立
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -11924,6 +14215,11 @@ python store/invoice_pdf/pdf_fulltext_index.py --folder <值> --db <值>
 - 產生 / 匯出 Excel (.xlsx) 報表
 - 處理 PDF 單據或月結單
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- PDF 資料夾
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - 環境變數 `PYSTORE_DATA_IN`（`workspace/data_in/`）
@@ -11981,6 +14277,14 @@ python store/invoice_pdf/pdf_info.py --folder <值> --out <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 - 處理 PDF 單據或月結單
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--files`，同其他來源揀一樣）
+- PDF 檔，用 ; 分隔
+
+**2. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- PDF 資料夾
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -12041,6 +14345,11 @@ python store/invoice_pdf/pdf_merge.py --files <值> --folder <值>
 **自動推斷主要動作**：
 - 處理 PDF 單據或月結單
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--pdf`，必須）
+- 一份 PDF
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -12099,6 +14408,11 @@ python store/invoice_pdf/pdf_password.py --pdf <值> --password <值>
 **自動推斷主要動作**：
 - 處理 PDF 單據或月結單
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--pdf`，必須）
+- 一份 PDF
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -12145,6 +14459,22 @@ python store/invoice_pdf/pdf_rotate.py --pdf <值> --angle <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 產生 / 匯出 Excel (.xlsx) 報表
 - 處理 PDF 單據或月結單
+
+## 要準備嘅工作表同欄位對照
+
+**1. Main**（必須）
+- 按欄位次序讀，標題文字唔拘，由第 2 列開始；Excel 檔名喺程式最底 EXCEL_FILE 改
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| A 欄 輸出檔名 | 可選 | - |
+| B 欄 開始頁 | 必填 | - |
+| C 欄 結束頁 | 必填 | - |
+
+**2. 唔係工作表**（必須）
+- 要拆分嘅 PDF；檔名喺程式最底 SOURCE_PDF 改
+
+**唔同名點算**：按欄位次序讀，標題文字唔拘；工作表名要一樣
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -12194,6 +14524,11 @@ python store/invoice_pdf/pdf_split.py
 
 **自動推斷主要動作**：
 - 處理 PDF 單據或月結單
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--pdf`，必須）
+- 一份 PDF
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -12260,6 +14595,11 @@ python store/invoice_pdf/pdf_stamp.py --pdf <值> --text <值>
 - 產生 / 匯出 Excel (.xlsx) 報表
 - 處理 PDF 單據或月結單
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--pdf`，必須）
+- 一份 PDF
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pdfplumber.open()` 讀取資料檔
@@ -12319,6 +14659,11 @@ python store/invoice_pdf/pdf_to_excel.py --pdf <值> --pages <值>
 
 **自動推斷主要動作**：
 - 處理 PDF 單據或月結單
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--pdf`，必須）
+- 一份 PDF
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -12390,6 +14735,23 @@ python store/invoice_pdf/pdf_to_images.py --pdf <值> --pages <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- 單據檔案資料夾
+
+**2. 第一張工作表（名稱任意）**（參數 `--map`，可選）
+- 先用 --make-template 產生，再填 Date、Vendor、Amount
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| File | 必填 | - |
+| Date | 必填 | - |
+| Vendor | 必填 | - |
+| Amount | 必填 | - |
+
+**唔同名點算**：欄名唔同：將標題改成一樣；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -12459,6 +14821,20 @@ python store/invoice_pdf/rename_receipts.py --folder <值> --make-template <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--input`，必須）
+- Type 以 ACC / REV 開頭
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Ref | 必填 | `--ref-col` |
+| Type | 必填 | `--type-col` |
+| Date | 必填 | `--date-col` |
+| Amount | 必填 | `--amt-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -12540,6 +14916,19 @@ python store/tax_finance/accrual_reversal_tracker.py --input <值> --sheet <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--input`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Party | 必填 | `--party-col` |
+| Invoice | 必填 | `--inv-col` |
+| Date | 必填 | `--date-col` |
+| Amount | 必填 | `--amt-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -12620,6 +15009,11 @@ python store/tax_finance/aging_report.py --type <值> --input <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--db`，必須）
+- SQLite 資料庫；資料表用 --table 指定，要有 --amount-col 填嘅金額欄（可加 --group-col 分組欄）
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -12695,6 +15089,20 @@ python store/tax_finance/amount_anomaly_detect.py --db <值> --table <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--limits`，必須）
+- 審批額度表，欄位：Level、Approver、Limit（最高一級可以留空，代表冇上限），可加 Type
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Level | 必填 | - |
+| Approver | 必填 | - |
+| Limit | 必填 | - |
+| Type | 可選 | 類型 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Level=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -12757,6 +15165,19 @@ python store/tax_finance/approval_limit_cases.py --limits <值> --step <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--file`，必須）
+- 留空就用 data_in 第一個檔案
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Customer | 必填 | `--customer` |
+| DueDate | 必填 | `--date` |
+| Amount | 必填 | `--amount` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -12838,6 +15259,18 @@ python store/tax_finance/ar_aging_report.py --file <值> --customer <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--input`，必須）
+- 母體清單，其他欄照輸出；mus 要有金額欄，stratified 要有分層欄
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| （你用 --amount-col 填嘅欄名） | 可選 | `--amount-col` |
+| （你用 --strata-col 填嘅欄名） | 可選 | `--strata-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -12921,6 +15354,31 @@ python store/tax_finance/audit_sampling.py --input <值> --method <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--file`，必須）
+- 其他欄名要同規格表嘅 Field 一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Amount | 必填 | `--amount-col` |
+| Date | 可選 | `--date-col` |
+| Account | 可選 | `--account-col` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--spec`，必須）
+- 銀行規格表，欄位：Field、Type（text / number / date），可加 Required、MaxLen、Pattern、Format
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Field | 必填 | - |
+| Type | 必填 | 類型 |
+| Required | 可選 | - |
+| MaxLen | 可選 | - |
+| Pattern | 可選 | - |
+| Format | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Field=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -13006,6 +15464,17 @@ python store/tax_finance/bank_file_check.py --file <值> --spec <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--data`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Amount | 必填 | `--col` |
+| （你用 --group 填嘅欄名） | 可選 | `--group` |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -13086,6 +15555,10 @@ python store/tax_finance/benford_check.py --data <值> --col <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填參數就得
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -13154,6 +15627,38 @@ python store/tax_finance/breakeven_sensitivity.py --price <值> --vc <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--input`，同其他來源揀一樣）
+- 一個檔案做法；Type 填 Revenue＝收入
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Account | 必填 | `--acct-col` |
+| Budget | 必填 | - |
+| Actual | 必填 | - |
+| Type | 可選 | `--type-col` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--budget`，同其他來源揀一樣）
+- 兩個檔案做法
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Account | 必填 | `--acct-col` |
+| Amount | 必填 | `--amount-col` |
+| Type | 可選 | `--type-col` |
+
+**3. 第一張工作表（名稱任意）**（參數 `--actual`，同其他來源揀一樣）
+- 兩個檔案做法
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Account | 必填 | `--acct-col` |
+| Amount | 必填 | `--amount-col` |
+| Type | 可選 | `--type-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -13228,6 +15733,20 @@ python store/tax_finance/budget_vs_actual.py --input <值> --budget <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--data`，必須）
+- 預測對實際表，欄位：Week、Category、Forecast、Actual（收入正數、支出負數）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Week | 必填 | - |
+| Category | 必填 | - |
+| Forecast | 必填 | - |
+| Actual | 必填 | 實際結果、Actual Result |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Week=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -13301,6 +15820,32 @@ python store/tax_finance/cash_forecast_review.py --data <值> --tol <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--txns`，必須）
+- 入帳紀錄表，欄位：Document、Posting Date（會計日期）、Created（實際入帳時間），可加 Company、User、Module
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Document | 必填 | - |
+| Posting Date | 必填 | - |
+| Created | 必填 | 開單日期、Created Date |
+| Company | 可選 | 公司 |
+| User | 可選 | 用戶、使用者 |
+| Module | 可選 | 模組、功能模組 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--periods`，必須）
+- 期間狀態表，欄位：Period（例如 2026-01）、Closed（關閉時間，未關就留空），可加 Reopened、Company
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Period | 必填 | - |
+| Closed | 必填 | 關閉日期、Closed Date |
+| Reopened | 可選 | - |
+| Company | 可選 | 公司 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Document=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -13377,6 +15922,29 @@ python store/tax_finance/closed_period_test.py --txns <值> --periods <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--coa`，必須）
+- 科目表，欄位：Account、Name，可加 Type、Status
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Account | 必填 | 科目、科目編號 |
+| Name | 必填 | 姓名、名稱 |
+| Type | 可選 | 類型 |
+| Status | 可選 | 狀態 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--activity`，可選）
+- 科目交易或餘額表，欄位：Account，可加 Date、Amount（餘額或交易金額）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Account | 必填 | 科目、科目編號 |
+| Date | 可選 | 日期 |
+| Amount | 可選 | 金額 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Account=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -13458,6 +16026,25 @@ python store/tax_finance/coa_health_check.py --coa <值> --activity <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--input`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Employee | 必填 | `--emp-col` |
+| Sales | 必填 | `--sales-col` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--tiers-file`，同其他來源揀一樣）
+- 唔用檔案可以改用 --tiers
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| From | 必填 | - |
+| Rate % | 必填 | - |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -13533,6 +16120,30 @@ python store/tax_finance/commission_tiers.py --input <值> --emp-col <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--tb`，必須）
+- 各公司試算表，欄位：Company、Account、Amount（借正貸負，已轉做集團貨幣），可加 Name、Partner（往來公司）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Company | 必填 | 公司 |
+| Account | 必填 | 科目、科目編號 |
+| Amount | 必填 | 金額 |
+| Name | 可選 | 姓名、名稱 |
+| Partner | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--rules`，必須）
+- 抵銷規則表，欄位：Rule、Account A、Account B（例如應收集團公司對應付集團公司）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Rule | 必填 | - |
+| Account A | 必填 | - |
+| Account B | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Company=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -13607,6 +16218,28 @@ python store/tax_finance/consolidation_elim.py --tb <值> --rules <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--costs`，必須）
+- 共用成本表，欄位：Cost、Amount、Driver（分攤基準名稱），可加 Account、From Dept
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Cost | 必填 | - |
+| Amount | 必填 | 金額 |
+| Driver | 必填 | - |
+| Account | 可選 | 科目、科目編號 |
+| From Dept | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--drivers`，必須）
+- 分攤基準表：首欄 Department，其他每欄一個基準，例如 Headcount、Area、Revenue
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Department | 必填 | 部門 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Cost=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -13685,6 +16318,20 @@ python store/tax_finance/cost_allocation.py --costs <值> --drivers <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--receipts`，必須）
+- 收款表，欄位：Customer、Due Date、Paid Date、Amount（未付就留空 Paid Date）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Customer | 必填 | 客戶 |
+| Due Date | 必填 | 到期日 |
+| Paid Date | 必填 | - |
+| Amount | 必填 | 金額 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Customer=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -13761,6 +16408,23 @@ python store/tax_finance/customer_payment_score.py --receipts <值> --asof <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--contracts`，必須）
+- 合約表，欄位：Contract、Start、End、Amount，可加 Customer、Terminated（提早終止日）、Billed（開單日）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Contract | 必填 | - |
+| Start | 必填 | - |
+| End | 必填 | - |
+| Amount | 必填 | 金額 |
+| Customer | 可選 | 客戶 |
+| Terminated | 可選 | - |
+| Billed | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Contract=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -13820,6 +16484,10 @@ python store/tax_finance/deferred_revenue.py --contracts <值> --method <值>
 **自動推斷主要動作**：
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填參數就得
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -13885,6 +16553,29 @@ python store/tax_finance/depreciation_calc.py --name <值> --cost <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--docs`，必須）
+- 單據表，欄位：Document，可加 Company、Type、Date、Status
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Document | 必填 | - |
+| Company | 可選 | 公司 |
+| Type | 可選 | 類型 |
+| Date | 可選 | 日期 |
+| Status | 可選 | 狀態 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--prefixes`，可選）
+- 正確字首表，欄位：Type、Prefix
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Type | 必填 | 類型 |
+| Prefix | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Document=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -13965,6 +16656,30 @@ python store/tax_finance/doc_number_check.py --docs <值> --prefixes <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--input`，必須）
+- Days Overdue 同 Due Date 至少要有一個
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Customer | 必填 | `--cust-col` |
+| Amount | 必填 | `--amt-col` |
+| Days Overdue | 可選 | `--days-col` |
+| Due Date | 可選 | `--due-col` |
+| Specific % | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--rates-file`，同其他來源揀一樣）
+- 唔用檔案可以改用 --rates
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| From Days | 必填 | - |
+| To Days | 必填 | - |
+| Loss Rate % | 必填 | - |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -14050,6 +16765,31 @@ python store/tax_finance/ecl_provision_matrix.py --input <值> --as-at <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--input`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Employee | 必填 | `--emp-col` |
+| Date | 必填 | `--date-col` |
+| Category | 必填 | `--cat-col` |
+| Amount | 必填 | `--amt-col` |
+| Receipt No | 必填 | `--rcpt-col` |
+| Submitted | 可選 | `--sub-col` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--limits`，可選）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Category | 必填 | `--cat-col` |
+| Limit | 必填 | - |
+
+**3. 唔係工作表**（參數 `--holidays`，可選）
+- 文字檔，每行一個日期 yyyy-mm-dd
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -14130,6 +16870,21 @@ python store/tax_finance/expense_claim_check.py --input <值> --emp-col <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--data`，必須）
+- 費用明細或者月結表，欄位：Period（例如 2026-01）、Account、Amount，可加 Name、Department
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Period | 必填 | - |
+| Account | 必填 | 科目、科目編號 |
+| Amount | 必填 | 金額 |
+| Name | 可選 | 姓名、名稱 |
+| Department | 可選 | 部門 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Period=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -14189,6 +16944,10 @@ python store/tax_finance/expense_flux_review.py --data <值> --month <值>
 
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
+
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填參數就得
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -14256,6 +17015,28 @@ python store/tax_finance/financial_ratios.py --ca <值> --cl <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--balances`，必須）
+- 借方正數、貸方負數
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Account | 必填 | `--acct-col` |
+| Currency | 必填 | `--ccy-col` |
+| FCY Balance | 必填 | `--fcy-col` |
+| Book HKD | 必填 | `--book-col` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--rates`，同其他來源揀一樣）
+- 每 1 外幣兌 HKD；唔用檔案可以改用 --rate
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Currency | 必填 | `--ccy-col` |
+| Rate | 必填 | - |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -14338,6 +17119,20 @@ python store/tax_finance/fx_revaluation.py --balances <值> --rates <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--csv`，可選）
+- 只有批量計算先需要，只收 CSV；type＝corporation / unincorporated
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| name | 必填 | - |
+| profit | 必填 | - |
+| type | 可選 | - |
+| two_tier | 可選 | - |
+
+**唔同名點算**：欄名唔同：將標題改成一樣；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `open()` 讀取檔案
@@ -14416,6 +17211,10 @@ python store/tax_finance/hk_profits_tax.py profit <值> --type <值>
 
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
+
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填參數就得（--csv 係輸出檔）
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -14501,6 +17300,10 @@ python store/tax_finance/hk_salaries_tax.py income <值> --mpf <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填參數就得
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -14580,6 +17383,21 @@ python store/tax_finance/ifrs16_lease_schedule.py --payment <值> --months <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--input`，必須）
+- Type＝IN / OUT；Unit Cost 只 IN 列要填
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Date | 必填 | `--date-col` |
+| Item | 必填 | `--item-col` |
+| Type | 必填 | `--type-col` |
+| Qty | 必填 | `--qty-col` |
+| Unit Cost | 必填 | `--cost-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -14653,6 +17471,20 @@ python store/tax_finance/inventory_costing.py --input <值> --method <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--input`，必須）
+- 只有一欄正負金額就填 --amount-col，唔使 Debit、Credit
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Journal No | 必填 | `--journal-col` |
+| Debit | 必填 | `--debit-col` |
+| Credit | 必填 | `--credit-col` |
+| （你用 --amount-col 填嘅欄名） | 可選 | `--amount-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -14730,6 +17562,19 @@ python store/tax_finance/je_balance_check.py --input <值> --sheet <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--input`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Employee | 必填 | `--emp-col` |
+| Unused Days | 必填 | `--days-col` |
+| Monthly Salary | 必填 | `--salary-col` |
+| Daily Rate | 可選 | `--rate-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -14806,6 +17651,25 @@ python store/tax_finance/leave_provision.py --input <值> --emp-col <值>
 
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--csv`，必須）
+- 只有 import 先需要，只收 CSV
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| date | 必填 | - |
+| amount | 必填 | - |
+| type | 可選 | - |
+| category | 可選 | - |
+| description | 可選 | - |
+| account | 可選 | - |
+
+**2. 唔係工作表**（參數 `--db`，可選）
+- SQLite 帳簿，第一次用會自動建立
+
+**唔同名點算**：欄名唔同：將標題改成一樣；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -14891,6 +17755,10 @@ python store/tax_finance/ledger_cli.py --db <值> --date <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填參數就得
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -14963,6 +17831,35 @@ python store/tax_finance/loan_schedule.py --principal <值> --rate <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--old`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Asset | 必填 | - |
+| Cost | 必填 | - |
+| Acc Dep | 必填 | - |
+| Remaining Months | 必填 | - |
+| NBV | 可選 | - |
+| Residual | 可選 | - |
+| Class | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--new`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Asset | 必填 | - |
+| Cost | 必填 | - |
+| Acc Dep | 必填 | - |
+| Remaining Months | 必填 | - |
+| NBV | 可選 | - |
+| Residual | 可選 | - |
+| Class | 可選 | - |
+| First Dep | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Asset=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -15042,6 +17939,40 @@ python store/tax_finance/mig_fixed_assets.py --old <值> --new <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--old`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Warehouse | 必填 | - |
+| Item | 必填 | - |
+| Qty | 必填 | - |
+| Unit Cost | 必填 | - |
+| Batch | 可選 | - |
+| Value | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--new`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Warehouse | 必填 | - |
+| Item | 必填 | - |
+| Qty | 必填 | - |
+| Unit Cost | 必填 | - |
+| Batch | 可選 | - |
+| Value | 可選 | - |
+
+**3. 第一張工作表（名稱任意）**（參數 `--xref`，可選）
+- 產品對照表，欄位：Old Item、New Item（編號冇改就留空）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Old Item | 必填 | - |
+| New Item | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Warehouse=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -15120,6 +18051,42 @@ python store/tax_finance/mig_inventory.py --old <值> --new <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--old`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Document | 必填 | - |
+| Open Amount | 必填 | - |
+| Party | 可選 | - |
+| Amount | 可選 | 金額 |
+| Due Date | 可選 | 到期日 |
+| Currency | 可選 | 幣別、貨幣 |
+| Account | 可選 | 科目、科目編號 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--new`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Document | 必填 | - |
+| Open Amount | 必填 | - |
+| Party | 可選 | - |
+| Amount | 可選 | 金額 |
+| Due Date | 可選 | 到期日 |
+| Currency | 可選 | 幣別、貨幣 |
+| Account | 可選 | 科目、科目編號 |
+
+**3. 第一張工作表（名稱任意）**（參數 `--gl`，可選）
+- 新系統總帳餘額表，欄位：Account、Amount（用嚟核對控制科目）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Account | 必填 | 科目、科目編號 |
+| Amount | 必填 | 金額 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Document=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -15203,6 +18170,36 @@ python store/tax_finance/mig_open_items.py --old <值> --new <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--old`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Account | 必填 | 科目、科目編號 |
+| Amount | 必填 | 金額 |
+| Company | 可選 | 公司 |
+| Currency | 可選 | 幣別、貨幣 |
+
+**2. 第一張工作表（名稱任意）**（參數 `--new`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Account | 必填 | 科目、科目編號 |
+| Amount | 必填 | 金額 |
+| Company | 可選 | 公司 |
+| Currency | 可選 | 幣別、貨幣 |
+
+**3. 第一張工作表（名稱任意）**（參數 `--xref`，可選）
+- 科目對照表，欄位：Old Account、New Account（科目冇改就留空）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Old Account | 必填 | - |
+| New Account | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Account=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -15289,6 +18286,20 @@ python store/tax_finance/mig_opening_balance.py --old <值> --new <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--input`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Employee | 必填 | `--emp-col` |
+| RI | 必填 | `--ri-col` |
+| ER | 必填 | `--er-col` |
+| EE | 必填 | `--ee-col` |
+| Start Date | 可選 | `--start-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -15365,6 +18376,38 @@ python store/tax_finance/mpf_check.py --input <值> --sheet <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--old`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Date | 必填 | 日期 |
+| Report | 必填 | - |
+| Amount | 必填 | 金額 |
+| Count | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--new`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Date | 必填 | 日期 |
+| Report | 必填 | - |
+| Amount | 必填 | 金額 |
+| Count | 可選 | - |
+
+**3. 第一張工作表（名稱任意）**（參數 `--explained`，可選）
+- Amount＝新減舊
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Date | 必填 | 日期 |
+| Report | 必填 | - |
+| Amount | 必填 | 金額 |
+| Reason | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Date=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -15444,6 +18487,22 @@ python store/tax_finance/parallel_run_compare.py --old <值> --new <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--payments`，必須）
+- 付款表，欄位：Vendor、Date、Amount，可加 Document、Approver、Description
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Vendor | 必填 | 供應商 |
+| Date | 必填 | 日期 |
+| Amount | 必填 | 金額 |
+| Document | 可選 | - |
+| Approver | 可選 | - |
+| Description | 可選 | 描述、內容、說明 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Vendor=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -15530,6 +18589,35 @@ python store/tax_finance/payment_split_detect.py --payments <值> --limit <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--payroll`，必須）
+- 「+ 」開頭嘅欄當收入、「- 」開頭當扣款
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Employee ID | 必填 | - |
+| Name | 必填 | - |
+| Basic Salary | 必填 | - |
+| Position | 可選 | - |
+| Department | 可選 | - |
+| Pay Period | 可選 | - |
+| Pay Date | 可選 | - |
+| Bank Account | 可選 | - |
+| Allowance | 可選 | - |
+| Overtime | 可選 | - |
+| Commission | 可選 | - |
+| Bonus | 可選 | - |
+| Other Earnings | 可選 | - |
+| Employee MPF | 可選 | - |
+| Leave Deduction | 可選 | - |
+| Other Deductions | 可選 | - |
+| Employer MPF | 可選 | - |
+| Annual Leave Balance | 可選 | - |
+| Net Pay | 可選 | - |
+
+**唔同名點算**：欄名唔同：將標題改成一樣；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -15599,6 +18687,19 @@ python store/tax_finance/payslip_generator.py --payroll <值> --company <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--input`，必須）
+- 直表：Account、Period、Amount；橫表：Account 加每月一欄，例如 2026-11
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Account | 必填 | `--account-col` |
+| Period | 可選 | `--period-col` |
+| Amount | 可選 | `--amt-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -15681,6 +18782,20 @@ python store/tax_finance/pl_yoy_mom.py --input <值> --account-col <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--input`，必須）
+- End＝服務期最後一日
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Item | 必填 | `--item-col` |
+| Amount | 必填 | `--amt-col` |
+| Start | 必填 | `--start-col` |
+| End | 必填 | `--end-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -15761,6 +18876,31 @@ python store/tax_finance/prepayment_schedule.py --input <值> --sheet <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--tb`，必須）
+- 借方正數；分開借貸兩欄就填 --debit-col、--credit-col，唔使 Balance
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Account | 必填 | `--acct-col` |
+| Name | 必填 | `--name-col` |
+| Balance | 必填 | `--bal-col` |
+| （你用 --debit-col 填嘅欄名） | 可選 | `--debit-col` |
+| （你用 --credit-col 填嘅欄名） | 可選 | `--credit-col` |
+
+**2. 第一張工作表（名稱任意）**（參數 `--map`，必須）
+- Statement＝PL / BS；Account 可以寫範圍，例如 4000-4999
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Account | 必填 | `--acct-col` |
+| Statement | 必填 | - |
+| Line | 必填 | - |
+| Order | 可選 | - |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `load_workbook()` 讀取資料檔
@@ -15835,6 +18975,10 @@ python store/tax_finance/tb_to_financials.py --tb <值> --map <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填參數就得
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -15903,6 +19047,27 @@ python store/tax_finance/uat_credit_limit_cases.py --limit <值> --grace <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--invoices`，必須）
+- 發票表，欄位：Invoice、Date、Terms（NET30、EOM30、EOM+1D15、COD），可加 System Due
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Invoice | 必填 | 發票編號、Invoice No |
+| Date | 必填 | 日期 |
+| Terms | 必填 | - |
+| System Due | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--holidays`，可選）
+- 公眾假期表，欄位：Date
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Date | 必填 | 日期 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Invoice=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -15978,6 +19143,10 @@ python store/tax_finance/uat_due_date_expected.py --invoices <值> --holidays <�
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填參數就得
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -16049,6 +19218,21 @@ python store/tax_finance/uat_rounding_matrix.py --tax <值> --discount <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--payments`，必須）
+- 付款表，欄位：Vendor、Amount、Payment Date，可加 Due Date、Invoice Date
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Vendor | 必填 | 供應商 |
+| Amount | 必填 | 金額 |
+| Payment Date | 必填 | - |
+| Due Date | 可選 | 到期日 |
+| Invoice Date | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Vendor=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -16123,6 +19307,22 @@ python store/tax_finance/vendor_payment_profile.py --payments <值> --top <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--data`，必須）
+- 月結表，欄位：Period、Revenue、COGS、AR、AP、Inventory（每列一個月）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Period | 必填 | - |
+| Revenue | 必填 | - |
+| COGS | 必填 | - |
+| AR | 必填 | - |
+| AP | 必填 | - |
+| Inventory | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Period=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -16200,6 +19400,10 @@ python store/tax_finance/working_capital_days.py --data <值> --months <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填網址
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -16268,6 +19472,14 @@ python store/web/announcement_pdf_links.py --url <值> --keyword <值>
 **自動推斷主要動作**：
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--expected`，必須）
+- 預期 JSON 檔
+
+**2. 唔係工作表**（參數 `--actual`，必須）
+- 實際 JSON 檔
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -16343,6 +19555,10 @@ python store/web/api_json_compare.py --expected <值> --actual <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填 API 網址
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -16424,6 +19640,22 @@ python store/web/api_json_to_table.py --url <值> --param <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 個案表，欄位：Case ID、Method、URL、Expected Status，可加 Body（JSON）、Contains
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Method | 必填 | - |
+| URL | 必填 | - |
+| Expected Status | 必填 | - |
+| Body | 可選 | - |
+| Contains | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -16503,6 +19735,10 @@ python store/web/api_uat_runner.py --cases <值> --hosts <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填網址
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -16580,6 +19816,21 @@ python store/web/broken_link_checker.py --url <值> --depth <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--sources`，必須）
+- 有 URL 就唔使填 Tenor、Rate %；手填利率就兩樣都要
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Bank | 必填 | - |
+| URL | 可選 | - |
+| Match | 可選 | - |
+| Tenor | 可選 | - |
+| Rate % | 可選 | - |
+
+**唔同名點算**：欄名唔同：將標題改成一樣；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -16664,6 +19915,10 @@ python store/web/deposit_rate_compare.py --sources <值> --tenors <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+唔使準備檔案，填網址
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -16746,6 +20001,11 @@ python store/web/fx_rates_scraper.py --url <值> --match <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--sources-file`，同其他來源揀一樣）
+- 文字檔，每行一個網址；或者用 --source
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -16825,6 +20085,21 @@ python store/web/gov_notice_monitor.py --source <值> --sources-file <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--file`，可選）
+- 留空就自動下載；或者已儲存嘅 JSON
+
+**2. 第一張工作表（名稱任意）**（參數 `--extra-holidays`，可選）
+- 只收 CSV
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Date | 必填 | - |
+| Name | 必填 | - |
+
+**唔同名點算**：欄名唔同：將標題改成一樣；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -16895,6 +20170,11 @@ python store/web/hk_holidays_calendar.py --lang <值> --file <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--file`，同其他來源揀一樣）
+- 已儲存嘅網頁 .html；或者用 --url
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `open()` 讀取檔案
@@ -16964,6 +20244,11 @@ python store/web/html_table_to_excel.py --url <值> --file <值>
 
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--file`，同其他來源揀一樣）
+- 已儲存嘅網頁 .html；或者用 --url
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -17050,6 +20335,11 @@ python store/web/image_downloader.py --url <值> --file <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--file`，同其他來源揀一樣）
+- 已儲存嘅網頁 .html；或者用 --url
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -17141,6 +20431,26 @@ python store/web/job_salary_scraper.py --url <值> --file <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--log`，必須）
+- 登入紀錄表，欄位：User、Time、Event（Success、Fail、Locked、Unlock、Logout、Timeout、Activity）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| User | 必填 | 用戶、使用者 |
+| Time | 必填 | - |
+| Event | 必填 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--holidays`，可選）
+- 公眾假期表，欄位：Date
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Date | 必填 | 日期 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 User=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -17216,6 +20526,11 @@ python store/web/login_log_check.py --log <值> --max-fails <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--urls-file`，同其他來源揀一樣）
+- 文字檔，每行一個網址；或者用 --url
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -17290,6 +20605,14 @@ python store/web/page_change_monitor.py --url <值> --urls-file <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 - 處理 PDF 單據或月結單
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--pdf`，同其他來源揀一樣）
+- PDF 檔
+
+**2. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- PDF 資料夾
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -17379,6 +20702,19 @@ python store/web/pdf_report_search.py --pdf <值> --folder <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--watchlist`，必須）
+- 只收 CSV
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Item | 必填 | - |
+| URL | 必填 | - |
+| Selector | 可選 | - |
+
+**唔同名點算**：欄名唔同：將標題改成一樣；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -17456,6 +20792,11 @@ python store/web/price_change_tracker.py --watchlist <值> --history <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--file`，同其他來源揀一樣）
+- 已儲存嘅 .html / .csv / .json，或者用 --url；表要有 --key-cols、--price-col 填嘅欄（可加 --area-col、--group-col）
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -17538,6 +20879,11 @@ python store/web/public_table_tracker.py --url <值> --file <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--feeds-file`，同其他來源揀一樣）
+- 文字檔，每行一個 RSS 網址；或者用 --feed
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -17609,6 +20955,11 @@ python store/web/rss_digest.py --feed <值> --feeds-file <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--file`，同其他來源揀一樣）
+- 已儲存嘅 sitemap .xml；或者用 --url
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -17692,6 +21043,11 @@ python store/web/sitemap_export.py --url <值> --file <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--symbols-file`，同其他來源揀一樣）
+- 文字檔，每行一個股票代號；或者用 --symbols
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -17765,6 +21121,20 @@ python store/web/stock_price_history.py --symbols <值> --symbols-file <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--urls`，必須）
+- 網址表，欄位：Name、URL，可加 Expected Status（預設 200）、Contains（頁面要有嘅字）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Name | 必填 | 姓名、名稱 |
+| URL | 必填 | - |
+| Expected Status | 可選 | - |
+| Contains | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Name=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -17841,6 +21211,11 @@ python store/web/uat_env_health.py --urls <值> --timeout <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--har`，必須）
+- 瀏覽器匯出嘅 HAR 檔
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -17909,6 +21284,11 @@ python store/web/uat_har_analyzer.py --har <值> --slow <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--log`，必須）
+- 日誌檔或資料夾（.log / .txt）
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -17985,6 +21365,18 @@ python store/web/uat_log_errors.py --log <值> --from <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--file`，必須）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Key | 必填 | - |
+| EN | 必填 | `--base` |
+| ZH | 必填 | `--target` |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Key=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -18064,6 +21456,18 @@ python store/web/ui_translation_check.py --file <值> --base <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--urls-file`，同其他來源揀一樣）
+- 亦可以用 .txt，每行一個網址
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| URL | 必填 | - |
+| Name | 可選 | - |
+
+**唔同名點算**：欄名唔同：將標題改成一樣；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -18138,6 +21542,17 @@ python store/web/url_health_check.py --urls-file <值> --url <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--list`，同其他來源揀一樣）
+- 有網址清單先需要；否則用 --url
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| PDF URL | 必填 | `--url-col` |
+
+**唔同名點算**：欄名唔同：填返表入面列明嘅欄名參數；冇參數嘅欄要將標題改成一樣。欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -18214,6 +21629,14 @@ python store/web/web_attachment_downloader.py --url <值> --list <值>
 
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--urls-file`，同其他來源揀一樣）
+- 文字檔，每行一個網址；或者用 --url
+
+**2. 唔係工作表**（參數 `--file`，同其他來源揀一樣）
+- 已儲存嘅網頁 .html
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -18296,6 +21719,26 @@ python store/web/web_to_markdown.py --url <值> --urls-file <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--input`，必須）
+- Type＝AR / AP / Bank
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Type | 必填 | - |
+| Party | 必填 | - |
+| Balance | 必填 | - |
+| Address | 可選 | - |
+| Attn | 可選 | - |
+| Currency | 可選 | - |
+| Ref | 可選 | - |
+
+**2. 唔係工作表**（參數 `--template`，可選）
+- 自訂 Word 範本，用 {{Party}}、{{Balance}} 等變數；留空就用內置格式
+
+**唔同名點算**：欄名唔同：將標題改成一樣；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -18370,6 +21813,14 @@ python store/word/audit_confirmations.py --input <值> --company <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--left`，必須）
+- 英文版 .docx
+
+**2. 唔係工作表**（參數 `--right`，必須）
+- 中文版 .docx
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 - **寫入 / 輸出結果**：主要透過畫面 `print()` 輸出文字結果
@@ -18436,6 +21887,22 @@ python store/word/bilingual_side_by_side.py --left <值> --right <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--contracts`，必須）
+- 合約表，欄位：Contract、End Date，可加 Notice Days（通知期日數）、Party、Owner、Auto Renew
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Contract | 必填 | - |
+| End Date | 必填 | - |
+| Notice Days | 可選 | - |
+| Party | 可選 | - |
+| Owner | 可選 | 負責人、Assignee |
+| Auto Renew | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Contract=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -18517,6 +21984,11 @@ python store/word/contract_calendar.py --contracts <值> --remind <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- Word 合約資料夾 (.docx)
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -18580,6 +22052,25 @@ python store/word/contract_terms_extractor.py --folder <值> --out <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Title、Status、Severity，可加 Impact、Workaround、Target Version、Module、Owner
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Title | 必填 | 標題、名稱、Summary |
+| Status | 必填 | 狀態 |
+| Severity | 必填 | 嚴重程度 |
+| Impact | 可選 | - |
+| Workaround | 可選 | - |
+| Target Version | 可選 | - |
+| Module | 可選 | 模組、功能模組 |
+| Owner | 可選 | 負責人、Assignee |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -18653,6 +22144,23 @@ python store/word/defect_known_issues.py --defects <值> --status <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--doc`，必須）
+- Word 版本說明檔 (.docx)
+
+**2. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Version、Status，可加 Title
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Version | 必填 | 版本 |
+| Status | 必填 | 狀態 |
+| Title | 可選 | 標題、名稱、Summary |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -18732,6 +22240,14 @@ python store/word/defect_release_note_check.py --doc <值> --defects <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--file`，同其他來源揀一樣）
+- Word 檔 (.docx)
+
+**2. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- Word 檔資料夾
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -18802,6 +22318,14 @@ python store/word/docx_comments_extract.py --file <值> --folder <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--old`，必須）
+- 舊版 .docx
+
+**2. 唔係工作表**（參數 `--new`，必須）
+- 新版 .docx
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -18866,6 +22390,14 @@ python store/word/docx_compare_report.py --old <值> --new <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--file`，同其他來源揀一樣）
+- Word / Excel / PowerPoint 檔
+
+**2. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- 檔案資料夾
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -18926,6 +22458,14 @@ python store/word/docx_extract_images.py --file <值> --folder <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--file`，同其他來源揀一樣）
+- Word 檔 (.docx)
+
+**2. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- Word 檔資料夾
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -19000,6 +22540,14 @@ python store/word/docx_link_checker.py --file <值> --folder <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- Word 檔資料夾
+
+**2. 唔係工作表**（參數 `--file`，同其他來源揀一樣）
+- Word 檔 (.docx)
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -19067,6 +22615,14 @@ python store/word/docx_to_markdown.py --folder <值> --file <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- Word 檔資料夾
+
+**2. 唔係工作表**（參數 `--file`，同其他來源揀一樣）
+- Word 檔 (.docx)
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 - **寫入 / 輸出結果**：主要透過畫面 `print()` 輸出文字結果
@@ -19133,6 +22689,50 @@ python store/word/docx_watermark_footer.py --folder <值> --file <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--criteria`，必須）
+- 完成準則表，欄位：準則、門檻、實際、結果（可以直接用完成準則評估工具嘅輸出）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| 準則 | 必填 | - |
+| 門檻 | 必填 | - |
+| 實際 | 必填 | - |
+| 結果 | 必填 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--defects`，可選）
+- 缺陷表，欄位：Defect ID、Severity、Status，可加 Title、Workaround
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Severity | 必填 | 嚴重程度 |
+| Status | 必填 | 狀態 |
+| Title | 可選 | 標題、名稱、Summary |
+| Workaround | 可選 | - |
+
+**3. 第一張工作表（名稱任意）**（參數 `--migration`，可選）
+- 遷移核對表，欄位：資料表、結果（可以直接用控制總數核對工具嘅輸出）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| 資料表 | 必填 | - |
+| 結果 | 必填 | - |
+
+**4. 第一張工作表（名稱任意）**（參數 `--risks`，可選）
+- 風險表，欄位：Risk、Impact、Likelihood（1 至 5），可加 Mitigation、Owner
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Risk | 必填 | - |
+| Impact | 必填 | - |
+| Likelihood | 必填 | - |
+| Mitigation | 可選 | - |
+| Owner | 可選 | 負責人、Assignee |
+
+**唔同名點算**：欄名唔同：填 --map，例如 準則=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -19214,6 +22814,14 @@ python store/word/go_nogo_pack.py --criteria <值> --defects <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）；可以用 --sheet 指定**（參數 `--data`，必須）
+- 每列一封信；欄名要同範本 {{欄名}} 一樣
+
+**2. 唔係工作表**（參數 `--template`，必須）
+- Word 範本，用 {{欄名}} 做變數
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -19290,6 +22898,14 @@ python store/word/mail_merge_letters.py --template <值> --data <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--input`，同其他來源揀一樣）
+- Word 會議紀錄 (.docx)
+
+**2. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- Word 檔資料夾
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -19359,6 +22975,14 @@ python store/word/meeting_action_items.py --input <值> --folder <值>
 **自動推斷主要動作**：
 - 執行本地計算或邏輯處理並輸出文字結果
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- Word 檔資料夾，按檔名次序
+
+**2. 唔係工作表**（參數 `--files`，同其他來源揀一樣）
+- 指定 Word 檔
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 - **寫入 / 輸出結果**：主要透過畫面 `print()` 輸出文字結果
@@ -19422,6 +23046,11 @@ python store/word/merge_word_docs.py --folder <值> --files <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
+
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--data`，可選）
+- 可選；工作表名同章節名一樣就會放入嗰章，否則放附錄
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -19494,6 +23123,24 @@ python store/word/monthly_report_cover.py --company <值> --title <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. KPI**（參數 `--data`，必須）
+- 按欄位次序讀，標題文字唔拘；A 欄名稱要同範本 {{名稱}} 一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| A 欄 名稱 | 必填 | - |
+| B 欄 數值 | 必填 | - |
+
+**2. （其他工作表，名稱自由）**（參數 `--data`，必須）
+- 範本寫 {{TABLE:工作表名}} 就會插入成表格
+
+**3. 唔係工作表**（參數 `--template`，必須）
+- Word 範本
+
+**唔同名點算**：按欄位次序讀，標題文字唔拘；工作表名要一樣
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_excel()` 讀取資料檔
@@ -19562,6 +23209,20 @@ python store/word/monthly_report_filler.py --template <值> --data <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--data`，必須）
+- 每列一份文件；其他欄名要同範本 {{欄名}} 一樣
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Module | 必填 | `--name-col` |
+
+**2. 唔係工作表**（參數 `--template`，可選）
+- Word 範本；留空就用內置格式
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -19648,6 +23309,11 @@ python store/word/signoff_word_fill.py --data <值> --template <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--json`，必須）
+- SOP JSON 檔；可以用 --sample 產生範本
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `open()` 讀取檔案
@@ -19708,6 +23374,11 @@ python store/word/sop_from_json.py --json <值> --sample <值>
 **自動推斷主要動作**：
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--doc`，必須）
+- Word 會議紀錄 (.docx)
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -19780,6 +23451,34 @@ python store/word/uat_acceptance_from_minutes.py --doc <值> --words <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 執行表，欄位：Case ID、Result，可加 Date、Module、Title、Remark
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Result | 必填 | 結果、測試結果 |
+| Date | 可選 | 日期 |
+| Module | 可選 | 模組、功能模組 |
+| Title | 可選 | 標題、名稱、Summary |
+| Remark | 可選 | - |
+
+**2. 第一張工作表（名稱任意）**（參數 `--defects`，可選）
+- 缺陷表，欄位：Defect ID、Severity、Status，可加 Title、Owner、Created
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Severity | 必填 | 嚴重程度 |
+| Status | 必填 | 狀態 |
+| Title | 可選 | 標題、名稱、Summary |
+| Owner | 可選 | 負責人、Assignee |
+| Created | 可選 | 開單日期、Created Date |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -19861,6 +23560,25 @@ python store/word/uat_daily_report.py --cases <值> --defects <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- 證據資料夾，每個個案一個子資料夾，名稱＝Case ID
+
+**2. 第一張工作表（名稱任意）**（參數 `--cases`，可選）
+- 個案表，欄位：Case ID，可加 Title、Tester、Result、Actual、Expected
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Title | 可選 | 標題、名稱、Summary |
+| Tester | 可選 | 測試員、Tested By |
+| Result | 可選 | 結果、測試結果 |
+| Actual | 可選 | 實際結果、Actual Result |
+| Expected | 可選 | 預期結果、Expected Result |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -19933,6 +23651,41 @@ python store/word/uat_evidence_report.py --folder <值> --cases <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
+
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Cause（原因），可加 Severity、Module、Created、Closed
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Cause | 必填 | - |
+| Severity | 可選 | 嚴重程度 |
+| Module | 可選 | 模組、功能模組 |
+| Created | 可選 | 開單日期、Created Date |
+| Closed | 可選 | 關閉日期、Closed Date |
+
+**2. 第一張工作表（名稱任意）**（參數 `--delays`，可選）
+- 延誤表，欄位：Task、Planned、Actual，可加 Reason
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Task | 必填 | - |
+| Planned | 必填 | - |
+| Actual | 必填 | 實際結果、Actual Result |
+| Reason | 可選 | - |
+
+**3. 第一張工作表（名稱任意）**（參數 `--survey`，可選）
+- 問卷表，欄位：Module、Score，可加 Comment
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Module | 必填 | 模組、功能模組 |
+| Score | 必填 | - |
+| Comment | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -20007,6 +23760,21 @@ python store/word/uat_lessons_report.py --defects <值> --delays <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--stories`，必須）
+- 用戶故事表，欄位：ID、Role、Action、Benefit，可加 Criteria（每行一條驗收條件）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| ID | 必填 | 編號、Req ID、需求編號、Requirement ID |
+| Role | 必填 | 角色 |
+| Action | 必填 | - |
+| Benefit | 可選 | - |
+| Criteria | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
@@ -20074,6 +23842,21 @@ python store/word/uat_story_to_gwt.py --stories <值> --map <值>
 **自動推斷主要動作**：
 - 讀取外部檔案或 `data_in/` 資料
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- Word 檔資料夾
+
+**2. 第一張工作表（名稱任意）**（參數 `--pairs-file`，同其他來源揀一樣）
+- Excel 係按第 1、2 欄讀；唔用檔案可以改用 --pair
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Find | 必填 | - |
+| Replace | 必填 | - |
+
+**唔同名點算**：欄名唔同：將標題改成一樣；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -20147,6 +23930,14 @@ python store/word/word_batch_replace.py --folder <值> --pair <值>
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--input`，同其他來源揀一樣）
+- Word 檔 (.docx)
+
+**2. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- Word 檔資料夾
+
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
 **寫入 / 輸出結果**：
@@ -20210,6 +24001,14 @@ python store/word/word_doc_stats.py --input <值> --folder <值>
 **自動推斷主要動作**：
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--file`，必須）
+- Word 檔 (.docx)
+
+**2. 唔係工作表**（參數 `--template`，可選）
+- 標準 Word 範本
 
 ## 輸入與輸出
 - **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
@@ -20279,6 +24078,14 @@ python store/word/word_style_check.py --file <值> --template <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--input`，同其他來源揀一樣）
+- Word 檔 (.docx)
+
+**2. 唔係工作表**（參數 `--folder`，同其他來源揀一樣）
+- Word 檔資料夾
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -20351,6 +24158,14 @@ python store/word/word_tables_to_excel.py --input <值> --folder <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--template`，必須）
+- Word 範本 (.docx)
+
+**2. 第一張工作表（名稱任意）**（參數 `--data`，可選）
+- 資料表；欄名要同範本變數一樣
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：
@@ -20426,6 +24241,30 @@ python store/word/word_template_vars.py --template <值> --data <值>
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
+
+## 要準備嘅工作表同欄位對照
+
+**1. 唔係工作表**（參數 `--folder`，必須）
+- Word 檔資料夾 (.docx)
+
+**2. 第一張工作表（名稱任意）**（參數 `--terms`，必須）
+- 用字表，欄位：Wrong、Correct，可加 Note
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Wrong | 必填 | - |
+| Correct | 必填 | - |
+| Note | 可選 | - |
+
+**3. 第一張工作表（名稱任意）**（參數 `--pairs`，可選）
+- 中英名稱表，欄位：English、Chinese（同一段有英文但冇中文會提示）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| English | 必填 | - |
+| Chinese | 必填 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Wrong=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
 
 ## 輸入與輸出
 **讀取 / 輸入來源**：

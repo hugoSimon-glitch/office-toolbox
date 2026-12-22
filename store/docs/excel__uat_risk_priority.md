@@ -32,6 +32,22 @@
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
+- 個案表，欄位：Case ID、Impact、Likelihood（1 至 5），可加 Change（1 至 5）、Module、Title
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Case ID | 必填 | 個案編號、測試個案編號、Test Case ID、TC ID、Case No |
+| Impact | 必填 | - |
+| Likelihood | 必填 | - |
+| Change | 可選 | - |
+| Module | 可選 | 模組、功能模組 |
+| Title | 可選 | 標題、名稱、Summary |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Case ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

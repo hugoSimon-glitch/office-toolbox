@@ -32,6 +32,22 @@
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--contracts`，必須）
+- 合約表，欄位：Contract、End Date，可加 Notice Days（通知期日數）、Party、Owner、Auto Renew
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Contract | 必填 | - |
+| End Date | 必填 | - |
+| Notice Days | 可選 | - |
+| Party | 可選 | - |
+| Owner | 可選 | 負責人、Assignee |
+| Auto Renew | 可選 | - |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Contract=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

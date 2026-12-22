@@ -12,6 +12,7 @@
 - `app.py`：Flask 主程式 + 所有 REST API + 腳本執行器
 - `doc_analyzer.py`：Python AST 自動檢查並產生中文 Markdown 說明（`store/DOCS.md`）
 - `vba_manager.py`：VBA `.bas` 掃描、品質檢查、建議清單與中文 `.md` 讀取
+- `tool_specs.json` / `tool_specs.py`：每個工具要準備嘅工作表同欄位對照（介面、說明文件都係讀呢份）
 - `json_store.py`：所有 JSON 一律用 `read_json` / `write_json`（自動備份至 `workspace/backups/json/`；檔案損壞會報錯，唔好自行改為當空白處理）
 - `backup_manager.py`：工具庫 ZIP 備份 / 還原
 - `templates/index.html` / `static/style.css` / `static/app.js`：單頁 UI
@@ -27,6 +28,15 @@
    - 由介面執行時，工作目錄係 `data_out`，輸入檔名會由 `app.py` 自動轉成完整路徑；預設輸出唔好寫喺輸入檔隔離。新增輸出類參數要加入 `app.py` 嘅 `OUTPUT_FLAGS`。
 3. 執行完畢以 `print(...)` 輸出清楚嘅繁中結果摘要；有錯誤就 print 清楚原因並 `sys.exit(1)`。
 4. 盡量優先用標準庫 + 已安裝套件（`pandas`, `openpyxl`, `numpy`）。如需要新套件，於 docstring 明確註明 `pip install ...`。
+
+## 工作表同欄位對照（每個 Python / VBA 工具必須有）
+新增或者改動任何 `store/**/*.py`、`vba_store/store/**/*.bas` 時，要同步更新 `tool_specs.json`（key：`py:<檔名>` / `vba:<模組檔名>`），列明：
+1. 要準備邊個檔案 / 工作表：確實工作表名；冇固定名就寫明「第一張」或「目前工作表」；唔使準備都要寫明（`kind: none`）。
+2. 每個欄位：欄名（按位置讀就加 `col` 欄位字母）、必填定可選、亦認得嘅欄名（`aliases`）、改欄名參數（`option`）。
+3. `need`：`must` / `optional` / `either`（同其他來源揀一樣）；工具自動建立嘅表加 `auto: true`。
+4. `remap`：欄名或者工作表名唔同時點改。
+
+檔案好大，搜尋相近工具照格式加，唔好成份讀。改完一定要行 `python tests/check_tool_specs.py`；回覆用戶時亦要列出工作表名同欄位對照。
 
 ## 慳 Token 協作守則
 - 只修改與任務相關嘅檔案，唔好無故重構整個專案。

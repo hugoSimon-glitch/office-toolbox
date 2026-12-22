@@ -40,6 +40,35 @@
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--payroll`，必須）
+- 「+ 」開頭嘅欄當收入、「- 」開頭當扣款
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Employee ID | 必填 | - |
+| Name | 必填 | - |
+| Basic Salary | 必填 | - |
+| Position | 可選 | - |
+| Department | 可選 | - |
+| Pay Period | 可選 | - |
+| Pay Date | 可選 | - |
+| Bank Account | 可選 | - |
+| Allowance | 可選 | - |
+| Overtime | 可選 | - |
+| Commission | 可選 | - |
+| Bonus | 可選 | - |
+| Other Earnings | 可選 | - |
+| Employee MPF | 可選 | - |
+| Leave Deduction | 可選 | - |
+| Other Deductions | 可選 | - |
+| Employer MPF | 可選 | - |
+| Annual Leave Balance | 可選 | - |
+| Net Pay | 可選 | - |
+
+**唔同名點算**：欄名唔同：將標題改成一樣；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

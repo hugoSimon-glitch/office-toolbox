@@ -34,6 +34,11 @@
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 全部工作表（名稱任意）**（參數 `--book`，必須）
+- 每張工作表＝一個資料表，名稱同欄名要同 --root、--links 填嘅一樣，例如 Invoices.CustID=Customers.CustID
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_excel()` 讀取資料檔

@@ -7,6 +7,7 @@
 3. **交接習慣**：
    - 開始前先睇 `TASK_LOG.md` 最新 5 行。
    - 完成功能或修正後，更新 `TASK_LOG.md`。
+   - 新增或改動 Python / VBA 工具，必須更新 `tool_specs.json`（工作表名 + 欄位對照，格式見 `CLAUDE.md`），再行 `python tests/check_tool_specs.py`。
 4. **安全原則**：
    - 所有檔案路徑操作必須限制喺本專案目錄內（防止 Path Traversal）。
    - `workspace/data_in/` 與 `workspace/data_out/` 可能包含真實會計數據，建議切勿隨便將內容貼上外部服務。

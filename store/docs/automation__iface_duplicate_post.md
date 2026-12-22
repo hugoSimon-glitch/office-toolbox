@@ -32,6 +32,30 @@
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--txns`，必須）
+- 重送後目標系統交易表，欄位：Document、Reference、Amount，可加 Party、Date、Created
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Document | 必填 | - |
+| Reference | 必填 | - |
+| Amount | 必填 | 金額 |
+| Party | 可選 | - |
+| Date | 可選 | 日期 |
+| Created | 可選 | 開單日期、Created Date |
+
+**2. 第一張工作表（名稱任意）**（參數 `--source`，可選）
+- 來源檔，欄位：Reference、Amount（用嚟確認冇漏）
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Reference | 必填 | - |
+| Amount | 必填 | 金額 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Document=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

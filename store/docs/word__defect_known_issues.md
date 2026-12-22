@@ -31,6 +31,25 @@
 - 讀取外部檔案或 `data_in/` 資料
 - 用 pandas 進行表格整理、篩選或計算
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
+- 缺陷表，欄位：Defect ID、Title、Status、Severity，可加 Impact、Workaround、Target Version、Module、Owner
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Defect ID | 必填 | 缺陷編號、Bug ID、Issue Key |
+| Title | 必填 | 標題、名稱、Summary |
+| Status | 必填 | 狀態 |
+| Severity | 必填 | 嚴重程度 |
+| Impact | 可選 | - |
+| Workaround | 可選 | - |
+| Target Version | 可選 | - |
+| Module | 可選 | 模組、功能模組 |
+| Owner | 可選 | 負責人、Assignee |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Defect ID=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔

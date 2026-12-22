@@ -33,6 +33,22 @@
 - 用 pandas 進行表格整理、篩選或計算
 - 產生 / 匯出 Excel (.xlsx) 報表
 
+## 要準備嘅工作表同欄位對照
+
+**1. 第一張工作表（名稱任意）**（參數 `--payments`，必須）
+- 付款表，欄位：Vendor、Date、Amount，可加 Document、Approver、Description
+
+| 欄位 | 必填 | 亦認得 / 改欄名參數 |
+| --- | --- | --- |
+| Vendor | 必填 | 供應商 |
+| Date | 必填 | 日期 |
+| Amount | 必填 | 金額 |
+| Document | 可選 | - |
+| Approver | 可選 | - |
+| Description | 可選 | 描述、內容、說明 |
+
+**唔同名點算**：欄名唔同：填 --map，例如 Vendor=你嘅欄名（幾個用 ; 分隔）；欄位次序唔拘
+
 ## 輸入與輸出
 **讀取 / 輸入來源**：
 - `pd.read_csv()` 讀取資料檔
