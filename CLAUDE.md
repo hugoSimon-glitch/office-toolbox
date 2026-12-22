@@ -15,10 +15,15 @@
 - `tool_specs.json` / `tool_specs.py`：每個工具要準備嘅工作表同欄位對照（介面、說明文件都係讀呢份）
 - `json_store.py`：所有 JSON 一律用 `read_json` / `write_json`（自動備份至 `workspace/backups/json/`；檔案損壞會報錯，唔好自行改為當空白處理）
 - `backup_manager.py`：工具庫 ZIP 備份 / 還原
+- `project_manager.py`：項目 / 期間資料夾（`workspace/projects/<項目>/data_in|data_out`）；`app.py` 嘅 `DATA_IN_DIR` / `DATA_OUT_DIR` 會跟目前項目轉，唔好寫死路徑
+- `input_checker.py`：執行前檢查檔案 / 工作表 / 欄名、產生空白範本（全部按 `tool_specs.json`，所以規格要準）
+- `workflow_engine.py`：工作流（預載流程、UAT 流程、`{{step1}}` / `{{cases}}` 引用、出錯就停）
+- `uat_dashboard.py`：UAT Toolbox 主頁數字；結果 / 狀態寫法要同 UAT 工具一致
 - `templates/index.html` / `static/style.css` / `static/app.js`：單頁 UI
 - `store/registry.json` & `store/<category>/<script>.py`：正式 Python 工具庫；分類：`excel`、`invoice_pdf`、`tax_finance`、`word`、`web`、`database`、`automation`。`registry.json` 好大，用搜尋，唔好成份讀
 - `vba_store/store/<category>/mod_*.bas` & `vba_store/docs/*.md`：正式 VBA 模組庫；分類以檔頭 `@Category` 為準（唔係資料夾名）：`uat`、`reconciliation`、`closing`、`files`、`cleaning`、`export` + `vba_store/suggest/categories.json` 自訂分類。UAT 相關模組一律用 `uat`
 - `tests/run_store_tests.py`：用假資料測試 Store 腳本（唔會連外網）
+- `tests/test_toolbox_features.py`：測試項目資料夾、檢查、範本、工作流、UAT 主頁（喺暫存副本執行）
 - `workspace/drafts/`、`workspace/data_in/`、`workspace/data_out/`：Python 工作區
 - `suggest/ideas.json`、`suggest/prompts.json`、`vba_store/suggest/suggestions.json`：建議與 Prompt 庫
 

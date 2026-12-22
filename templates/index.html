@@ -18,6 +18,14 @@
         </div>
       </div>
 
+      <div class="project-bar js-online">
+        <label for="project-select">目前項目 / 期間</label>
+        <div class="project-row">
+          <select id="project-select" onchange="switchProject(this.value)" title="每個項目有自己嘅輸入夾同輸出夾"></select>
+          <button type="button" onclick="openProjectModal()" title="開新項目 / 管理項目" aria-label="開新項目或者管理項目">＋</button>
+        </div>
+      </div>
+
       <nav class="nav">
         <button class="nav-btn active" data-tab="overview">
           <span class="nav-ico">🏠</span><span>總覽</span>
@@ -32,6 +40,10 @@
         </button>
         <button class="nav-btn" data-tab="combined">
           <span class="nav-ico">🔗</span><span>PY + VBA 組合</span>
+        </button>
+        <button class="nav-btn" data-tab="uat">
+          <span class="nav-ico">✅</span><span>UAT Toolbox</span>
+          <span class="nav-badge" id="badge-uat">0</span>
         </button>
         <button class="nav-btn" data-tab="workspace">
           <span class="nav-ico">🧪</span><span>Python 工作區</span>
@@ -206,7 +218,7 @@
           <div class="card-head" style="flex-wrap:wrap; gap:8px;">
             <div>
               <h2>⚡ 月結 / 審計批次工作流（PY + VBA 串聯執行）</h2>
-              <div class="editor-status">Python 步驟可一鍵順序自動執行（自動用目前預設輸入/輸出夾）；VBA 步驟提供一鍵開啟/複製/下載匯入 Excel。</div>
+              <div class="editor-status">每步可以設定參數、用上一步嘅輸出做輸入，出錯就停；執行前會先檢查檔案。VBA 步驟要喺 Excel 執行。</div>
             </div>
             <button type="button" class="btn btn-sm btn-primary" id="btn-new-workflow">+ 新增自訂流程</button>
           </div>
@@ -232,6 +244,68 @@
             </select>
           </div>
           <div class="store-grid" id="combined-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB: UAT Toolbox -->
+      <section class="tab-panel" id="tab-uat">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head" style="flex-wrap:wrap;">
+            <h2>📌 <span id="uat-project">UAT 項目</span></h2>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm btn-ghost" onclick="toggleUatConfig()">⚙️ 設定檔案</button>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="loadUatStatus()">↻ 重新計算</button>
+            </div>
+          </div>
+          <div id="uat-hint"></div>
+          <div id="uat-config" class="uat-config hidden">
+            <div class="form-group">
+              <label for="uat-cases">執行表（Case ID、Result，可加 Module、Round）</label>
+              <input type="text" id="uat-cases" class="input" list="uat-files" placeholder="例：UAT_Master.xlsx" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="uat-defects">缺陷清單（Defect ID、Severity、Status）</label>
+              <input type="text" id="uat-defects" class="input" list="uat-files" placeholder="例：Defects.xlsx" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="uat-evidence">證據資料夾（入面每個個案一個子資料夾）</label>
+              <input type="text" id="uat-evidence" class="input" list="uat-folders" placeholder="可以留空，例：Evidence" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="uat-map">欄名對照（欄名唔同先填）</label>
+              <input type="text" id="uat-map" class="input" placeholder="例：Case ID=個案號碼;Result=判定" autocomplete="off" />
+            </div>
+            <datalist id="uat-files"></datalist>
+            <datalist id="uat-folders"></datalist>
+            <div class="btn-row uat-config-foot">
+              <label class="btn btn-sm btn-ghost upload-label">📤 上傳檔案<input type="file" multiple hidden onchange="uploadUatFiles(this.files); this.value='';" /></label>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="openFolder('data_in')">📂 打開輸入夾</button>
+              <button type="button" class="btn btn-sm btn-success" onclick="saveUatConfig()">💾 儲存並計算</button>
+            </div>
+          </div>
+          <div id="uat-status"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head"><h2>⚡ UAT 現成流程</h2></div>
+          <div id="uat-workflows" class="wf-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="flex-wrap:wrap;">
+            <h2>🧰 按階段搵工具</h2>
+            <span class="run-meta" id="uat-tools-meta"></span>
+          </div>
+          <div class="toolbar">
+            <input type="text" id="uat-search" class="input" placeholder="搜尋全部 UAT 工具…" oninput="renderUatTools()" />
+            <div class="pill-group" id="uat-kind-pills">
+              <button class="pill active" data-k="all" onclick="setUatKind('all')">全部</button>
+              <button class="pill" data-k="py" onclick="setUatKind('py')">🐍 Python</button>
+              <button class="pill" data-k="vba" onclick="setUatKind('vba')">🧩 VBA</button>
+            </div>
+          </div>
+          <div class="uat-stages" id="uat-stages"></div>
+          <div class="store-grid" id="uat-grid"></div>
         </div>
       </section>
 
@@ -770,6 +844,7 @@
           <div class="card-head">
             <h2>⚙️ 系統設定（即時生效並寫入 config.json）</h2>
           </div>
+          <div class="editor-status" id="set-project-note"></div>
 
           <div class="form-group">
             <label>📂 預設輸入資料夾 (<code>PYSTORE_DATA_IN</code>)</label>
@@ -797,7 +872,7 @@
 
           <div class="form-row" style="align-items:center; gap:20px;">
             <div class="form-group" style="margin-bottom:0;">
-              <label>執行逾時上限（秒，10 - 600）</label>
+              <label>預設執行時限（秒，10 - 600；個別工具可以喺工具視窗改）</label>
               <input type="number" id="set-timeout" class="input" min="10" max="600" style="width:140px;" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
@@ -864,8 +939,15 @@
         </details>
         <div id="mt-pip-bar" class="tag-row" style="margin: 10px 0 14px; align-items:center;"></div>
         <div id="mt-params" style="margin-top: 4px;"></div>
+        <div id="mt-check" class="js-online"></div>
         <div class="btn-row" style="margin: 12px 0;">
           <button class="btn btn-success" id="mt-run-btn">▶ 執行工具</button>
+          <button class="btn btn-ghost js-online" onclick="checkCurrentTool(true)">🔍 檢查檔案</button>
+          <span class="timeout-box js-online">
+            <label for="mt-timeout">⏱ 時限</label>
+            <input type="number" id="mt-timeout" class="input" min="10" max="3600" onchange="saveToolTimeout()" title="10 至 3600 秒；留空就跟系統設定" />
+            <span>秒</span>
+          </span>
           <button class="btn btn-ghost" id="mt-doc-btn">📝 分析此腳本 (MD)</button>
           <button class="btn btn-ghost" id="mt-edit-btn">✏️ 複製去 Workspace 編輯</button>
           <button class="btn btn-ghost" id="mt-toggle-code-btn">👁 查看程式碼</button>
@@ -1197,6 +1279,56 @@
     </div>
   </div>
 
+  <!-- Modal: Projects -->
+  <div class="modal-backdrop hidden" id="modal-project" style="z-index: 160;">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>📁 項目 / 期間</h2>
+        <button class="btn-close" onclick="closeModal('modal-project')" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="tool-desc" style="margin-top:0;">每個項目有自己嘅輸入夾、輸出夾同「上次參數」，唔會同其他月份或者項目混埋。檔案只留喺呢部電腦。</p>
+        <div class="form-group">
+          <label for="project-name">新項目名稱</label>
+          <input type="text" id="project-name" class="input" maxlength="60" placeholder="例如：2026-12 月結，或者 ERP UAT 第 2 輪" autocomplete="off" />
+        </div>
+        <div class="form-row">
+          <select id="project-type" class="input select-sm" aria-label="項目類型"></select>
+          <button type="button" class="btn btn-success" onclick="createProject()">＋ 建立並轉過去</button>
+        </div>
+        <div class="divider"></div>
+        <div id="project-list" class="file-list" style="max-height:260px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Run Workflow -->
+  <div class="modal-backdrop hidden" id="modal-wf-run">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div>
+          <h2 id="wfr-title">流程</h2>
+          <div class="modal-sub" id="wfr-sub"></div>
+        </div>
+        <button class="btn-close" onclick="closeModal('modal-wf-run')" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="tool-desc" id="wfr-desc" style="margin-top:0;"></p>
+        <div id="wfr-inputs"></div>
+        <div id="wfr-steps" class="wfr-steps"></div>
+        <datalist id="wfr-files"></datalist>
+        <datalist id="wfr-folders"></datalist>
+        <div id="wfr-message"></div>
+        <div class="btn-row wfr-foot">
+          <label class="wfr-stop"><input type="checkbox" id="wfr-stop-on-error" /> 出錯就停</label>
+          <label class="btn btn-ghost upload-label">📤 上傳檔案<input type="file" multiple hidden onchange="uploadWorkflowFiles(this.files); this.value='';" /></label>
+          <button type="button" class="btn btn-danger hidden" id="wfr-cancel" onclick="cancelWorkflow()">■ 做完呢步就停</button>
+          <button type="button" class="btn btn-success" id="wfr-run" onclick="startWorkflow(false)">▶ 檢查並執行</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal: Create Custom PY+VBA Workflow -->
   <div class="modal-backdrop hidden" id="modal-new-workflow" style="z-index: 160;">
     <div class="modal modal-lg">
@@ -1225,6 +1357,7 @@
           </div>
         </div>
         <div id="wf-new-steps" style="display:flex; flex-direction:column; gap:6px; margin-bottom:14px;"></div>
+        <div class="editor-status" style="margin-bottom:12px;">儲存之後撳「▶ 開啟」，就可以逐步填參數，或者揀「用第 1 步嘅輸出」。填過嘅值下次會自動記住。</div>
         <div class="btn-row" style="justify-content:flex-end;">
           <button type="button" class="btn btn-ghost" onclick="closeModal('modal-new-workflow')">取消</button>
           <button type="button" class="btn btn-success" onclick="saveNewWorkflow()">💾 儲存流程</button>

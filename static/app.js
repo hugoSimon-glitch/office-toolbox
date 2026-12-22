@@ -5,6 +5,7 @@ const TAB_META = {
   store: { title: "Python 工具庫 (Store)", sub: "分類存放、搜尋與一鍵執行已完成嘅會計 Python 腳本" },
   vba: { title: "VBA 模組庫 (.bas)", sub: "瀏覽、搜尋、品質檢查、一鍵複製或下載匯入 Excel" },
   combined: { title: "🔗 PY + VBA 組合與工作流", sub: "月結 / 審計串聯批次執行 + 統一瀏覽全部 Python & VBA 工具" },
+  uat: { title: "✅ UAT Toolbox", sub: "由計劃到簽收 8 個階段，Python 同 VBA 工具、項目進度同現成流程集中一頁" },
   workspace: { title: "Python 工作區 (Workspace)", sub: "撰寫草稿、語法檢查、測試執行，完成後可一鍵發佈至工具庫" },
   "vba-workspace": { title: "VBA 工作區 (.bas Drafts)", sub: "撰寫 VBA 草稿、即時品質檢查、自動改名，完成後可一鍵發佈至 VBA 模組庫" },
   suggest: { title: "建議與 AI Prompt 區 (Suggest)", sub: "Python / VBA 會計自動化靈感庫 + 慳 Token AI Prompt 範本產生器" },
@@ -99,6 +100,7 @@ function switchTab(tab) {
     loadWorkflows();
     loadCombined();
   }
+  if (tab === "uat") loadUatTab();
   if (tab === "workspace") {
     loadDrafts();
     loadFiles();
@@ -321,7 +323,7 @@ async function runDataMask() {
 }
 
 async function clearDataOut() {
-  if (!confirm("確定清空 data_out/ 入面所有暫存輸出檔案？")) return;
+  if (!confirm(`確定清空「${activeProjectName()}」輸出夾入面所有檔案？\n${_projects.data_out || "data_out"}`)) return;
   const res = await fetch("/api/settings/clear-data-out", { method: "POST" });
   const data = await res.json();
   if (data.ok) {
@@ -343,6 +345,7 @@ async function loadOverview() {
 
   document.getElementById("badge-tools").textContent = c.tools;
   document.getElementById("badge-vba").textContent = c.vba ?? 0;
+  document.getElementById("badge-uat").textContent = c.uat ?? 0;
   document.getElementById("badge-drafts").textContent = c.drafts;
   const vbBadge = document.getElementById("badge-vba-drafts");
   if (vbBadge) vbBadge.textContent = c.vba_drafts ?? 0;
@@ -402,6 +405,10 @@ async function openHistoryItem(idx) {
     switchTab("workspace");
     await loadDrafts();
     openDraft(h.target_id || h.name);
+    return;
+  }
+  if (h.kind === "流程") {
+    switchTab(String(h.target_id || "").startsWith("uat_") ? "uat" : "combined");
     return;
   }
   if (h.kind === "VBA") {
@@ -541,7 +548,7 @@ async function refreshDataInChoices() {
   if (dirLabel) {
     dirLabel.innerHTML = _customDataInDir
       ? `<code>${escapeHtml(_customDataInDir)}</code> <button type="button" class="icon-btn" onclick="resetCustomDataInDir()" title="恢復預設 data_in">↩ 恢復預設</button>`
-      : `<code>workspace/data_in/</code>`;
+      : `<code>${escapeHtml(_projects.data_in || "workspace/data_in/")}</code>`;
   }
   const chipEl = document.getElementById("mt-data-in-chips");
   if (chipEl) {
@@ -576,7 +583,7 @@ async function pickCustomDataInFolder() {
 async function resetCustomDataInDir() {
   _customDataInDir = "";
   await refreshDataInChoices();
-  toast("已恢復預設 workspace/data_in/");
+  toast("已恢復目前項目嘅輸入夾");
 }
 
 let _lastFocusedFileInput = null;
@@ -644,6 +651,10 @@ async function openToolModal(toolId) {
       `</div>` +
       `</div>` +
       sheetSpecHtml(io) +
+      (currentTool.has_sample
+        ? `<div class="btn-row js-online"><a class="btn btn-sm btn-ghost" style="text-decoration:none;" href="/api/samples/py/${encodeURIComponent(currentTool.id)}">⬇ 下載空白範本</a>` +
+          `<button type="button" class="btn btn-sm btn-ghost" onclick="saveSampleToInput()">📄 將空白範本放入輸入夾</button></div>`
+        : "") +
       `<div><strong>📤 預期輸出結果：</strong>${escapeHtml(io.output_summary)}</div>` +
       `<div id="mt-data-in-chips" class="tag-row" style="margin-top:4px;align-items:center;"></div>` +
       `<datalist id="mt-data-in-datalist"></datalist>`;
@@ -656,6 +667,10 @@ async function openToolModal(toolId) {
   document.getElementById("mt-console").classList.remove("is-error");
   document.getElementById("mt-run-meta").textContent = "";
   document.getElementById("mt-new-outputs").innerHTML = "";
+  document.getElementById("mt-check").innerHTML = "";
+  const timeoutEl = document.getElementById("mt-timeout");
+  timeoutEl.value = currentTool.timeout_seconds || "";
+  timeoutEl.placeholder = currentTool.default_timeout || 60;
 
   const paramsEl = document.getElementById("mt-params");
   const lastParams = currentTool.last_params || {};
@@ -704,8 +719,7 @@ function addExtraParamRow() {
   wrap.appendChild(row);
 }
 
-async function runCurrentTool() {
-  if (!currentTool) return;
+function collectToolInputs() {
   const params = {};
   const extra_args = [];
   document.querySelectorAll(".mt-param-input").forEach((inp) => {
@@ -722,6 +736,132 @@ async function runCurrentTool() {
     const value = row.querySelector(".mt-extra-val").value.trim();
     if (flag) extra_args.push({ flag, value });
   });
+  return { params, extra_args };
+}
+
+let _toolCheck = null;
+
+// 執行前檢查檔案、工作表同欄名。回傳 true = 冇問題（或者檢查唔到，唔阻住執行）
+async function checkCurrentTool(showOk) {
+  const toolId = currentTool.id;
+  const { params, extra_args } = collectToolInputs();
+  extra_args.forEach((x) => {
+    const p = currentTool.params.find((y) => y.flag === x.flag);
+    if (p) params[p.name] = isSecretParam(p.name) ? "（已填）" : x.value;
+  });
+  const box = document.getElementById("mt-check");
+  let r;
+  try {
+    const res = await fetch(`/api/store/${toolId}/check`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ params, data_in_dir: _customDataInDir }),
+    });
+    r = await res.json();
+  } catch {
+    return true;
+  }
+  if (!currentTool || currentTool.id !== toolId) return false;
+  if (!r.items) return true;
+  _toolCheck = r;
+  const warns = r.items.filter((i) => i.status === "warn");
+  if (r.ok) {
+    box.innerHTML = showOk
+      ? `<div class="check-box good">✅ 檔案同必填欄位齊全，可以執行。${warns.map((w) => `<div class="check-row">⚠️ <code>${escapeHtml(w.param)}</code> ${escapeHtml(w.message)}</div>`).join("")}</div>`
+      : "";
+    return true;
+  }
+  box.innerHTML = checkResultHtml(r);
+  box.scrollIntoView({ block: "nearest" });
+  return false;
+}
+
+function checkResultHtml(r) {
+  let canFix = false;
+  const rows = r.items
+    .filter((i) => i.status === "error")
+    .map((i) => {
+      const at = r.items.indexOf(i);
+      const fixes = i.missing
+        .map((m, k) => {
+          if (!m.fix || !i.headers.length) return "";
+          const usable = i.headers.filter((h) => m.fix.mode !== "map" || !h.includes(";"));
+          canFix = true;
+          return (
+            `<div class="check-fix"><label for="fix-${at}-${k}">${escapeHtml(m.name)} ＝</label>` +
+            `<select id="fix-${at}-${k}" class="input js-fix" data-item="${at}" data-missing="${k}"><option value="">（揀返你檔案嘅欄）</option>` +
+            usable.map((h) => `<option value="${escapeHtml(h)}" ${h === m.guess ? "selected" : ""}>${escapeHtml(h)}</option>`).join("") +
+            `</select></div>`
+          );
+        })
+        .join("");
+      const manual = i.missing.length && !fixes ? `<div class="check-fix">呢個工具唔可以對應欄名，請喺 Excel 將標題改成一樣。</div>` : "";
+      return `<div class="check-row">❌ <code>${escapeHtml(i.param)}</code> ${i.file ? `<strong>${escapeHtml(i.file)}</strong>：` : ""}${escapeHtml(i.message)}</div>${fixes}${manual}`;
+    })
+    .join("");
+  return (
+    `<div class="check-box bad"><strong>執行前發現以下問題</strong>${rows}<div class="btn-row" style="margin-top:8px;">` +
+    (canFix ? `<button type="button" class="btn btn-sm btn-primary" onclick="applyColumnFixes()">✓ 套用對應欄名再檢查</button>` : "") +
+    `<button type="button" class="btn btn-sm btn-ghost" onclick="runCurrentTool(true)">照樣執行</button></div></div>`
+  );
+}
+
+async function applyColumnFixes() {
+  const input = (name) => document.querySelector(`.mt-param-input[data-name="${CSS.escape(name)}"]`);
+  let n = 0;
+  document.querySelectorAll(".js-fix").forEach((sel) => {
+    if (!sel.value) return;
+    const m = _toolCheck.items[sel.dataset.item].missing[sel.dataset.missing];
+    if (m.fix.mode === "map") {
+      const el = input(_toolCheck.map_param);
+      const pairs = el.value.split(";").map((x) => x.trim()).filter((x) => x && x.split("=")[0] !== m.name);
+      el.value = [...pairs, `${m.name}=${sel.value}`].join(";");
+    } else {
+      const el = input(m.fix.param);
+      const parts = el.value.split(",").map((x) => x.trim());
+      el.value = parts.length > 1 && parts.includes(m.looked_for) ? parts.map((x) => (x === m.looked_for ? sel.value : x)).join(",") : sel.value;
+    }
+    n++;
+  });
+  if (!n) return toast("請先揀返對應嘅欄");
+  if (await checkCurrentTool(true)) toast("已套用欄名對應，可以執行");
+}
+
+async function saveSampleToInput() {
+  if (_customDataInDir) return toast("而家用緊其他資料夾，請改用「下載空白範本」");
+  const res = await fetch(`/api/samples/py/${encodeURIComponent(currentTool.id)}/save`, { method: "POST" });
+  const data = await res.json();
+  if (!data.ok) return toast(data.error || "建立範本失敗");
+  await refreshDataInChoices();
+  data.saved.forEach((s) => {
+    const p = currentTool.params.find((x) => x.flag === s.flag);
+    const el = p && !s.folder && document.querySelector(`.mt-param-input[data-name="${CSS.escape(p.name)}"]`);
+    if (el && !el.value.trim()) el.value = s.name;
+  });
+  toast(`已放入輸入夾：${data.saved.map((s) => s.name).join("、")}，填好資料就可以執行`);
+}
+
+async function saveToolTimeout() {
+  const el = document.getElementById("mt-timeout");
+  const res = await fetch(`/api/store/${currentTool.id}/timeout`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ seconds: Number(el.value) || 0 }),
+  });
+  const data = await res.json();
+  if (!data.ok) {
+    el.value = currentTool.timeout_seconds || "";
+    return toast(data.error || "儲存失敗");
+  }
+  currentTool.timeout_seconds = data.timeout_seconds;
+  toast(data.timeout_seconds ? `呢個工具嘅時限改做 ${data.timeout_seconds} 秒` : "已改返跟系統設定");
+}
+
+async function runCurrentTool(force = false) {
+  if (!currentTool) return;
+  if (force !== true && !(await checkCurrentTool(false))) return;
+  document.getElementById("mt-check").innerHTML = "";
+  const { params, extra_args } = collectToolInputs();
   const consoleEl = document.getElementById("mt-console");
   const metaEl = document.getElementById("mt-run-meta");
   const outEl = document.getElementById("mt-new-outputs");
@@ -1572,6 +1712,7 @@ async function openVbaModal(modId) {
   if (mvIoBox && m.io_spec) {
     mvIoBox.innerHTML =
       sheetSpecHtml(m.io_spec) +
+      (m.has_sample ? `<div class="btn-row js-online"><a class="btn btn-sm btn-ghost" style="text-decoration:none;" href="/api/samples/vba/${encodeURIComponent(m.id)}">⬇ 下載空白範本</a></div>` : "") +
       `<div><strong>📤 預期輸出：</strong>${escapeHtml(m.io_spec.output_summary)}</div>`;
   }
   document.getElementById("mv-code").textContent = m.code || "";
@@ -2322,6 +2463,8 @@ async function loadSettings() {
   document.getElementById("set-in-resolved").textContent = `目前實際路徑：${s.resolved_data_in}`;
   document.getElementById("set-out-resolved").textContent = `目前實際路徑：${s.resolved_data_out}`;
   document.getElementById("set-timeout").value = s.timeout_seconds;
+  document.getElementById("set-project-note").textContent = s.project
+    ? `而家用緊項目「${s.project}」自己嘅資料夾；以下資料夾只係俾「預設」項目用。` : "";
   document.getElementById("set-auto-reload").checked = !!s.auto_reload;
   document.getElementById("set-status").textContent = "";
 }
@@ -2979,89 +3122,264 @@ async function loadWorkflows() {
   const res = await fetch("/api/workflows");
   const data = await res.json();
   _workflowsCache = data.workflows || [];
-  const el = document.getElementById("workflows-list");
-  if (!el) return;
-  if (!_workflowsCache.length) {
+  renderWorkflowCards("workflows-list", _workflowsCache, data.active_run, true);
+}
+
+function renderWorkflowCards(elId, list, activeRun, canDelete) {
+  const el = document.getElementById(elId);
+  if (!list.length) {
     el.innerHTML = `<div class="empty-msg">未有批次流程，撳右上角「+ 新增自訂流程」建立。</div>`;
     return;
   }
-  el.innerHTML = _workflowsCache
-    .map((wf, wIdx) => {
-      const stepsHtml = (wf.steps || [])
-        .map((st, sIdx) => {
-          const isPy = st.kind === "py";
-          const btn = isPy
-            ? (st.resolved_id ? `<button type="button" class="btn btn-sm btn-ghost" style="padding:2px 7px;font-size:11px;" onclick="openToolModal('${escapeHtml(st.resolved_id)}')">開啟</button>` : "")
-            : (st.resolved_id ? `<button type="button" class="btn btn-sm btn-ghost" style="padding:2px 7px;font-size:11px;" onclick="openVbaModal('${escapeHtml(st.resolved_id)}')">預覽 VBA</button>` : "");
-          return `
-            <span id="wf-st-${wIdx}-${sIdx}" style="display:inline-flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:4px 9px;font-size:12px;">
-              <strong>${sIdx + 1}.</strong>
-              <span class="badge-ok" style="${isPy ? "background:#dbeafe;color:#1e40af;" : "background:#d1fae5;color:#065f46;"}">${isPy ? "PY" : "VBA"}</span>
-              <span>${escapeHtml(st.title)}</span>
-              ${btn}
-              <span class="wf-st-flag" id="wf-flag-${wIdx}-${sIdx}"></span>
-            </span>`;
-        })
-        .join(`<span style="color:#94a3b8;font-weight:700;">→</span>`);
-      return `
-        <div class="card" style="box-shadow:none;background:#fcfdff;padding:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <div>
-              <strong style="font-size:15px;">${escapeHtml(wf.title)}</strong>
-              <div class="editor-status">${escapeHtml(wf.desc || "")}</div>
-            </div>
-            <div class="btn-row">
-              <button type="button" class="btn btn-sm btn-success" onclick="runWorkflow(${wIdx})">▶ 執行 Python 步驟</button>
-              <button type="button" class="btn btn-sm btn-danger" onclick="deleteWorkflow('${escapeHtml(wf.id)}')">刪</button>
-            </div>
+  el.innerHTML = list
+    .map(
+      (wf) => `
+      <div class="wf-card">
+        <div class="wf-card-head">
+          <div style="flex:1;min-width:220px;">
+            <strong style="font-size:15px;">${escapeHtml(wf.title)}</strong>
+            <div class="editor-status">${escapeHtml(wf.desc || "")}</div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">${stepsHtml}</div>
-          <div id="wf-log-${wIdx}" class="editor-status" style="margin-top:8px;"></div>
-        </div>`;
-    })
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-success" onclick="openWorkflow('${escapeHtml(wf.id)}')">▶ 開啟</button>
+            ${canDelete ? `<button type="button" class="btn btn-sm btn-danger" onclick="deleteWorkflow('${escapeHtml(wf.id)}')">刪除</button>` : ""}
+          </div>
+        </div>
+        <div class="wf-chain">${(wf.steps || [])
+          .map((st, i) => `<span class="wf-chip ${st.kind === "vba" ? "vba" : ""} ${st.exists ? "" : "gone"}">${i + 1}. ${escapeHtml(st.label || st.title)}${st.kind === "vba" ? "（VBA）" : ""}${st.exists ? "" : "（搵唔到）"}</span>`)
+          .join(`<span class="wf-arrow">→</span>`)}</div>
+      </div>`
+    )
     .join("");
+  if (activeRun) el.insertAdjacentHTML("afterbegin", `<div class="check-box">⏳ 有流程執行緊。<button type="button" class="btn btn-sm btn-ghost" onclick="resumeWorkflow('${escapeHtml(activeRun)}')">睇進度</button></div>`);
 }
 
-async function runWorkflow(wIdx) {
-  const wf = _workflowsCache[wIdx];
-  if (!wf) return;
-  const logEl = document.getElementById(`wf-log-${wIdx}`);
-  if (logEl) logEl.textContent = "開始順序執行 Python 步驟…";
-  let okCount = 0;
-  let errCount = 0;
-  let vbaCount = 0;
+// ---- 流程執行視窗
+let _wfForm = null;
+let _wfRunId = "";
+const WF_STATUS = {
+  pending: "等緊", running: "執行中", ok: "✓ 成功", error: "✕ 失敗", skipped: "略過", manual: "喺 Excel 做", blocked: "冇執行",
+};
 
-  for (let sIdx = 0; sIdx < (wf.steps || []).length; sIdx++) {
-    const st = wf.steps[sIdx];
-    const flagEl = document.getElementById(`wf-flag-${wIdx}-${sIdx}`);
-    if (st.kind === "vba") {
-      vbaCount++;
-      if (flagEl) flagEl.textContent = "📋 Excel";
-      continue;
-    }
-    if (!st.resolved_id) {
-      errCount++;
-      if (flagEl) flagEl.textContent = "✕ 搵唔到";
-      continue;
-    }
-    if (flagEl) flagEl.textContent = "⏳";
-    const res = await fetch(`/api/store/${st.resolved_id}/run`, {
+function describeRef(value) {
+  const m = String(value || "").trim().match(/^\{\{\s*([^{}]+?)\s*\}\}$/);
+  if (!m) return "";
+  const one = (x) => {
+    const [name, pattern] = x.trim().split(":");
+    const step = name.match(/^step(\d+)$/);
+    const input = _wfForm.inputs.find((i) => i.key === name);
+    if (step) return `第 ${step[1]} 步嘅輸出${pattern ? `（${pattern}）` : ""}`;
+    if (input) return `上面填嘅「${input.label.split("（")[0]}」`;
+    return { prev: "上一步嘅輸出", data_out: "輸出夾", data_in: "輸入夾", project: "項目名稱" }[name] || x;
+  };
+  const [first, ...rest] = m[1].split("|").map(one);
+  return `🔗 ${first}${rest.length ? `；略過嗰步就用${rest.join("，再用")}` : ""}`;
+}
+
+function wfParamHtml(step, p) {
+  const id = `wfp-${step.no}-${p.name}`;
+  const attrs = `id="${escapeHtml(id)}" class="input js-wf-param" data-step="${step.no}" data-name="${escapeHtml(p.name)}"`;
+  const label = `${escapeHtml(p.label)}${p.required ? ` <span style="color:#dc2626;">*</span>` : ""}`;
+  if (p.is_bool) {
+    const on = ["1", "true", "yes", "y", "on"].includes(String(p.value).toLowerCase());
+    return `<div class="form-group"><label><input type="checkbox" class="js-wf-param" data-step="${step.no}" data-name="${escapeHtml(p.name)}" ${on ? "checked" : ""} /> ${label}</label></div>`;
+  }
+  const earlier = _wfForm.steps.filter((s) => s.no < step.no && s.kind === "py");
+  const link = p.file && earlier.length
+    ? `<select class="input" aria-label="用之前步驟嘅輸出" onchange="linkWorkflowParam(this)"><option value="">🔗 用步驟輸出…</option>${earlier.map((s) => `<option value="{{step${s.no}}}">第 ${s.no} 步嘅輸出</option>`).join("")}</select>`
+    : "";
+  return (
+    `<div class="form-group"><label for="${escapeHtml(id)}">${label}</label><div class="wfr-field">` +
+    `<input type="${p.secret ? "password" : "text"}" autocomplete="${p.secret ? "new-password" : "off"}" ${attrs} ${p.file ? `list="${p.name === "folder" ? "wfr-folders" : "wfr-files"}"` : ""} value="${escapeHtml(p.value)}" oninput="showWorkflowRef(this)" />${link}</div>` +
+    `<div class="wfr-ref">${escapeHtml(describeRef(p.value))}</div></div>`
+  );
+}
+
+function showWorkflowRef(input) {
+  input.closest(".form-group").querySelector(".wfr-ref").textContent = describeRef(input.value);
+}
+
+function linkWorkflowParam(sel) {
+  if (!sel.value) return;
+  const input = sel.closest(".wfr-field").querySelector("input");
+  input.value = sel.value;
+  sel.value = "";
+  showWorkflowRef(input);
+}
+
+async function openWorkflow(id) {
+  const res = await fetch(`/api/workflows/${encodeURIComponent(id)}/form`);
+  const f = await res.json();
+  if (!f.ok) return toast(f.error || "開唔到流程");
+  _wfForm = f;
+  _wfRunId = "";
+  document.getElementById("wfr-title").textContent = f.title;
+  document.getElementById("wfr-sub").textContent = `項目：${f.project}`;
+  document.getElementById("wfr-desc").textContent = f.desc;
+  document.getElementById("wfr-message").innerHTML = "";
+  document.getElementById("wfr-stop-on-error").checked = f.stop_on_error;
+  fillWorkflowFiles(f.files, f.folders);
+  document.getElementById("wfr-inputs").innerHTML = f.inputs
+    .map(
+      (i) => `<div class="form-group"><label for="wfi-${i.key}">${escapeHtml(i.label)}${i.required ? ` <span style="color:#dc2626;">*</span>` : ""}</label>
+        <input type="text" id="wfi-${i.key}" class="input js-wf-input" data-key="${i.key}" autocomplete="off" ${i.type === "text" ? "" : `list="${i.type === "folder" ? "wfr-folders" : "wfr-files"}"`} value="${escapeHtml(i.value)}" placeholder="${i.type === "text" ? "" : i.type === "folder" ? "輸入夾入面嘅資料夾名" : "輸入夾入面嘅檔名"}" /></div>`
+    )
+    .join("");
+  document.getElementById("wfr-steps").innerHTML = f.steps
+    .map((s) => {
+      const isRef = (p) => /^\{\{/.test(String(p.value));
+      const main = s.params.filter((p) => p.required || (p.file && !isRef(p)) || p.secret);
+      const more = s.params.filter((p) => !main.includes(p) && p.name !== "out");
+      const needs = main.some((p) => p.required && !p.value);
+      const body = s.kind === "vba"
+        ? `<p class="tool-desc">呢步係 VBA，要自己喺 Excel 執行。${s.resolved_id ? `<button type="button" class="btn btn-sm btn-ghost" onclick="openVbaModal('${escapeHtml(s.resolved_id)}')">預覽 / 複製 VBA</button>` : ""}</p>`
+        : main.map((p) => wfParamHtml(s, p)).join("") +
+          (more.length ? `<details><summary style="cursor:pointer;font-size:12.5px;color:#475569;">更多設定（${more.length}）</summary>${more.map((p) => wfParamHtml(s, p)).join("")}</details>` : "");
+      return `
+        <details class="wfr-step" id="wfr-step-${s.no}" ${needs ? "open" : ""}>
+          <summary>
+            ${s.kind === "py" ? `<input type="checkbox" class="js-wf-enabled" data-step="${s.no}" aria-label="執行第 ${s.no} 步" ${s.enabled ? "checked" : ""} onclick="event.stopPropagation()" />` : `<span style="width:13px;"></span>`}
+            <span class="wfr-name">${s.no}. ${escapeHtml(s.title)}</span>
+            <span class="wfr-status ${s.kind === "vba" ? "manual" : ""}" id="wfr-status-${s.no}">${s.kind === "vba" ? WF_STATUS.manual : s.optional ? "冇填檔案就略過" : "未執行"}</span>
+          </summary>
+          <div class="wfr-body">${body}
+            <pre class="console-out hidden" id="wfr-out-${s.no}"></pre>
+          </div>
+        </details>
+        <div class="wfr-note hidden" id="wfr-note-${s.no}"></div>`;
+    })
+    .join("");
+  setWorkflowRunning(false);
+  document.getElementById("modal-wf-run").classList.remove("hidden");
+}
+
+function fillWorkflowFiles(files, folders) {
+  const opts = (list) => list.map((n) => `<option value="${escapeHtml(n)}"></option>`).join("");
+  document.getElementById("wfr-files").innerHTML = opts(files);
+  document.getElementById("wfr-folders").innerHTML = opts(folders);
+}
+
+async function uploadWorkflowFiles(list) {
+  if (!(await uploadToInput(list))) return;
+  const f = await (await fetch(`/api/workflows/${encodeURIComponent(_wfForm.id)}/form`)).json();
+  if (f.ok) fillWorkflowFiles(f.files, f.folders);
+}
+
+async function uploadToInput(list) {
+  if (!list || !list.length) return false;
+  const fd = new FormData();
+  for (const f of list) fd.append("files", f);
+  const data = await (await fetch("/api/files/upload", { method: "POST", body: fd })).json();
+  toast(data.ok ? `已放入輸入夾：${data.saved.join("、")}` : data.error || "上傳失敗");
+  return !!data.ok;
+}
+
+function setWorkflowRunning(on) {
+  const run = document.getElementById("wfr-run");
+  run.disabled = on;
+  run.textContent = on ? "⏳ 執行中…" : "▶ 檢查並執行";
+  document.getElementById("wfr-cancel").classList.toggle("hidden", !on);
+}
+
+async function startWorkflow(force) {
+  const steps = {};
+  document.querySelectorAll(".js-wf-enabled").forEach((c) => (steps[c.dataset.step] = { enabled: c.checked, params: {} }));
+  document.querySelectorAll(".js-wf-param").forEach((el) => {
+    const s = steps[el.dataset.step];
+    if (s) s.params[el.dataset.name] = el.type === "checkbox" ? (el.checked ? "1" : "") : el.value;
+  });
+  const inputs = {};
+  document.querySelectorAll(".js-wf-input").forEach((el) => (inputs[el.dataset.key] = el.value));
+  const msg = document.getElementById("wfr-message");
+  msg.innerHTML = "";
+  setWorkflowRunning(true);
+  let r;
+  try {
+    const res = await fetch(`/api/workflows/${encodeURIComponent(_wfForm.id)}/run`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ params: {} }),
+      body: JSON.stringify({ inputs, steps, stop_on_error: document.getElementById("wfr-stop-on-error").checked, force }),
     });
-    const r = await res.json();
-    if (r.ok) {
-      okCount++;
-      if (flagEl) flagEl.textContent = "✅";
-    } else {
-      errCount++;
-      if (flagEl) flagEl.textContent = "⚠️";
-    }
+    r = await res.json();
+  } catch {
+    r = { error: "連接中斷，請檢查 start.bat 嘅黑色視窗係咪仲開緊。" };
   }
-  if (logEl) logEl.textContent = `流程完成：Python 成功 ${okCount} · 需參數/錯誤 ${errCount} · 待於 Excel 執行 VBA ${vbaCount} 個。`;
-  toast(`流程執行完畢（成功 ${okCount} / 提示 ${errCount}）`);
-  loadOverview();
+  if (!r.ok) {
+    setWorkflowRunning(false);
+    msg.innerHTML = r.problems
+      ? `<div class="check-box bad"><strong>未開始執行，請先處理以下問題</strong>${r.problems.map((p) => `<div class="check-row">❌ <strong>${escapeHtml(p.where)}</strong>：${escapeHtml(p.message)}</div>`).join("")}
+         <div class="btn-row" style="margin-top:8px;"><button type="button" class="btn btn-sm btn-ghost" onclick="startWorkflow(true)">照樣執行</button></div></div>`
+      : `<div class="check-box bad">❌ ${escapeHtml(r.error || "執行唔到")}</div>`;
+    msg.scrollIntoView({ block: "nearest" });
+    return;
+  }
+  followWorkflow(r.run.id);
+}
+
+async function resumeWorkflow(runId) {
+  const r = await (await fetch(`/api/workflow-runs/${runId}`)).json();
+  if (!r.ok) return toast(r.error);
+  await openWorkflow(r.run.workflow);
+  setWorkflowRunning(true);
+  followWorkflow(runId);
+}
+
+async function followWorkflow(runId) {
+  _wfRunId = runId;
+  while (_wfRunId === runId) {
+    const res = await nativeFetch(`/api/workflow-runs/${runId}`).catch(() => null);
+    const r = res ? await res.json().catch(() => null) : null;
+    if (_wfRunId !== runId) return;
+    if (!r || !r.ok) {
+      setWorkflowRunning(false);
+      document.getElementById("wfr-message").innerHTML = `<div class="check-box bad">❌ ${escapeHtml((r && r.error) || "連接中斷，請檢查 start.bat 嘅黑色視窗。")}</div>`;
+      return;
+    }
+    r.run.steps.forEach(renderWorkflowStep);
+    if (r.run.status !== "running") {
+      setWorkflowRunning(false);
+      const good = r.run.status === "done";
+      document.getElementById("wfr-message").innerHTML = `<div class="check-box ${good ? "good" : "bad"}">${good ? "✅ 流程完成" : r.run.status === "cancelled" ? "■ 流程已停止" : "❌ 流程有步驟失敗"}：${escapeHtml(r.run.message)}</div>`;
+      document.getElementById("wfr-message").scrollIntoView({ block: "nearest" });
+      toast(`${r.run.title}：${r.run.message}`);
+      loadOverview();
+      if (document.getElementById("tab-uat").classList.contains("active")) loadUatStatus();
+      return;
+    }
+    await new Promise((ok) => setTimeout(ok, 700));
+  }
+}
+
+function renderWorkflowStep(s) {
+  const status = document.getElementById(`wfr-status-${s.no}`);
+  if (!status) return;
+  status.className = `wfr-status ${s.status}`;
+  status.textContent = WF_STATUS[s.status] + (s.duration ? ` · ${Math.round(s.duration * 10) / 10}s` : "");
+  const last = s.stdout.trim().split("\n").filter((x) => x.trim())[0] || "";
+  const links = s.outputs
+    .map((f) => `<a class="out-chip" href="/api/files/download/data_out/${encodeURIComponent(f)}" target="_blank">⬇ ${escapeHtml(f)}</a>${pdfPreviewBtn("data_out", f)}`)
+    .join("");
+  const note = document.getElementById(`wfr-note-${s.no}`);
+  note.innerHTML =
+    [s.note, s.status === "ok" || s.status === "error" ? last : ""].filter(Boolean).map((x) => `<div>${escapeHtml(x)}</div>`).join("") +
+    (links ? `<div class="new-outputs">${links}</div>` : "");
+  note.classList.toggle("hidden", !note.innerHTML);
+  const out = document.getElementById(`wfr-out-${s.no}`);
+  if (s.stdout) {
+    scrollIfAtBottom(out, () => (out.textContent = `▶ ${s.command}\n${s.stdout}`));
+    out.classList.toggle("is-error", s.status === "error");
+    out.classList.remove("hidden");
+  }
+  if (s.status === "error" && !status.dataset.opened) {
+    status.dataset.opened = "1";
+    document.getElementById(`wfr-step-${s.no}`).open = true;
+  }
+}
+
+async function cancelWorkflow() {
+  if (!_wfRunId) return;
+  await fetch(`/api/workflow-runs/${_wfRunId}/cancel`, { method: "POST" });
+  toast("做完目前呢步就會停");
 }
 
 async function openNewWorkflowModal() {
@@ -3141,6 +3459,217 @@ async function deleteWorkflow(wfId) {
   loadWorkflows();
 }
 
+// ---------- 項目 / 期間 ----------
+
+let _projects = { active: "default", projects: [], types: [] };
+
+function activeProjectName() {
+  const p = _projects.projects.find((x) => x.id === _projects.active);
+  return p ? p.name : "預設";
+}
+
+function applyProjects(data) {
+  if (!data || !data.ok) return;
+  _projects = data;
+  const icon = (t) => (data.types.find((x) => x.id === t) || { label: "📁" }).label.split(" ")[0];
+  document.getElementById("project-select").innerHTML = data.projects
+    .map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === data.active ? "selected" : ""}>${icon(p.type)} ${escapeHtml(p.name)}</option>`)
+    .join("");
+  document.getElementById("project-type").innerHTML = data.types.map((t) => `<option value="${t.id}">${escapeHtml(t.label)}</option>`).join("");
+  document.getElementById("project-list").innerHTML =
+    data.projects
+      .filter((p) => p.id !== "default")
+      .map(
+        (p) => `<div class="file-item ${p.id === data.active ? "active" : ""}"><span class="file-name">${icon(p.type)} ${escapeHtml(p.name)}</span>
+          <span class="file-size">${escapeHtml(p.created || "")}</span>
+          <button type="button" class="btn btn-sm btn-ghost" data-id="${escapeHtml(p.id)}" onclick="removeProject(this.dataset.id)">移除</button></div>`
+      )
+      .join("") || `<div class="empty-msg">未有項目，喺上面開第一個。</div>`;
+}
+
+async function loadProjects() {
+  const res = await fetch("/api/projects");
+  applyProjects(await res.json());
+}
+
+async function projectAction(url, body) {
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (!data.ok) {
+    toast(data.error || "操作失敗");
+    applyProjects(_projects); // 下拉選單還原做原本項目
+    return null;
+  }
+  applyProjects(data);
+  // 轉咗資料夾，之前揀嘅自選資料夾同畫面上嘅檔案都唔再適用
+  _customDataInDir = "";
+  closeModal("modal-wf-run");
+  _wfRunId = "";
+  const tab = document.querySelector(".nav-btn.active");
+  switchTab(tab ? tab.dataset.tab : "overview");
+  return data;
+}
+
+async function switchProject(id) {
+  if (await projectAction("/api/projects/active", { id })) toast(`已轉到：${activeProjectName()}`);
+}
+
+function openProjectModal() {
+  loadProjects();
+  document.getElementById("modal-project").classList.remove("hidden");
+  document.getElementById("project-name").focus();
+}
+
+async function createProject() {
+  const el = document.getElementById("project-name");
+  const type = document.getElementById("project-type").value;
+  const data = await projectAction("/api/projects", { name: el.value, type });
+  if (!data) return;
+  el.value = "";
+  closeModal("modal-project");
+  toast(data.created.reused ? `已接返「${data.created.name}」之前保留嘅檔案` : `已建立並轉到：${data.created.name}`);
+  if (type === "uat") switchTab("uat");
+}
+
+async function removeProject(id) {
+  const p = _projects.projects.find((x) => x.id === id);
+  if (!confirm(`由清單移除「${p.name}」？\n檔案唔會刪除，日後開同一個名就會接返。`)) return;
+  const data = await projectAction("/api/projects/remove", { id });
+  if (data) toast(`已移除；檔案仲喺 ${data.kept_folder}`);
+}
+
+// ---------- UAT Toolbox ----------
+
+let _uatBox = null;
+let _uatStage = "";
+let _uatKind = "all";
+
+async function loadUatTab() {
+  loadUatStatus();
+  fetch("/api/workflows?group=uat").then((r) => r.json()).then((d) => renderWorkflowCards("uat-workflows", d.workflows || [], d.active_run, false));
+  const box = await (await fetch("/api/uat/toolbox")).json();
+  if (!box.ok) return;
+  _uatBox = box;
+  _uatStage = _uatStage || box.stages[0].id;
+  document.getElementById("badge-uat").textContent = box.items.length;
+  renderUatTools();
+}
+
+function setUatKind(kind) {
+  _uatKind = kind;
+  document.querySelectorAll("#uat-kind-pills .pill").forEach((p) => p.classList.toggle("active", p.dataset.k === kind));
+  renderUatTools();
+}
+
+function setUatStage(i) {
+  _uatStage = _uatBox.stages[i].id;
+  document.getElementById("uat-search").value = "";
+  renderUatTools();
+}
+
+function renderUatTools() {
+  if (!_uatBox) return;
+  const words = document.getElementById("uat-search").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  document.getElementById("uat-stages").innerHTML = _uatBox.stages
+    .map((s, i) => `<button type="button" class="uat-stage ${!words.length && s.id === _uatStage ? "active" : ""}" onclick="setUatStage(${i})">${s.icon} ${i < 8 ? i + 1 + ". " : ""}${escapeHtml(s.id)}<small>Python ${s.py} · VBA ${s.vba}</small></button>`)
+    .join("");
+  // 有搜尋字就搵晒 8 個階段
+  const items = _uatBox.items.filter(
+    (x) =>
+      (_uatKind === "all" || x.kind === _uatKind) &&
+      (words.length ? words.every((w) => `${x.title} ${x.desc} ${x.stage}`.toLowerCase().includes(w)) : x.stage === _uatStage)
+  );
+  document.getElementById("uat-tools-meta").textContent = `顯示 ${items.length} / ${_uatBox.items.length} 個`;
+  document.getElementById("uat-grid").innerHTML =
+    items
+      .map((x) => {
+        const py = x.kind === "py";
+        return `<div class="tool-card">
+          <div class="tool-cat">${py ? "🐍 Python" : "🧩 VBA"}${words.length ? ` · ${escapeHtml(x.stage)}` : ""}</div>
+          <h3 class="tool-title">${escapeHtml(x.title)}</h3>
+          <p class="tool-desc">${escapeHtml(x.desc)}</p>
+          <div class="tool-actions"><button class="btn btn-sm ${py ? "btn-success" : "btn-primary"}" onclick="${py ? "openToolModal" : "openVbaModal"}('${escapeHtml(x.id)}')">${py ? "▶ 開啟 / 執行" : "👁 預覽 / 複製"}</button></div>
+        </div>`;
+      })
+      .join("") || `<div class="empty-msg" style="grid-column:1/-1;">搵唔到符合條件嘅 UAT 工具。</div>`;
+}
+
+function toggleUatConfig(show) {
+  document.getElementById("uat-config").classList.toggle("hidden", show === undefined ? undefined : !show);
+}
+
+function uatConfigValues() {
+  const get = (id) => document.getElementById(id).value.trim();
+  return {
+    cases: get("uat-cases"), defects: get("uat-defects"), evidence: get("uat-evidence"), map: get("uat-map"),
+    round: document.getElementById("uat-round")?.value || "",
+  };
+}
+
+async function uploadUatFiles(list) {
+  if (!(await uploadToInput(list))) return;
+  const d = await (await fetch("/api/uat/status")).json();
+  fillUatFiles(d);
+}
+
+function fillUatFiles(d) {
+  const opts = (names) => names.map((n) => `<option value="${escapeHtml(n)}"></option>`).join("");
+  document.getElementById("uat-files").innerHTML = opts(d.files) + d.outputs.map((n) => `<option value="${escapeHtml(n)}">輸出夾</option>`).join("");
+  document.getElementById("uat-folders").innerHTML = opts(d.folders);
+}
+
+async function saveUatConfig() {
+  await loadUatStatus(uatConfigValues());
+}
+
+async function loadUatStatus(config) {
+  const el = document.getElementById("uat-status");
+  const res = await fetch("/api/uat/status", config ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(config) } : {});
+  const d = await res.json();
+  if (!d.ok) return;
+  document.getElementById("uat-project").textContent = d.project;
+  document.getElementById("uat-hint").innerHTML = _projects.active === "default"
+    ? `<div class="check-box">而家用緊共用資料夾。建議為每個 UAT 開一個項目，檔案同進度就唔會混埋。<button type="button" class="btn btn-sm btn-primary" onclick="openProjectModal(); document.getElementById('project-type').value='uat';">＋ 開 UAT 項目</button></div>` : "";
+  const c = d.config || {};
+  for (const k of ["cases", "defects", "evidence", "map"]) document.getElementById(`uat-${k}`).value = c[k] || "";
+  fillUatFiles(d);
+  const s = d.status;
+  toggleUatConfig(!(s.cases || s.defects) || s.errors.length > 0);
+  el.innerHTML = uatStatusHtml(s, c);
+}
+
+function uatStatusHtml(s, c) {
+  const errors = s.errors.length ? `<div class="check-box bad">${s.errors.map((e) => `<div class="check-row">❌ ${escapeHtml(e)}</div>`).join("")}</div>` : "";
+  if (!s.cases && !s.defects) return errors || `<div class="empty-msg">填好執行表同缺陷清單，就會喺度顯示通過率、未關閉缺陷同欠缺證據。</div>`;
+  const pct = (v) => (v === null || v === undefined ? "—" : `${v}%`);
+  const kpi = (label, value, sub, bad) => `<div class="kpi"><div class="stat-label">${label}</div><div class="kpi-value ${bad ? "bad" : ""}">${value}</div><div class="kpi-sub">${sub}</div></div>`;
+  const cards = [];
+  if (s.cases) {
+    const n = s.cases.counts;
+    cards.push(kpi("執行率", pct(s.cases.exec_rate), `${s.cases.executed} / ${s.cases.total} 個個案`));
+    cards.push(kpi("通過率（已執行）", pct(s.cases.pass_rate), `通過 ${n["通過"]} · 失敗 ${n["失敗"]} · 阻塞 ${n["阻塞"]}`));
+  }
+  if (s.defects) {
+    const v = s.defects.severity;
+    cards.push(kpi("未關閉缺陷", s.defects.open, `Critical ${v.Critical} · High ${v.High} · Medium ${v.Medium} · Low ${v.Low}${v["未分級"] ? ` · 未分級 ${v["未分級"]}` : ""}`, v.Critical + v.High > 0));
+  }
+  if (s.evidence) cards.push(kpi("欠缺證據", s.evidence.missing, `${s.evidence.needed} 個已通過 / 失敗個案要有證據`, s.evidence.missing > 0));
+  const round = s.rounds.length
+    ? `<div class="cat-row"><label for="uat-round">輪次</label><select id="uat-round" class="input" onchange="saveUatConfig()"><option value="">每個個案最新一輪</option>${s.rounds.map((r) => `<option value="${escapeHtml(r)}" ${r === c.round ? "selected" : ""}>${escapeHtml(r)}</option>`).join("")}</select></div>` : "";
+  const table = (heads, rows) => `<div class="spec-scroll uat-list"><table class="spec-table"><thead><tr>${heads.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const td = (v, num) => `<td${num ? ` class="num"` : ""}>${escapeHtml(v)}</td>`;
+  const parts = [];
+  if (s.cases && s.cases.modules.length)
+    parts.push(`<div><h3>各模組進度</h3>${table(["模組", "個案", "通過", "失敗", "阻塞", "未執行", "通過率"], s.cases.modules.map((m) => `<tr>${td(m.module)}${[m.total, m["通過"], m["失敗"], m["阻塞"], m["未執行"], pct(m.pass_rate)].map((x) => td(x, true)).join("")}</tr>`).join(""))}</div>`);
+  if (s.cases && s.cases.attention.length)
+    parts.push(`<div><h3>失敗 / 阻塞個案（${s.cases.attention_total}）</h3>${table(["個案", "標題", "模組", "測試員", "結果"], s.cases.attention.map((a) => `<tr>${["Case ID", "Title", "Module", "Tester", "v"].map((k) => td(a[k])).join("")}</tr>`).join(""))}</div>`);
+  if (s.defects && s.defects.attention.length)
+    parts.push(`<div><h3>未關閉缺陷（${s.defects.open}）</h3>${table(["缺陷", "標題", "嚴重程度", "狀態", "負責人"], s.defects.attention.map((a) => `<tr>${["Defect ID", "Title", "s", "Status", "Owner"].map((k) => td(a[k])).join("")}</tr>`).join(""))}</div>`);
+  if (s.evidence && s.evidence.missing)
+    parts.push(`<div><h3>欠缺證據（${s.evidence.missing}）</h3><p class="tool-desc">${s.evidence.list.map(escapeHtml).join("、")}${s.evidence.missing > s.evidence.list.length ? "…" : ""}</p></div>`);
+  return `${errors}${round}<div class="kpi-grid">${cards.join("")}</div><div class="uat-cols">${parts.join("")}</div>`;
+}
+
 // ---------- Wire up Events ----------
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -3196,7 +3725,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Tool modal buttons
-  document.getElementById("mt-run-btn").addEventListener("click", runCurrentTool);
+  document.getElementById("mt-run-btn").addEventListener("click", () => runCurrentTool());
   document.getElementById("mt-doc-btn").addEventListener("click", analyzeCurrentTool);
   document.getElementById("mt-edit-btn").addEventListener("click", () => currentTool && sendToolToDraft(currentTool.id));
   document.getElementById("mt-toggle-code-btn").addEventListener("click", () => {
@@ -3419,6 +3948,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("btn-save-settings").addEventListener("click", saveSettings);
 
+  document.getElementById("project-name").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") createProject();
+  });
+
   // Initial load
+  loadProjects();
   loadOverview();
 });

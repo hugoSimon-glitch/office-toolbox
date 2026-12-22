@@ -1,7 +1,11 @@
 # TASK_LOG.md — 跨 AI 協作紀錄
 
-> 每次由 Antigravity 或 Claude 完成重要改動，於最頂加 1-2 行，方便下一個 AI 快速接手。
+> 每次由 Claude 或 Gemini（包括 Antigravity）完成重要改動，於最頂加 1-2 行，方便下一個 AI 快速接手。
 
+- **2026-12-22** [Gemini] 應要求移除離線 HTML 版：刪除 `build_offline.py`、`workspace/data_out/Office_Toolbox_Offline.html` 及對應 `__pycache__` 檔（保留 `workspace/backups/` 內舊備份）。
+
+- **2026-12-22** [Claude] 新增 2 個 VBA 模組（共 264）：`mod_Macro_Menu`（右鍵「My Macros」+ Ctrl+Shift+M；Excel 2013 起每個視窗有自己嘅右鍵選單，所以用 `Application.OnWindow` 補返）、`mod_Formula_Trace`（逐層追公式來源、返回、輸出來源樹；自己拆公式，唔用 `Precedents`，所以跨表都追到）。用 LibreOffice VBA 模式測過編譯同追蹤邏輯，右鍵選單要喺真 Excel 先試到。
+- **2026-12-22** [Claude] 新增「✅ UAT Toolbox」分頁（項目進度、3 條現成流程、8 個階段共 240 個工具；`/api/uat/*`、`uat_dashboard.py`），同 5 項功能：項目 / 期間資料夾（`project_manager.py`）、執行前檢查同空白範本（`input_checker.py`，按 `tool_specs.json`）、串連工作流（`workflow_engine.py`，`{{step1}}` 引用、出錯就停）、每個工具自訂時限（`registry.json` 嘅 `timeout_seconds`）。測試：`tests/test_toolbox_features.py`。另修正非必填 `--csv` 輸入檔由介面執行時搵唔到。
 - **2026-12-22** [Claude] VBA 模組庫加「🧪 UAT 測試」分類（120 個 UAT 模組由月結 / 對賬等分類轉過嚟，只改 `@Category`，檔案位置同 ID 不變）；可以自訂分類（`vba_store/suggest/categories.json`，`/api/vba-categories`），亦可以喺模組視窗直接改分類。
 - **2026-12-22** [Claude] 「PDF 小工具」頁加 PDF 閱讀器（輸入夾 / 輸出夾 / 自選資料夾，`POST /api/pdf-files`、`GET /api/files/preview/…`，用瀏覽器內置閱讀器）；檔案清單、執行視窗同結果都有 👁 預覽。`start.bat`：自己解壓嘅 embeddable Python 都用得（將 `python311._pth` 改名做 `.off`，再裝 `portable/wheels`）。
 - **2026-12-22** [Claude] 新增 `portable/`：內附官方 Python 3.11.9（embeddable）同 `requirements.txt` 全部套件，`start.bat` 揀 5 就可以離線使用；其他 Python 3.11 亦會先用 `portable/wheels`。改 `requirements.txt` 時要更新 wheels（見 `portable/README.md`）。冇 tkinter 時，揀資料夾改用 Windows 視窗。

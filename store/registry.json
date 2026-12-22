@@ -626,7 +626,8 @@
     "covers_ids": [
       "py_scr_03"
     ],
-    "usage_doc": "Collect announcement titles, dates and PDF links from a public listing page (covers py_scr_03).\n\nPoint it at a public page that lists announcements / reports (a company's\ninvestor-relations page, a regulator's publication list, a search result\npage you opened in your browser) and it lists every PDF link with:\n    title (link text, or the row text around it), date found in the same\n    row / list item, absolute PDF URL, file name\n--keyword \"annual report\"  keeps only matching titles\n--next-text \"Next\"         follows the \"Next\" link up to --max-pages pages\nOutput: announcements.xlsx (or .csv). Nothing is downloaded - use\nweb_attachment_downloader.py with the list if you want the files.\n\nRespect the site's terms: some exchanges' / data vendors' sites forbid\nautomated collection - check before use. robots.txt is honoured, 2 s pause\nbetween pages, no login.\n\nExample\n    python announcement_pdf_links.py --url \"<public IR / announcement page>\" --keyword \"results\" --max-pages 3\n\nDependencies: requests, beautifulsoup4 (pandas optional, only for .xlsx output)"
+    "usage_doc": "Collect announcement titles, dates and PDF links from a public listing page (covers py_scr_03).\n\nPoint it at a public page that lists announcements / reports (a company's\ninvestor-relations page, a regulator's publication list, a search result\npage you opened in your browser) and it lists every PDF link with:\n    title (link text, or the row text around it), date found in the same\n    row / list item, absolute PDF URL, file name\n--keyword \"annual report\"  keeps only matching titles\n--next-text \"Next\"         follows the \"Next\" link up to --max-pages pages\nOutput: announcements.xlsx (or .csv). Nothing is downloaded - use\nweb_attachment_downloader.py with the list if you want the files.\n\nRespect the site's terms: some exchanges' / data vendors' sites forbid\nautomated collection - check before use. robots.txt is honoured, 2 s pause\nbetween pages, no login.\n\nExample\n    python announcement_pdf_links.py --url \"<public IR / announcement page>\" --keyword \"results\" --max-pages 3\n\nDependencies: requests, beautifulsoup4 (pandas optional, only for .xlsx output)",
+    "timeout_seconds": 600
   },
   {
     "id": "tool_d1b01f",
@@ -1152,7 +1153,8 @@
     "covers_ids": [
       "py_db_08"
     ],
-    "usage_doc": "Load a very large CSV (millions of rows) into SQLite in chunks, then index it (covers py_db_08).\n\nOnly --chunksize rows are in memory at a time, so a 5 GB GL dump loads on\nan ordinary laptop. Steps:\n  1. reads the CSV in chunks (pandas chunksize); all columns as text by\n     default so codes keep their leading zeros (--numeric \"Amount,Qty\"\n     converts the named columns to numbers; commas are removed first)\n  2. appends each chunk to the table inside one transaction, with\n     PRAGMA journal_mode=WAL / synchronous=OFF for speed during the load\n  3. creates indexes on --index columns (e.g. \"Account,Date\")\n  4. ANALYZE + prints rows / seconds and checks the row count\n--replace drops the table first; otherwise rows are appended.\nEncoding: utf-8-sig by default; use --encoding big5 or cp950 for old HK\nsystem exports, or gb18030 for mainland ones.\n\nExample\n    python big_csv_to_sqlite.py --csv gl_2020_2026.csv --db gl.db --table gl --numeric Amount --index \"Account,Date\" --replace\n\nDependencies: sqlite3, pandas"
+    "usage_doc": "Load a very large CSV (millions of rows) into SQLite in chunks, then index it (covers py_db_08).\n\nOnly --chunksize rows are in memory at a time, so a 5 GB GL dump loads on\nan ordinary laptop. Steps:\n  1. reads the CSV in chunks (pandas chunksize); all columns as text by\n     default so codes keep their leading zeros (--numeric \"Amount,Qty\"\n     converts the named columns to numbers; commas are removed first)\n  2. appends each chunk to the table inside one transaction, with\n     PRAGMA journal_mode=WAL / synchronous=OFF for speed during the load\n  3. creates indexes on --index columns (e.g. \"Account,Date\")\n  4. ANALYZE + prints rows / seconds and checks the row count\n--replace drops the table first; otherwise rows are appended.\nEncoding: utf-8-sig by default; use --encoding big5 or cp950 for old HK\nsystem exports, or gb18030 for mainland ones.\n\nExample\n    python big_csv_to_sqlite.py --csv gl_2020_2026.csv --db gl.db --table gl --numeric Amount --index \"Account,Date\" --replace\n\nDependencies: sqlite3, pandas",
+    "timeout_seconds": 600
   },
   {
     "id": "tool_5f24bb",
@@ -1224,7 +1226,8 @@
     "covers_ids": [
       "py_scr_09"
     ],
-    "usage_doc": "Check every link on a web page (or a small site) and list the broken ones (covers py_scr_09).\n\n    python broken_link_checker.py --url \"https://<your site>/\"\n    python broken_link_checker.py --url \"https://<your site>/\" --depth 1 --same-site-only\n\n* collects <a href>, plus <img src>, <script src>, <link href> with --assets\n* each link is tested with HEAD (falls back to GET when HEAD is refused)\n* status 400+ or a connection error = broken; 3xx redirects are followed\n  and reported with the final URL\n* --depth 1 also opens the pages on the same site linked from the start\n  page and checks their links (max --max-pages pages)\n* polite: robots.txt honoured for pages it opens, 0.5 s pause, 10 parallel\n  checks at most, generic user agent; mailto:, tel:, javascript: skipped\nOutput: link_report.xlsx (or .csv) - Page, Link text, URL, Status, Final URL,\n        Note; broken rows first.\nBest used on your own websites - checking other\npeople's sites at scale may breach their terms.\n\nDependencies: requests, beautifulsoup4 (pandas optional for .xlsx)"
+    "usage_doc": "Check every link on a web page (or a small site) and list the broken ones (covers py_scr_09).\n\n    python broken_link_checker.py --url \"https://<your site>/\"\n    python broken_link_checker.py --url \"https://<your site>/\" --depth 1 --same-site-only\n\n* collects <a href>, plus <img src>, <script src>, <link href> with --assets\n* each link is tested with HEAD (falls back to GET when HEAD is refused)\n* status 400+ or a connection error = broken; 3xx redirects are followed\n  and reported with the final URL\n* --depth 1 also opens the pages on the same site linked from the start\n  page and checks their links (max --max-pages pages)\n* polite: robots.txt honoured for pages it opens, 0.5 s pause, 10 parallel\n  checks at most, generic user agent; mailto:, tel:, javascript: skipped\nOutput: link_report.xlsx (or .csv) - Page, Link text, URL, Status, Final URL,\n        Note; broken rows first.\nBest used on your own websites - checking other\npeople's sites at scale may breach their terms.\n\nDependencies: requests, beautifulsoup4 (pandas optional for .xlsx)",
+    "timeout_seconds": 600
   },
   {
     "id": "tool_1451db",
@@ -4290,7 +4293,8 @@
     "covers_ids": [
       "py_scr_04"
     ],
-    "usage_doc": "Collect closing prices and dividend history for a list of stock codes (covers py_scr_04).\n\nData source: any public CSV or JSON download URL that takes the stock code\nin the address. You give the address pattern with {symbol} in it:\n    --price-url \"https://<data provider>/download?symbol={symbol}&interval=d\"\n    --div-url   \"https://<data provider>/dividends?symbol={symbol}\"   (optional)\nThe script works out the columns itself (Date + Close / Adj Close, and\nDate + Dividend / Amount) from CSV or from a JSON list of records.\nPick a provider whose terms allow this use (many free sites do not allow\nautomated downloads or redistribution) - no provider is hard-coded.\nCodes: --symbols \"0005.HK,0700.HK,2800.HK\" or --symbols-file codes.txt\nOutput: stock_prices.xlsx\n          \"Close\"      one column per code, one row per date\n          \"Dividends\"  code, ex-date, amount\n          \"Summary\"    last close, change vs --since date, dividends in period,\n                       simple dividend yield (dividends in last 12 months / last close)\n\nExample\n    python stock_price_history.py --symbols \"0005.HK,0700.HK\" --price-url \"https://<provider>/{symbol}.csv\" --since 2026-01-01\n\nDependencies: requests, pandas"
+    "usage_doc": "Collect closing prices and dividend history for a list of stock codes (covers py_scr_04).\n\nData source: any public CSV or JSON download URL that takes the stock code\nin the address. You give the address pattern with {symbol} in it:\n    --price-url \"https://<data provider>/download?symbol={symbol}&interval=d\"\n    --div-url   \"https://<data provider>/dividends?symbol={symbol}\"   (optional)\nThe script works out the columns itself (Date + Close / Adj Close, and\nDate + Dividend / Amount) from CSV or from a JSON list of records.\nPick a provider whose terms allow this use (many free sites do not allow\nautomated downloads or redistribution) - no provider is hard-coded.\nCodes: --symbols \"0005.HK,0700.HK,2800.HK\" or --symbols-file codes.txt\nOutput: stock_prices.xlsx\n          \"Close\"      one column per code, one row per date\n          \"Dividends\"  code, ex-date, amount\n          \"Summary\"    last close, change vs --since date, dividends in period,\n                       simple dividend yield (dividends in last 12 months / last close)\n\nExample\n    python stock_price_history.py --symbols \"0005.HK,0700.HK\" --price-url \"https://<provider>/{symbol}.csv\" --since 2026-01-01\n\nDependencies: requests, pandas",
+    "timeout_seconds": 600
   },
   {
     "id": "tool_5b5719",
@@ -4474,7 +4478,8 @@
     "covers_ids": [
       "py_scr_07"
     ],
-    "usage_doc": "Download all PDF / Excel / Word attachments linked from a public page (covers py_scr_07).\n\n    python web_attachment_downloader.py --url \"https://<public page>\" --out-dir downloads\n    python web_attachment_downloader.py --url \"<page>\" --types pdf --keyword \"2026\"\n    python web_attachment_downloader.py --list announcements.xlsx --url-col \"PDF URL\"   (from announcement_pdf_links.py)\n\n* file types: --types \"pdf,xlsx,xls,csv,docx,doc,zip\" (default pdf,xlsx,xls,csv,docx)\n* --keyword keeps links whose text or file name contains it\n* files that already exist (same name and size) are skipped, so re-runs only\n  fetch new files; names are made safe for Windows\n* --max-mb skips anything bigger (default 50 MB); --pause seconds between files\n* a log downloads_log.csv records URL, file, size, status\nPublic pages only: robots.txt honoured, no login, generic user agent.\n\nDependencies: requests, beautifulsoup4"
+    "usage_doc": "Download all PDF / Excel / Word attachments linked from a public page (covers py_scr_07).\n\n    python web_attachment_downloader.py --url \"https://<public page>\" --out-dir downloads\n    python web_attachment_downloader.py --url \"<page>\" --types pdf --keyword \"2026\"\n    python web_attachment_downloader.py --list announcements.xlsx --url-col \"PDF URL\"   (from announcement_pdf_links.py)\n\n* file types: --types \"pdf,xlsx,xls,csv,docx,doc,zip\" (default pdf,xlsx,xls,csv,docx)\n* --keyword keeps links whose text or file name contains it\n* files that already exist (same name and size) are skipped, so re-runs only\n  fetch new files; names are made safe for Windows\n* --max-mb skips anything bigger (default 50 MB); --pause seconds between files\n* a log downloads_log.csv records URL, file, size, status\nPublic pages only: robots.txt honoured, no login, generic user agent.\n\nDependencies: requests, beautifulsoup4",
+    "timeout_seconds": 600
   },
   {
     "id": "tool_dc55d9",
@@ -6604,7 +6609,8 @@
       "py2_scr_04"
     ],
     "usage_doc": "網頁圖片批量下載與自動分類 (covers py2_scr_04)\n\nInput : --url a public page (robots.txt is checked; no login), or --file a saved page\n        with --base-url for relative links. Options: --min-kb (skip small icons),\n        --types (jpg,png,gif,webp,svg), --max (number of images).\n        Only download images you are allowed to reuse.\nOutput: images saved under --out-dir, sorted into sub-folders\n          <format>/<size class>/   size class from pixel width:\n          small (< 400 px), medium (400-1199 px), large (>= 1200 px), unknown\n        plus \"images_index.csv\": file, source URL, format, width, height, KB.\n        The largest image in a srcset is taken. Duplicate files (same bytes) are skipped.\n\nExample\n    python image_downloader.py --url \"https://<public page>\" --out-dir images\n    python image_downloader.py --url \"https://<public page>\" --types jpg,png --min-kb 30 --max 50\n\nDependencies: requests, beautifulsoup4",
-    "updated_at": "2026-12-20"
+    "updated_at": "2026-12-20",
+    "timeout_seconds": 600
   },
   {
     "id": "tool_job_salary_scraper",
@@ -6879,7 +6885,8 @@
       "py2_scr_07"
     ],
     "usage_doc": "PDF 公開報告目錄與關鍵字快速檢索 (covers py2_scr_07)\n\nInput : PDFs on your computer (--pdf, repeat or use a wildcard folder with --folder)\n        and/or public PDF links (--url, repeat; robots.txt checked, no login;\n        downloaded copies are kept in --download-dir).\n        --keywords comma list, e.g. \"稅務,撥備,provision,impairment\"\n        (plain text, case-insensitive; add --regex to use regular expressions)\nOutput: Excel (--out) with\n          \"Hits\"      keyword, file, page number, text around the hit\n          \"Summary\"   number of hits per keyword per file, pages listed\n          \"Contents\"  the PDF bookmarks / outline (table of contents) with page numbers\n        Scanned PDFs (pictures with no text layer) show as \"no text\" in Summary.\n\nExample\n    python pdf_report_search.py --pdf annual_report.pdf --keywords \"稅務,撥備,going concern\"\n    python pdf_report_search.py --url \"https://<public report>.pdf\" --keywords \"impairment,ECL\"\n    python pdf_report_search.py --folder reports --keywords \"provision\" --out hits.xlsx\n\nDependencies: requests, pypdf (pandas and openpyxl to write Excel)",
-    "updated_at": "2026-12-20"
+    "updated_at": "2026-12-20",
+    "timeout_seconds": 600
   },
   {
     "id": "tool_public_table_tracker",
@@ -7562,7 +7569,8 @@
       "py2_db_08"
     ],
     "usage_doc": "SQLite 全文搜尋 FTS5 單據索引庫 (covers py2_db_08)\n\nTwo commands:\n  index   read every PDF in --folder (and sub-folders) with pypdf and store the\n          text of each page in an FTS5 table. Re-running only re-reads files that\n          are new or changed (size or modified time), and drops deleted files.\n  search  full-text search: words, \"exact phrase\", OR, NOT, prefix*  e.g.\n          \"ABC Trading\" AND invoice   |   provision NOT reversal   |   inv2026*\n          Chinese text is matched by character trigrams, so 2+ character words\n          work (e.g. 發票, 有限公司).\n\nInput : --db index file (default doc_index.db), --folder of PDFs for \"index\";\n        a query for \"search\".\nOutput: index: the .db file with tables files and pages_fts; a summary line.\n        search: file, page and a snippet with the hit in [brackets], best first;\n                --csv saves the results.\n\nExample\n    python pdf_fulltext_index.py index --folder D:\\Invoices\\2026\n    python pdf_fulltext_index.py search \"\"ABC Trading\" AND 2026\"\n    python pdf_fulltext_index.py search 撥備 --limit 50 --csv hits.csv\n\nDependencies: sqlite3 (standard library), pypdf",
-    "updated_at": "2026-12-20"
+    "updated_at": "2026-12-20",
+    "timeout_seconds": 600
   },
   {
     "id": "tool_snapshot_rotation",
@@ -10301,7 +10309,8 @@
       "n300_py_023"
     ],
     "usage_doc": "大量交易壓力測試檔產生器 (covers n300_py_023)\n\n分批寫出十萬至一百萬列 CSV 而唔佔滿記憶體，附列數同金額控制總數。\n\nInput :\n    --rows       列數（預設 100000）\n    --customers  客戶數目（預設 1000）\n    --seed       隨機種子（預設 1）\nOutput:\n    UAT_Volume.csv 同 UAT_Volume_control.json（列數、總額、SHA-256）\n    原始檔唔會被改動；同名輸出會自動加 (2)。\n\nExample\n    python uat_volume_csv.py\n\nDependencies: 標準庫",
-    "updated_at": "2026-12-22"
+    "updated_at": "2026-12-22",
+    "timeout_seconds": 600
   },
   {
     "id": "tool_uat_data_registry",

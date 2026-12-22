@@ -4,6 +4,9 @@
 /workspace/backups/
 /workspace/run_history.json
 /workspace/param_presets.json
+/workspace/projects/
+/workspace/workflow_values.json
+/workspace/usage_stats.json
 /Output_PDFs/
 *.xlsx
 *.xlsm
