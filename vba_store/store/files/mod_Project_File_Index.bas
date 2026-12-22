@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Project_File_Index"
 ' @Title: 項目文件索引及最新版本連結
 ' @Covers: n300_vba_120
 ' @Summary: 掃描指定資料夾，按文件編號顯示最新版本、日期同超連結，保留舊版本清單。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: Index_Project_Files
 ' @Tags: UAT, 匯報與簽收

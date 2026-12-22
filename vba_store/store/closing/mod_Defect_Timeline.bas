@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Defect_Timeline"
 ' @Title: 缺陷留言時間線檢視
 ' @Covers: n300_vba_057
 ' @Summary: 將分散更新欄按日期整成單一時間線，方便查邊個幾時改咗乜。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Show_Defect_Timeline
 ' @Tags: UAT, 缺陷 Defect

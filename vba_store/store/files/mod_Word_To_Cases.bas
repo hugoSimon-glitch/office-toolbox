@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Word_To_Cases"
 ' @Title: 由 Word 測試腳本讀回 Excel 個案表
 ' @Covers: n300_vba_013
 ' @Summary: 讀取固定格式 Word 測試腳本表格，匯入個案同步驟，格式唔符就列入錯誤清單。
-' @Category: files
+' @Category: uat
 ' @App: Excel + Word
 ' @Macro: Word_To_Cases
 ' @Tags: UAT, 計劃與個案

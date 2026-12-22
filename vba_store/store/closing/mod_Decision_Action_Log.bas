@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Decision_Action_Log"
 ' @Title: 項目會議決定與行動編號登記
 ' @Covers: n300_vba_117
 ' @Summary: 會議表輸入決定或行動後自動配編號、日期同狀態，再彙總到總登記表。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Register_Notes / Show_Open_Actions
 ' @Tags: UAT, 匯報與簽收

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Defect_Close_Check"
 ' @Title: 缺陷關閉前檢查對話框
 ' @Covers: n300_vba_059
 ' @Summary: 關閉前確認修復版本、重測結果、測試員同證據齊全，唔齊就阻止更改。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Close_Defects
 ' @Tags: UAT, 缺陷 Defect

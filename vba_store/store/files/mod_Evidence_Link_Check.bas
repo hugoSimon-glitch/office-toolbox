@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Evidence_Link_Check"
 ' @Title: 證據附件連結有效性檢查
 ' @Covers: n300_vba_035
 ' @Summary: 檢查個案表所有證據連結檔案是否存在，標示斷連同改名檔案。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: Check_Evidence_Links
 ' @Tags: UAT, 執行與證據

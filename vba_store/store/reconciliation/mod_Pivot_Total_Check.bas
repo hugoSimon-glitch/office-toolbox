@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Pivot_Total_Check"
 ' @Title: 樞紐表與系統總數核對
 ' @Covers: n300_vba_081
 ' @Summary: 由交易明細更新樞紐表，自動取總數比對系統報表指定格。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Check_Pivot_Total
 ' @Tags: UAT, 報表與介面

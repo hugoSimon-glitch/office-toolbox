@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_True_Cell_Types"
 ' @Title: 儲存格真實類型顯示器
 ' @Covers: n300_vba_029
 ' @Summary: 用新表列出選取格顯示值、真實值、類型同隱藏字元，方便解釋匯入錯誤。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Show_True_Types
 ' @Tags: UAT, 測試資料

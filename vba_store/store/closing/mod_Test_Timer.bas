@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Test_Timer"
 ' @Title: 測試計時器 (開始 / 暫停 / 完成)
 ' @Covers: n300_vba_036
 ' @Summary: 為選取個案記錄實際測試時間，可暫停並累計，結束後填入耗時欄。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Start_Timer / Pause_Timer / Finish_Timer
 ' @Tags: UAT, 執行與證據

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Exception_Expiry"
 ' @Title: 批准例外到期日追蹤
 ' @Covers: n300_vba_102
 ' @Summary: 記錄 UAT 例外原因、批准人同到期日，自動按七日內到期同已過期排序。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Refresh_Exceptions
 ' @Tags: UAT, 權限與控制

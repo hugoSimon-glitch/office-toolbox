@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Error_Code_Lookup"
 ' @Title: 介面錯誤碼中文解釋查詢
 ' @Covers: n300_vba_087
 ' @Summary: 由錯誤碼表填入中文意思、負責隊伍同建議處理方法，未知代碼另列。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Explain_Error_Codes
 ' @Tags: UAT, 報表與介面

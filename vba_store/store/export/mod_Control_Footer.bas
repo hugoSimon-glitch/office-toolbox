@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Control_Footer"
 ' @Title: 匯入檔控制總數頁尾產生器
 ' @Covers: n300_vba_030
 ' @Summary: 計算匯入表列數、總金額同檢查日期，按設定格式加控制頁尾再另存文字檔。
-' @Category: export
+' @Category: uat
 ' @App: Excel
 ' @Macro: Export_With_Footer
 ' @Tags: UAT, 測試資料

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_New_Test_Round"
 ' @Title: 開始新一輪測試並封存舊結果
 ' @Covers: n300_vba_039
 ' @Summary: 將目前結果存為新輪次工作表，再清空執行欄，保留個案、步驟同舊證據連結。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: Start_New_Round
 ' @Tags: UAT, 執行與證據

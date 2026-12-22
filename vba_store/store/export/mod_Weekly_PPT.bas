@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Weekly_PPT"
 ' @Title: UAT 週報自動產生 PowerPoint
 ' @Covers: n300_vba_107
 ' @Summary: 將進度圖、缺陷摘要、風險同決定事項放入指定簡報範本，另存新檔。
-' @Category: export
+' @Category: uat
 ' @App: Excel + PowerPoint
 ' @Macro: Make_Weekly_Template / Make_Weekly_PPT
 ' @Tags: UAT, 匯報與簽收

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Test_Ref_Stamp"
 ' @Title: 測試資料唯一編號加註器
 ' @Covers: n300_vba_017
 ' @Summary: 為選取列加上測試輪次、日期同流水號，避免匯入系統時編號重複。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Add_Test_Refs
 ' @Tags: UAT, 測試資料

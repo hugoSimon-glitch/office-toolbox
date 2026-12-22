@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Report_Column_Map"
 ' @Title: 新舊報表欄位對照表套用
 ' @Covers: n300_vba_083
 ' @Summary: 按對照表將舊報表欄名及次序轉成新格式，方便直接比較。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Apply_Report_Map
 ' @Tags: UAT, 報表與介面

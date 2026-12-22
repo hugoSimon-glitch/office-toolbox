@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Blank_Rate_Compare"
 ' @Title: 遷移資料空值比例比較
 ' @Covers: n300_vba_070
 ' @Summary: 比較每欄遷移前後空白數量同百分比，標示空值突然增加欄位。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Compare_Blank_Rates
 ' @Tags: UAT, 數據遷移與對數

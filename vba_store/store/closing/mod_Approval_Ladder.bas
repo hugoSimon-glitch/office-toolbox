@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Approval_Ladder"
 ' @Title: 審批額度階梯圖產生
 ' @Covers: n300_vba_096
 ' @Summary: 由審批額度表畫出各級人員金額範圍，標示重疊同空隙。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Draw_Approval_Ladder
 ' @Tags: UAT, 權限與控制

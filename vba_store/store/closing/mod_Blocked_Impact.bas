@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Blocked_Impact"
 ' @Title: 阻塞個案連帶影響標示
 ' @Covers: n300_vba_040
 ' @Summary: 一個前置個案阻塞時，標示所有依賴個案為受影響，並列出原因。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Mark_Blocked_Impact
 ' @Tags: UAT, 執行與證據

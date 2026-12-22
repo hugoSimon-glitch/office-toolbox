@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Access_Test_Matrix"
 ' @Title: 權限測試結果矩陣填寫器
 ' @Covers: n300_vba_093
 ' @Summary: 喺角色對功能矩陣點選允許或拒絕，並同預期權限即時比較。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Make_Access_Test / Mark_Allowed / Mark_Refused / Access_Test_Summary
 ' @Tags: UAT, 權限與控制

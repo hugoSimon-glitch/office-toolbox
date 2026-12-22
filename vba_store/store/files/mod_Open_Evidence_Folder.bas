@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Open_Evidence_Folder"
 ' @Title: 個案證據資料夾一鍵開啟
 ' @Covers: n300_vba_034
 ' @Summary: 按選取個案編號開啟對應資料夾，冇資料夾就先詢問再建立。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: Open_Evidence_Folder
 ' @Tags: UAT, 執行與證據

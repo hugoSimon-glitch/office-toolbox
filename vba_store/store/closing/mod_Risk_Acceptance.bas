@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Risk_Acceptance"
 ' @Title: 未關閉缺陷接受風險表
 ' @Covers: n300_vba_113
 ' @Summary: 為延後缺陷產生影響、臨時處理、負責人、修復日期同接受人欄位。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Add_To_Risk_Acceptance / Check_Risk_Acceptance
 ' @Tags: UAT, 匯報與簽收

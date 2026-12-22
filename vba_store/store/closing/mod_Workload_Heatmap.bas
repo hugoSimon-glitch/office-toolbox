@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Workload_Heatmap"
 ' @Title: 每位測試員工作量熱圖
 ' @Covers: n300_vba_015
 ' @Summary: 按日期同測試員計算估計時數，用顏色標示閒置、適中同超額。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Draw_Workload
 ' @Tags: UAT, 計劃與個案

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Duplicate_Merge_Table"
 ' @Title: 主檔重複後合併決定表
 ' @Covers: n300_vba_071
 ' @Summary: 列出疑似重複主檔，俾用戶選保留編號，並產生舊碼轉新碼清單。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Find_Duplicate_Masters / Make_Merge_List
 ' @Tags: UAT, 數據遷移與對數

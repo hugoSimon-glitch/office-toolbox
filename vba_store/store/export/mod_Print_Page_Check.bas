@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Print_Page_Check"
 ' @Title: 列印版報表頁數與截斷檢查
 ' @Covers: n300_vba_090
 ' @Summary: 列出每張工作表預計頁數、縮放比例、紙張方向同可能被截斷嘅闊欄。
-' @Category: export
+' @Category: uat
 ' @App: Excel
 ' @Macro: Check_Print_Pages
 ' @Tags: UAT, 報表與介面

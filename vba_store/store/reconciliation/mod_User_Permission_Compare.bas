@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_User_Permission_Compare"
 ' @Title: 兩個用戶權限並排比較
 ' @Covers: n300_vba_092
 ' @Summary: 揀兩個用戶後列出相同、獨有同衝突權限，方便按參考用戶開權限。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Compare_Two_Users
 ' @Tags: UAT, 權限與控制

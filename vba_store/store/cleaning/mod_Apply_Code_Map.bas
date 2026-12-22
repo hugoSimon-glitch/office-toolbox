@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Apply_Code_Map"
 ' @Title: 舊碼新碼 VLOOKUP 對照自動套用
 ' @Covers: n300_vba_064
 ' @Summary: 由對照表將舊客戶或科目碼轉做新碼，未對應項目保留並標示。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Apply_Code_Map
 ' @Tags: UAT, 數據遷移與對數

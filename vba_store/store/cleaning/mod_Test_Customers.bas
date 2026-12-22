@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Test_Customers"
 ' @Title: 一鍵建立虛構客戶與發票測試列
 ' @Covers: n300_vba_016
 ' @Summary: 按輸入筆數喺新工作表產生清楚標示 TEST 嘅客戶、日期、金額同參考編號。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Make_Test_Customers
 ' @Tags: UAT, 測試資料

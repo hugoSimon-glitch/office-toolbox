@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Freeze_Exceptions"
 ' @Title: 切換日凍結名單與例外登記
 ' @Covers: n300_vba_072
 ' @Summary: 記錄凍結後仍要改動嘅單據、批准人同補錄狀態，未補錄項目變色。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Log_Freeze_Exception / Mark_Reentered / Colour_Freeze_List
 ' @Tags: UAT, 數據遷移與對數

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_GoNoGo_Votes"
 ' @Title: Go / No-Go 投票記錄表
 ' @Covers: n300_vba_112
 ' @Summary: 記錄每位決策人意見、條件同日期，未回覆或者有條件批准會清楚標示。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Make_Vote_Sheet / Record_Vote / Show_Vote_Result
 ' @Tags: UAT, 匯報與簽收

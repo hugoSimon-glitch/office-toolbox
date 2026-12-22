@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Timestamp_Check"
 ' @Title: 單據日期與系統時間合理性檢查
 ' @Covers: n300_vba_101
 ' @Summary: 標示建立時間早過單據日期、未來日期、非常規時段同批核早過提交項目。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Check_Timestamps
 ' @Tags: UAT, 權限與控制

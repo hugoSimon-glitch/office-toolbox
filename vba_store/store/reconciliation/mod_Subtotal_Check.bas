@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Subtotal_Check"
 ' @Title: 報表小計公式與明細重算比較
 ' @Covers: n300_vba_082
 ' @Summary: 識別小計列並重算上方明細，標示固定值小計同計錯範圍。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Check_Subtotals
 ' @Tags: UAT, 報表與介面

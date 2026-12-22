@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Control_Coverage"
 ' @Title: 控制點與測試個案對照檢查
 ' @Covers: n300_vba_104
 ' @Summary: 將內部控制點對返個案同證據，列出未測試、測試失敗同缺乏證據控制。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Check_Control_Coverage
 ' @Tags: UAT, 權限與控制

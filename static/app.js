@@ -1567,6 +1567,7 @@ async function openVbaModal(modId) {
       dDet.classList.add("hidden");
     }
   }
+  document.getElementById("mv-category").value = m.category;
   const mvIoBox = document.getElementById("mv-io-box");
   if (mvIoBox && m.io_spec) {
     mvIoBox.innerHTML =
@@ -1672,13 +1673,85 @@ const PY_CAT_OPTIONS = [
   ["automation", "⚙️ 自動歸檔 / 提醒"],
 ];
 
-const VBA_CAT_OPTIONS = [
-  ["reconciliation", "🔍 核對數 / 對賬"],
-  ["closing", "📑 月結 / 報表排版"],
-  ["files", "🗂️ 合併 / 拆分檔案"],
-  ["cleaning", "🧹 資料清理 / 去重"],
-  ["export", "📤 PDF / Outlook Draft"],
-];
+let VBA_CAT_OPTIONS = []; // 由 /api/vba-categories 載入（內置 + 自訂）
+let vbaCats = [];
+
+function setVbaCats(cats) {
+  vbaCats = cats || [];
+  VBA_CAT_OPTIONS = vbaCats.map((c) => [c.id, `${c.icon} ${c.label}`]);
+  document.querySelectorAll("select.js-vba-cats").forEach((sel) => {
+    const keep = sel.value;
+    sel.innerHTML = VBA_CAT_OPTIONS.map(([v, l]) => `<option value="${escapeHtml(v)}">${escapeHtml(l)}</option>`).join("");
+    if (vbaCats.some((c) => c.id === keep)) sel.value = keep;
+  });
+  const box = document.getElementById("vba-category-pills");
+  box.querySelectorAll("[data-vcat]").forEach((p) => !["all", "word"].includes(p.dataset.vcat) && p.remove());
+  box.querySelector('[data-vcat="word"]').insertAdjacentHTML(
+    "beforebegin",
+    VBA_CAT_OPTIONS.map(([v, l]) => `<button class="pill" data-vcat="${escapeHtml(v)}">${escapeHtml(l)}</button>`).join("")
+  );
+  if (!["all", "word"].includes(currentVbaCategory) && !vbaCats.some((c) => c.id === currentVbaCategory)) currentVbaCategory = "all";
+  box.querySelectorAll("[data-vcat]").forEach((p) => p.classList.toggle("active", p.dataset.vcat === currentVbaCategory));
+  const custom = vbaCats.filter((c) => c.custom);
+  document.getElementById("vc-list").innerHTML = custom.length
+    ? custom
+        .map(
+          (c) =>
+            `<div class="cat-item"><span>${escapeHtml(c.icon)} ${escapeHtml(c.label)}</span><button type="button" class="btn btn-sm btn-ghost" onclick="deleteVbaCategory('${escapeHtml(c.id)}')">刪除</button></div>`
+        )
+        .join("")
+    : `<div class="empty-msg">未有自訂分類。</div>`;
+}
+
+async function loadVbaCats() {
+  setVbaCats((await (await fetch("/api/vba-categories")).json()).categories);
+}
+
+function openVbaCats() {
+  document.getElementById("modal-vba-cats").classList.remove("hidden");
+  document.getElementById("vc-label").focus();
+}
+
+async function addVbaCategory() {
+  const label = document.getElementById("vc-label");
+  const icon = document.getElementById("vc-icon");
+  const res = await fetch("/api/vba-categories", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ label: label.value, icon: icon.value }),
+  });
+  const data = await res.json();
+  if (!data.ok) return toast(data.error || "新增失敗");
+  label.value = icon.value = "";
+  setVbaCats(data.categories);
+  toast(`已新增分類：${data.category.label}`);
+}
+
+async function deleteVbaCategory(id) {
+  const data = await (await fetch(`/api/vba-categories/${encodeURIComponent(id)}`, { method: "DELETE" })).json();
+  if (!data.ok) return toast(data.error || "刪除失敗");
+  setVbaCats(data.categories);
+  loadVbaStore();
+}
+
+async function changeVbaCategory(category) {
+  const mod = currentVbaModule;
+  const res = await fetch(`/api/vba/${encodeURIComponent(mod.id)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ category }),
+  });
+  const data = await res.json();
+  if (!data.ok) {
+    document.getElementById("mv-category").value = mod.category;
+    return toast(data.error || "改分類失敗");
+  }
+  mod.category = category;
+  mod.code = (mod.code || "").replace(/^([ \t]*'[ \t]*@Category[ \t]*:).*$/im, `$1 ${category}`);
+  document.getElementById("mv-code").textContent = mod.code;
+  toast("已改分類");
+  loadVbaStore();
+}
 
 async function parseBatchImport() {
   const filesInput = document.getElementById("batch-files");
@@ -3187,12 +3260,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // VBA store filter & modal
   document.getElementById("vba-search").addEventListener("input", () => loadVbaStore());
-  document.querySelectorAll("#vba-category-pills .pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      currentVbaCategory = pill.dataset.vcat;
-      document.querySelectorAll("#vba-category-pills .pill").forEach((p) => p.classList.toggle("active", p === pill));
-      loadVbaStore();
-    });
+  loadVbaCats();
+  document.getElementById("vba-category-pills").addEventListener("click", (e) => {
+    const pill = e.target.closest("[data-vcat]");
+    if (!pill) return;
+    currentVbaCategory = pill.dataset.vcat;
+    document.querySelectorAll("#vba-category-pills [data-vcat]").forEach((p) => p.classList.toggle("active", p === pill));
+    loadVbaStore();
   });
   document.getElementById("btn-vba-index-md").addEventListener("click", async () => {
     const res = await fetch("/api/vba/index-md");

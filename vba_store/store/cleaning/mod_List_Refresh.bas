@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_List_Refresh"
 ' @Title: 測試員名單同步更新下拉選單
 ' @Covers: n300_vba_010
 ' @Summary: 由設定表讀取測試員同模組，更新全部工作表下拉選單，保留已填值。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Refresh_Lists
 ' @Tags: UAT, 計劃與個案

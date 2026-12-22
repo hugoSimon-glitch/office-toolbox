@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Paste_Screenshot"
 ' @Title: 剪貼簿截圖貼入對應步驟
 ' @Covers: n300_vba_032
 ' @Summary: 將剪貼簿截圖放入選取步驟旁，統一縮放、命名並記錄貼上時間。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: Paste_Step_Screenshot
 ' @Tags: UAT, 執行與證據

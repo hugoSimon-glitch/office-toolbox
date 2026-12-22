@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Scope_Tag"
 ' @Title: 測試範圍內外 (In / Out of Scope) 標籤器
 ' @Covers: n300_vba_009
 ' @Summary: 選取需求後加上範圍標記、原因同日期，並自動更新範圍摘要數量。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Mark_In_Scope / Mark_Out_Of_Scope
 ' @Tags: UAT, 計劃與個案

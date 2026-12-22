@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Audit_Sample_Cards"
 ' @Title: 審計紀錄抽查卡片
 ' @Covers: n300_vba_100
 ' @Summary: 由審計紀錄隨機選交易，顯示改前改後、用戶同時間，記錄抽查結論。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Start_Audit_Sample / Audit_OK / Audit_Query
 ' @Tags: UAT, 權限與控制

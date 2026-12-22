@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Combination_Picker"
 ' @Title: 測試情景組合勾選器
 ' @Covers: n300_vba_022
 ' @Summary: 喺矩陣勾選客戶類型、付款方式同幣別，為每個勾選組合新增一列測試資料同情景編號。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Make_Combination_Grid / Build_Scenarios
 ' @Tags: UAT, 測試資料

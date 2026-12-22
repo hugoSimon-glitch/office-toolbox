@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Opening_Balance_JE"
 ' @Title: 期初餘額差異分錄草稿
 ' @Covers: n300_vba_068
 ' @Summary: 由期初差異產生待覆核分錄草稿，檢查借貸相等，只輸出工作表而唔會過帳。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Draft_Opening_JE
 ' @Tags: UAT, 數據遷移與對數

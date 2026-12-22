@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Migration_Control"
 ' @Title: 遷移核對控制台工作表
 ' @Covers: n300_vba_061
 ' @Summary: 建立每張表來源列數、目標列數、總額、差額同簽核狀態，自動顯示紅黃綠。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Make_Migration_Control / Refresh_Migration_Control
 ' @Tags: UAT, 數據遷移與對數

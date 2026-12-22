@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_UAT_Workbook"
 ' @Title: 一鍵建立標準 UAT 活頁簿
 ' @Covers: n300_vba_001
 ' @Summary: 建立封面、範圍、個案、執行、缺陷同簽收工作表，套用統一欄名、下拉選單同凍結標題。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Make_UAT_Workbook
 ' @Tags: UAT, 計劃與個案

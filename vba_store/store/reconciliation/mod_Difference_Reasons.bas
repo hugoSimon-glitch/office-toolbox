@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Difference_Reasons"
 ' @Title: 遷移差異原因下拉與跟進表
 ' @Covers: n300_vba_063
 ' @Summary: 為差異列加入時差、對照錯、來源錯等原因，統計已解釋同未解釋總額。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Add_Reason_List / Summarise_Reasons
 ' @Tags: UAT, 數據遷移與對數

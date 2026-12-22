@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Vendor_Defect_Export"
 ' @Title: 供應商缺陷清單匯出
 ' @Covers: n300_vba_051
 ' @Summary: 只匯出指定供應商同所需欄位，移除內部備註，另存有日期版本檔案。
-' @Category: export
+' @Category: uat
 ' @App: Excel
 ' @Macro: Export_Vendor_Defects
 ' @Tags: UAT, 缺陷 Defect

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_My_Work_List"
 ' @Title: 測試員個人工作清單頁
 ' @Covers: n300_vba_042
 ' @Summary: 選姓名後建立個人頁，列出今日要做、重測、阻塞同逾期個案。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Make_My_Work_List
 ' @Tags: UAT, 執行與證據

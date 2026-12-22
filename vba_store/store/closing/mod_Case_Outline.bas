@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Case_Outline"
 ' @Title: 多步驟個案一鍵展開與摺疊
 ' @Covers: n300_vba_008
 ' @Summary: 按個案建立大綱群組，可以只睇個案標題或者展開全部步驟。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Group_Case_Steps / Show_First_Steps / Show_All_Steps / Clear_Case_Groups
 ' @Tags: UAT, 計劃與個案

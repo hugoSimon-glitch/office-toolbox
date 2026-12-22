@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Result_History"
 ' @Title: 執行結果改動歷史紀錄
 ' @Covers: n300_vba_038
 ' @Summary: 將每個個案結果同上次記錄比較，有改動就將舊值、新值、使用者同時間寫入歷史表；說明附有自動記錄要貼嘅三行程式碼。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Record_Result_Changes
 ' @Tags: UAT, 執行與證據

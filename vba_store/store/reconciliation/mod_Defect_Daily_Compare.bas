@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Defect_Daily_Compare"
 ' @Title: 每日缺陷快照與昨日比較
 ' @Covers: n300_vba_060
 ' @Summary: 每日保存狀態快照，顯示今日新開、關閉、重開同改優先級嘅缺陷。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Compare_With_Yesterday
 ' @Tags: UAT, 缺陷 Defect

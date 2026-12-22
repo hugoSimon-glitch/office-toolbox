@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Defect_Meeting_View"
 ' @Title: 缺陷會議逐張檢視模式
 ' @Covers: n300_vba_049
 ' @Summary: 以大字版顯示一張缺陷，可上一張、下一張並即時填決定、負責人同日期。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Start_Defect_Meeting / Next_Defect / Prev_Defect
 ' @Tags: UAT, 缺陷 Defect

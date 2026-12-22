@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Report_Diff_Circles"
 ' @Title: 報表驗收差異圈示與批註
 ' @Covers: n300_vba_077
 ' @Summary: 將系統報表同預期版本差異圈起，並加差額批註，唔改動原值。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Circle_Report_Differences / Clear_Report_Circles
 ' @Tags: UAT, 報表與介面

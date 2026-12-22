@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Defect_Colours"
 ' @Title: 缺陷狀態按規則變色
 ' @Covers: n300_vba_047
 ' @Summary: 按新開、處理中、待重測、重開同關閉狀態標示整列，唔會重複增加格式規則。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Colour_Defects / Clear_Defect_Colours
 ' @Tags: UAT, 缺陷 Defect

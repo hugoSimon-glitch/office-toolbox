@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Approver_Leave_Check"
 ' @Title: 審批人代理與放假安排檢查
 ' @Covers: n300_vba_095
 ' @Summary: 核對 UAT 期間審批人假期同代理人額度，標示冇人可批嘅日期。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Check_Approver_Leave
 ' @Tags: UAT, 權限與控制

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Case_Print_Pages"
 ' @Title: 個案工作表轉一案一頁列印版
 ' @Covers: n300_vba_007
 ' @Summary: 將每個個案排成獨立一頁，包括步驟、結果、簽名同證據欄，方便現場手填。
-' @Category: export
+' @Category: uat
 ' @App: Excel
 ' @Macro: Make_Case_Pages
 ' @Tags: UAT, 計劃與個案

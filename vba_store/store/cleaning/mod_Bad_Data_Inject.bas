@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Bad_Data_Inject"
 ' @Title: 錯誤測試資料一鍵注入
 ' @Covers: n300_vba_018
 ' @Summary: 複製正確資料後，按選項加入空白必填、錯日期、超長文字或負數，並記錄改咗邊格。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Inject_Bad_Data
 ' @Tags: UAT, 測試資料

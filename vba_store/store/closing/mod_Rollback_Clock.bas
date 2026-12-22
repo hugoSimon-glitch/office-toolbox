@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Rollback_Clock"
 ' @Title: 上線回退決定時間提示板
 ' @Covers: n300_vba_115
 ' @Summary: 按目前進度同剩餘回退時間顯示剩餘時間、必須決定時間同未完成步驟。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Show_Rollback_Clock
 ' @Tags: UAT, 匯報與簽收

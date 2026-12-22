@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Repro_Template"
 ' @Title: 缺陷重現步驟範本插入
 ' @Covers: n300_vba_048
 ' @Summary: 按缺陷類型（畫面、計算、介面、權限）插入對應重現步驟範本，填寫時唔會漏咗關鍵資料。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Insert_Repro_Template
 ' @Tags: UAT, 缺陷 Defect

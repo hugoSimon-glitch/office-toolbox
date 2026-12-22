@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Review_Mode"
 ' @Title: 個案審閱模式切換
 ' @Covers: n300_vba_011
 ' @Summary: 切換審閱模式時顯示意見欄同鎖定步驟，完成後隱藏審閱欄並記錄審閱人。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Toggle_Review_Mode
 ' @Tags: UAT, 計劃與個案

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Legacy_Report_Parse"
 ' @Title: 舊系統報表文字檔貼入重整
 ' @Covers: n300_vba_067
 ' @Summary: 將固定寬度報表貼上內容拆欄、移除分頁標題同小計，轉成可核對清單。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Parse_Legacy_Report
 ' @Tags: UAT, 數據遷移與對數

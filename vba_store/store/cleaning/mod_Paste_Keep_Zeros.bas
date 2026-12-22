@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Paste_Keep_Zeros"
 ' @Title: 貼入資料保留前置零工具
 ' @Covers: n300_vba_025
 ' @Summary: 貼入帳號、部門碼同產品碼時保留文字格式，並標示已經變成科學記數法嘅值。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Paste_Keep_Zeros / Mark_Damaged_Codes
 ' @Tags: UAT, 測試資料

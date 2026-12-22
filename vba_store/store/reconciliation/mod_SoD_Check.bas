@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_SoD_Check"
 ' @Title: SoD 衝突規則表維護與標示
 ' @Covers: n300_vba_094
 ' @Summary: 維護衝突權限組合，標示同時擁有兩項權限嘅用戶同例外批准日期。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Check_SoD
 ' @Tags: UAT, 權限與控制

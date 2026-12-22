@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Fail_To_Word"
 ' @Title: 失敗個案截圖及步驟轉 Word 證據頁
 ' @Covers: n300_vba_041
 ' @Summary: 選取失敗個案後，產生附步驟、截圖、實際結果同環境嘅 Word 證據文件。
-' @Category: export
+' @Category: uat
 ' @App: Excel + Word
 ' @Macro: Failed_Cases_To_Word
 ' @Tags: UAT, 執行與證據

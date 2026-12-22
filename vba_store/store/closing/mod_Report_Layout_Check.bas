@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Report_Layout_Check"
 ' @Title: 報表版面驗收清單
 ' @Covers: n300_vba_078
 ' @Summary: 檢查標題、日期範圍、頁碼、幣別、負數格式同列印範圍，填出通過或待修正。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Check_Report_Layout
 ' @Tags: UAT, 報表與介面

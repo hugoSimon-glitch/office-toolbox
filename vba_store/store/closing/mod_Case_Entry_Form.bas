@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Case_Entry_Form"
 ' @Title: 測試個案輸入表單 (UserForm)
 ' @Covers: n300_vba_005
 ' @Summary: 用一張輸入表格頁填模組、前置條件、步驟同預期結果，儲存前檢查必填再寫入個案表；因為 .bas 檔帶唔到 UserForm，所以用工作表做表單。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Open_Case_Form / Save_Case_Form
 ' @Tags: UAT, 計劃與個案

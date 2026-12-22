@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Closure_Report_Word"
 ' @Title: UAT 結案報告 Word 自動填表
 ' @Covers: n300_vba_118
 ' @Summary: 將範圍、結果、缺陷、例外同簽收資料填入 Word 書籤，保留範本格式。
-' @Category: export
+' @Category: uat
 ' @App: Excel + Word
 ' @Macro: Make_Closure_Template / Make_Closure_Report
 ' @Tags: UAT, 匯報與簽收

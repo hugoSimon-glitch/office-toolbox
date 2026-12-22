@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Retest_Update"
 ' @Title: 重測完成自動更新缺陷狀態
 ' @Covers: n300_vba_055
 ' @Summary: 重測通過後將缺陷改為待關閉，重測失敗則改為重開並增加次數。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Apply_Retest_Results
 ' @Tags: UAT, 缺陷 Defect

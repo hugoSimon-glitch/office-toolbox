@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Aging_Migration_Compare"
 ' @Title: 未清單據帳齡遷移前後比較
 ' @Covers: n300_vba_069
 ' @Summary: 用同一截止日重新計算新舊帳齡，標示轉咗帳齡組別嘅單據。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Compare_Aging
 ' @Tags: UAT, 數據遷移與對數

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Cutover_Runbook"
 ' @Title: 上線當日逐分鐘 Runbook 控制表
 ' @Covers: n300_vba_114
 ' @Summary: 按計劃時間列出工作，按開始同完成即記時，延誤時推算後續工作時間。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Make_Runbook / Task_Start / Task_Finish / Refresh_Runbook
 ' @Tags: UAT, 匯報與簽收

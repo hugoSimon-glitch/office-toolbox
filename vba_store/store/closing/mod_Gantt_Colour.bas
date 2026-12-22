@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Gantt_Colour"
 ' @Title: 測試排程甘特圖自動上色
 ' @Covers: n300_vba_014
 ' @Summary: 按開始日、完成日同狀態為日期格上色，避開週末並標示今日同逾期工作。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Draw_Gantt
 ' @Tags: UAT, 計劃與個案

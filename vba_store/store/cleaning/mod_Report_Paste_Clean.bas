@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Report_Paste_Clean"
 ' @Title: 系統報表貼上版自動清理標題頁尾
 ' @Covers: n300_vba_076
 ' @Summary: 移除重複頁標題、列印時間同空白列，保留來源列號方便回查。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Clean_Pasted_Report
 ' @Tags: UAT, 報表與介面

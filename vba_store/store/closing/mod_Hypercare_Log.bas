@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Hypercare_Log"
 ' @Title: Hypercare 問題登記與每日摘要
 ' @Covers: n300_vba_116
 ' @Summary: 上線後記錄問題、影響用戶同回應時間，按日產生新增、解決同未解決摘要。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Log_Hypercare_Issue / Mark_First_Response / Mark_Issue_Solved / Hypercare_Summary
 ' @Tags: UAT, 匯報與簽收

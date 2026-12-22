@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Batch_Total_Log"
 ' @Title: 介面批次總數快速比對
 ' @Covers: n300_vba_088
 ' @Summary: 輸入來源同目標批次列數、總額，計算差額並保存每日核對紀錄。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Add_Batch_Totals / Show_Batch_Problems
 ' @Tags: UAT, 報表與介面

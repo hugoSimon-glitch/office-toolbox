@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Quick_Result"
 ' @Title: 通過、失敗、阻塞快速按鈕
 ' @Covers: n300_vba_031
 ' @Summary: 選取個案後一撳填入結果、測試員同時間，失敗時要求輸入實際結果。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Mark_Pass / Mark_Fail / Mark_Blocked / Add_Result_Buttons
 ' @Tags: UAT, 執行與證據

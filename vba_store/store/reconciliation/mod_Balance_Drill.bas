@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Balance_Drill"
 ' @Title: 兩系統餘額按科目群組鑽取
 ' @Covers: n300_vba_074
 ' @Summary: 由群組差額雙擊展開科目，再展開單據，逐層搵出差額來源。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Show_Group_Differences / Drill_Down
 ' @Tags: UAT, 數據遷移與對數

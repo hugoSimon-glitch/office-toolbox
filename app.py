@@ -31,6 +31,9 @@ from formula_analyzer import analyze_formula, autofix_formula, list_formula_temp
 from json_store import JsonDataError, read_json, write_json
 from vba_manager import (
     VBA_CATEGORIES,
+    add_vba_category,
+    delete_vba_category,
+    reload_vba_categories,
     VBA_DOCS_DIR,
     VBA_ROOT,
     VBA_STORE_DIR,
@@ -1458,6 +1461,47 @@ def api_vba_list():
     elif sort_by == "recent":
         mods.sort(key=lambda x: (x.get("last_used", ""), x["usage_count"]), reverse=True)
     return jsonify({"modules": mods, "categories": VBA_CATEGORIES})
+
+
+@app.route("/api/vba-categories", methods=["GET", "POST"])
+def api_vba_categories():
+    if request.method == "GET":
+        return jsonify({"ok": True, "categories": reload_vba_categories()})
+    data = request.get_json(silent=True) or {}
+    try:
+        cat = add_vba_category(str(data.get("label") or ""), str(data.get("icon") or ""))
+    except ValueError as e:
+        return jsonify({"ok": False, "error": str(e)}), 400
+    return jsonify({"ok": True, "category": cat, "categories": VBA_CATEGORIES})
+
+
+@app.route("/api/vba-categories/<cat_id>", methods=["DELETE"])
+def api_vba_category_delete(cat_id):
+    try:
+        delete_vba_category(cat_id)
+    except ValueError as e:
+        return jsonify({"ok": False, "error": str(e)}), 400
+    return jsonify({"ok": True, "categories": VBA_CATEGORIES})
+
+
+@app.route("/api/vba/<mod_id>", methods=["PATCH"])
+def api_vba_set_category(mod_id):
+    """改模組分類：只改檔頭 @Category，檔案位置同 ID 不變。"""
+    mod = get_vba_module(mod_id)
+    if not mod:
+        return jsonify({"ok": False, "error": "搵唔到呢個 VBA 模組"}), 404
+    category = str((request.get_json(silent=True) or {}).get("category") or "").strip()
+    if category not in {c["id"] for c in VBA_CATEGORIES}:
+        return jsonify({"ok": False, "error": "冇呢個分類"}), 400
+    path = mod["file_path"]
+    raw = path.read_bytes().decode("utf-8")
+    code = raw.replace("\r\n", "\n")
+    if "@Category:" not in code:
+        code = _ensure_vba_header(code, mod["vb_name"], mod["title"], category, [])
+    code = _set_vba_tag(code, "Category", category)
+    path.write_bytes((code.replace("\n", "\r\n") if "\r\n" in raw else code).encode("utf-8"))
+    record_history("VBA", f"改分類 {path.name}", 0, 0.0, category)
+    return jsonify({"ok": True, "category": category})
 
 
 @app.route("/api/vba/<mod_id>", methods=["GET"])

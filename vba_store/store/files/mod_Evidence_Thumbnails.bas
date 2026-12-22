@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Evidence_Thumbnails"
 ' @Title: 截圖證據自動建立縮圖目錄
 ' @Covers: n300_vba_033
 ' @Summary: 由證據資料夾讀取圖片，建立縮圖、檔名同開啟原檔連結。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: Make_Thumbnail_Index
 ' @Tags: UAT, 執行與證據

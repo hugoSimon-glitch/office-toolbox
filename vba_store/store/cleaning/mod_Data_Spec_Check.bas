@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Data_Spec_Check"
 ' @Title: 資料長度與格式即時檢查
 ' @Covers: n300_vba_019
 ' @Summary: 按規格表檢查選取範圍長度、日期、數字同可選值，錯誤格加註原因。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Check_Selected_Data
 ' @Tags: UAT, 測試資料

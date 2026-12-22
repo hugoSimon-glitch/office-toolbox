@@ -187,6 +187,7 @@
             <button class="pill" data-vcat="{{ cat.id }}">{{ cat.icon }} {{ cat.label }}</button>
             {% endfor %}
             <button class="pill" data-vcat="word">📝 Word</button>
+            <button class="pill" type="button" onclick="openVbaCats()">＋ 自訂分類</button>
           </div>
           <button class="btn btn-sm btn-primary" id="btn-vba-index-md" style="margin-left:auto;">📝 查看 VBA 索引 MD</button>
           <select id="vba-sort" class="input select-sm" style="min-width:130px; padding:5px 8px; font-size:12.5px;">
@@ -389,7 +390,7 @@
             <h3>記低新 VBA 靈感 / 想自動化嘅 Excel / Word 流程</h3>
             <div class="form-row">
               <input type="text" id="vba-idea-title" class="input" placeholder="例如：按供應商自動生成對賬單並匯出 PDF" />
-              <select id="vba-idea-category" class="input select-sm">
+              <select id="vba-idea-category" class="input js-vba-cats select-sm">
                 {% for cat in vba_categories %}
                 <option value="{{ cat.id }}">{{ cat.icon }} {{ cat.label }}</option>
                 {% endfor %}
@@ -944,6 +945,7 @@
       <div class="modal-body">
         <p id="mv-summary" class="tool-desc"></p>
         <div id="mv-meta-badges" class="tag-row" style="margin: 8px 0;"></div>
+        <div class="cat-row"><label for="mv-category">分類</label><select id="mv-category" class="input js-vba-cats" onchange="changeVbaCategory(this.value)"></select></div>
         <div id="mv-io-box" class="history-item" style="margin: 10px 0; flex-direction:column; align-items:flex-start; gap:4px; background:#ecfdf5; border-color:#a7f3d0;"></div>
         <details id="mv-const-details" class="hidden" style="margin: 8px 0;">
           <summary style="cursor:pointer; font-size:13px; font-weight:600; color:#065f46;">⚙️ 可以改嘅設定（模組頂部 Private Const）</summary>
@@ -981,7 +983,7 @@
         </div>
         <div class="form-group">
           <label>分類</label>
-          <select id="vpr-category" class="input">
+          <select id="vpr-category" class="input js-vba-cats">
             {% for cat in vba_categories %}
             <option value="{{ cat.id }}">{{ cat.icon }} {{ cat.label }}</option>
             {% endfor %}
@@ -1141,6 +1143,24 @@
           <button type="button" class="btn btn-sm btn-ghost" onclick="toggleConsoleWrap()">⇄ 切換自動換行</button>
         </div>
         <pre id="mcf-content" class="console-out" style="flex:1; max-height:none; font-size:13px; line-height:1.6;"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: 自訂 VBA 分類 -->
+  <div class="modal-backdrop hidden" id="modal-vba-cats" style="z-index: 160;">
+    <div class="modal">
+      <div class="modal-head">
+        <div><h2>🏷️ 自訂 VBA 分類</h2><div class="modal-sub">加完之後，打開模組就可以揀新分類</div></div>
+        <button class="btn-close" onclick="closeModal('modal-vba-cats')" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <form class="cat-row" onsubmit="event.preventDefault(); addVbaCategory();">
+          <input id="vc-icon" class="input" style="width:64px;" maxlength="8" placeholder="🏷️" aria-label="圖示" />
+          <input id="vc-label" class="input" style="flex:1;" maxlength="30" placeholder="分類名稱，例如：客戶專案" aria-label="分類名稱" />
+          <button class="btn btn-sm btn-primary" type="submit">＋ 新增</button>
+        </form>
+        <div id="vc-list" class="pdf-list"></div>
       </div>
     </div>
   </div>

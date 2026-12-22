@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Recon_Lock"
 ' @Title: 遷移核對結果鎖定與留痕
 ' @Covers: n300_vba_075
 ' @Summary: 完成核對後保存輸入範圍、總額同時間，鎖定結果頁，之後改動會提示重做。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Lock_Recon / Check_Recon_Inputs
 ' @Tags: UAT, 數據遷移與對數

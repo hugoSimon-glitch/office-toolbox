@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Process_Pass_Map"
 ' @Title: 業務流程端到端通過率圖
 ' @Covers: n300_vba_111
 ' @Summary: 按採購至付款、訂單至收款等流程排出各步驟燈號，一個步驟失敗就顯示整條流程未通過。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Draw_Process_Map
 ' @Tags: UAT, 匯報與簽收

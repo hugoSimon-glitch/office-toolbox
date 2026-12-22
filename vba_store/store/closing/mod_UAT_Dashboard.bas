@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_UAT_Dashboard"
 ' @Title: UAT 一頁式儀表板
 ' @Covers: n300_vba_106
 ' @Summary: 顯示執行率、通過率、阻塞、嚴重缺陷同模組進度，全部公式連返主表。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Build_UAT_Dashboard
 ' @Tags: UAT, 匯報與簽收

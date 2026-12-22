@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Tolerance_Filter"
 ' @Title: 遷移核對容忍值篩選器
 ' @Covers: n300_vba_065
 ' @Summary: 輸入金額同百分比容忍值，只顯示超出範圍差異並更新未解釋總額。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Filter_By_Tolerance / Show_All_Differences
 ' @Tags: UAT, 數據遷移與對數

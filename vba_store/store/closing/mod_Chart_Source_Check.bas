@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Chart_Source_Check"
 ' @Title: 圖表數值與來源範圍檢查
 ' @Covers: n300_vba_089
 ' @Summary: 列出活頁簿圖表名稱、系列範圍、最後更新值同指向空白或錯誤範圍項目。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Check_Chart_Sources
 ' @Tags: UAT, 報表與介面

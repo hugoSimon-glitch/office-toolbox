@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Doc_Chain"
 ' @Title: 測試單據流水鏈登記
 ' @Covers: n300_vba_020
 ' @Summary: 記錄同一測試情景產生嘅報價、訂單、送貨、發票同收款編號，雙擊任何一個可睇返成條鏈。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Record_Doc / Show_Doc_Chain
 ' @Tags: UAT, 測試資料

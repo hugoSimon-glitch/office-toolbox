@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Master_Compare"
 ' @Title: 多欄組合鍵主檔核對
 ' @Covers: n300_vba_062
 ' @Summary: 以公司、編號、幣別等多欄組成鍵值，比較舊新主檔並輸出缺失同改動。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Compare_Masters
 ' @Tags: UAT, 數據遷移與對數

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Case_Variation"
 ' @Title: 選取個案一鍵複製成新變化版本
 ' @Covers: n300_vba_006
 ' @Summary: 複製選取個案全部步驟，配新編號並清空執行結果，方便建立類似情景。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Copy_As_Variation
 ' @Tags: UAT, 計劃與個案

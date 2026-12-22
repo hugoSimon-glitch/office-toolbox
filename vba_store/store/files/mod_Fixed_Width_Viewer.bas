@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Fixed_Width_Viewer"
 ' @Title: 固定寬度介面檔尺規檢視
 ' @Covers: n300_vba_085
 ' @Summary: 將文字檔按欄位長度切開顯示，標示長度錯誤同唔可見字元。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: View_Fixed_Width
 ' @Tags: UAT, 報表與介面

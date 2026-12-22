@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Severity_Priority_Check"
 ' @Title: 缺陷嚴重程度與優先級檢查
 ' @Covers: n300_vba_054
 ' @Summary: 按設定矩陣檢查組合是否合理，例如嚴重缺陷但低優先，列出待確認項目。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Check_Severity_Priority
 ' @Tags: UAT, 缺陷 Defect

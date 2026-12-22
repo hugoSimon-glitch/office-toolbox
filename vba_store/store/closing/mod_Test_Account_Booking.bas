@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Test_Account_Booking"
 ' @Title: 測試帳戶分配表
 ' @Covers: n300_vba_103
 ' @Summary: 登記帳戶名稱、角色、使用人同時段，避免同時重用；唔會儲存任何密碼。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Book_Test_Account / Check_Account_Bookings
 ' @Tags: UAT, 權限與控制

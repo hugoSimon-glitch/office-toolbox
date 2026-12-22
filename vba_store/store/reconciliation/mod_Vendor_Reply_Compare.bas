@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Vendor_Reply_Compare"
 ' @Title: 供應商回覆逐欄差異匯入
 ' @Covers: n300_vba_052
 ' @Summary: 比較供應商回覆同主表，將改動欄位標色，確認後先更新。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Compare_Vendor_Reply / Apply_Vendor_Changes
 ' @Tags: UAT, 缺陷 Defect

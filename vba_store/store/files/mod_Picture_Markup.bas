@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Picture_Markup"
 ' @Title: 截圖重點箭嘴與編號標註
 ' @Covers: n300_vba_044
 ' @Summary: 喺選取截圖上加紅框、箭嘴同順序編號，統一樣式並同圖片組合，方便指出問題位置。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: Mark_Picture / Group_Markup / Clear_Markup
 ' @Tags: UAT, 執行與證據

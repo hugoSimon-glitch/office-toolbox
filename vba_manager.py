@@ -4,11 +4,12 @@ VBA 模組庫管理器（整合自 VBA Store）
 執行 VBA 品質檢查，並讀取對應嘅中文說明檔 vba_store/docs/*.md。
 """
 import re
+import uuid
 from datetime import datetime
 from pathlib import Path
 
 import tool_specs
-from json_store import read_json
+from json_store import read_json, write_json
 
 BASE_DIR = Path(__file__).resolve().parent
 VBA_ROOT = BASE_DIR / "vba_store"
@@ -17,14 +18,67 @@ VBA_DOCS_DIR = VBA_ROOT / "docs"
 VBA_SUGGEST_PATH = VBA_ROOT / "suggest" / "suggestions.json"
 VBA_TEMPLATE_PATH = VBA_ROOT / "workspace" / "_TEMPLATE_Draft.bas"
 
-VBA_CATEGORIES = [
+VBA_BUILTIN_CATEGORIES = [
+    {"id": "uat", "label": "UAT 測試", "icon": "🧪"},
     {"id": "reconciliation", "label": "核對數 / 對賬", "icon": "🔍"},
     {"id": "closing", "label": "月結 / 報表排版", "icon": "📑"},
     {"id": "files", "label": "合併 / 拆分檔案", "icon": "🗂️"},
     {"id": "cleaning", "label": "資料清理 / 去重", "icon": "🧹"},
     {"id": "export", "label": "PDF / Outlook Draft", "icon": "📤"},
 ]
-VBA_CAT_LABELS = {c["id"]: f"{c['icon']} {c['label']}" for c in VBA_CATEGORIES}
+VBA_CUSTOM_CATS_PATH = VBA_SUGGEST_PATH.parent / "categories.json"  # 自訂分類；放呢度先會連埋備份
+RESERVED_CAT_IDS = {"all", "word"}
+VBA_CATEGORIES: list[dict] = []  # 內置 + 自訂；其他檔案直接 import，所以只會原地更新
+VBA_CAT_LABELS: dict[str, str] = {}
+
+
+def reload_vba_categories() -> list[dict]:
+    builtin_ids = {c["id"] for c in VBA_BUILTIN_CATEGORIES}
+    custom = [
+        {"id": c["id"], "label": c["label"], "icon": c.get("icon") or "🏷️", "custom": True}
+        for c in read_json(VBA_CUSTOM_CATS_PATH, [])
+        if c.get("id") and c.get("label") and c["id"] not in builtin_ids | RESERVED_CAT_IDS
+    ]
+    VBA_CATEGORIES[:] = VBA_BUILTIN_CATEGORIES + custom
+    VBA_CAT_LABELS.clear()
+    VBA_CAT_LABELS.update({c["id"]: f"{c['icon']} {c['label']}" for c in VBA_CATEGORIES})
+    return VBA_CATEGORIES
+
+
+reload_vba_categories()
+
+
+def add_vba_category(label: str, icon: str = "") -> dict:
+    """新增自訂分類；名稱唔正確或者重複就 raise ValueError。"""
+    label = " ".join((label or "").split())
+    icon = "".join((icon or "").split())[:8]
+    if not label or len(label) > 30:
+        raise ValueError("分類名稱要有 1 至 30 個字")
+    reload_vba_categories()
+    if label.casefold() in {c["label"].casefold() for c in VBA_CATEGORIES} | {c["id"] for c in VBA_CATEGORIES} | RESERVED_CAT_IDS:
+        raise ValueError(f"已經有「{label}」呢個分類")
+    slug = re.sub(r"[^a-z0-9]+", "_", label.lower()).strip("_")
+    # 分類 ID 會做資料夾名，所以只用英數；中文名就用隨機編號
+    base = f"c_{slug[:24]}" if slug else f"c_{uuid.uuid4().hex[:6]}"
+    used, cat_id, n = {c["id"] for c in VBA_CATEGORIES}, base, 2
+    while cat_id in used:
+        cat_id, n = f"{base}_{n}", n + 1
+    cat = {"id": cat_id, "label": label, "icon": icon or "🏷️"}
+    write_json(VBA_CUSTOM_CATS_PATH, [*read_json(VBA_CUSTOM_CATS_PATH, []), cat])
+    reload_vba_categories()
+    return cat
+
+
+def delete_vba_category(cat_id: str) -> None:
+    """刪除自訂分類；仲有模組或者建議用緊就唔准刪。"""
+    if cat_id not in {c["id"] for c in reload_vba_categories() if c.get("custom")}:
+        raise ValueError("只可以刪除自己加嘅分類")
+    mods = len(list_vba_modules(category=cat_id))
+    ideas = sum(x.get("category") == cat_id for x in read_json(VBA_SUGGEST_PATH, []))
+    if mods or ideas:
+        raise ValueError(f"呢個分類仲有 {mods} 個模組、{ideas} 個建議，請先改去其他分類")
+    write_json(VBA_CUSTOM_CATS_PATH, [c for c in read_json(VBA_CUSTOM_CATS_PATH, []) if c.get("id") != cat_id])
+    reload_vba_categories()
 
 
 def _parse_header(code: str, fallback_title: str, fallback_cat: str) -> dict:

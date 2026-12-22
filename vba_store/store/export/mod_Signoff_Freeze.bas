@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Signoff_Freeze"
 ' @Title: UAT 活頁簿簽核後凍結版本
 ' @Covers: n300_vba_098
 ' @Summary: 簽核後另存只讀 PDF 同 Excel 複本，將檔案時間、版本同簽核人寫入登記表。
-' @Category: export
+' @Category: uat
 ' @App: Excel
 ' @Macro: Freeze_Signed_Version
 ' @Tags: UAT, 權限與控制

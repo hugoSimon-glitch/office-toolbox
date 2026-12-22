@@ -300,6 +300,9 @@ def suggest_python_name(code: str, current_name: str = "") -> dict:
 
 # 分類 -> (檔名代碼, 基本標籤, 關鍵字)
 VBA_CATEGORY_RULES = {
+    "uat": ("UAT", "UAT", (
+        "uat", "defect", "defects", "test case", "test cases", "tester", "sign-off", "signoff", "retest", "go-live", "cutover",
+        "缺陷", "測試個案", "測試員", "驗收", "簽收", "重測", "上線")),
     "reconciliation": ("Recon", "對賬", (
         "recon", "reconcile", "match", "matching", "unmatched", "compare", "variance", "difference", "aging", "ageing",
         "intercompany", "audit", "sample", "sampling", "flag", "cheque", "outstanding", "unpresented", "abnormal", "dunning",
@@ -430,7 +433,7 @@ def _vba_comment_summary(code: str) -> str:
 
 def suggest_vba_name(code: str, current_name: str = "") -> dict:
     """根據 VBA 程式碼建議檔名、標題、分類、用途說明與標籤；檔頭已有 @ 標籤就優先採用。"""
-    from vba_manager import extract_vba_io_spec
+    from vba_manager import VBA_CATEGORIES, extract_vba_io_spec
 
     code = code or ""
     header = {
@@ -459,9 +462,10 @@ def suggest_vba_name(code: str, current_name: str = "") -> dict:
         scores["export"] += 4  # Word 巨集多數係文件輸出
     best = max(scores, key=scores.get)
     category = header.get("category", "").lower()
-    if category not in VBA_CATEGORY_RULES:
+    known = {c["id"]: c["label"] for c in VBA_CATEGORIES}
+    if category not in known:
         category = best if scores[best] else "cleaning"
-    cat_code, base_tag, _ = VBA_CATEGORY_RULES[category]
+    cat_code, base_tag, _ = VBA_CATEGORY_RULES.get(category, ("Custom", known[category], ()))
     if not scores[best] and "category" not in header:
         cat_code, base_tag = "Util", "通用"
 

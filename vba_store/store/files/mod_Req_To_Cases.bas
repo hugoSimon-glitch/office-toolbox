@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Req_To_Cases"
 ' @Title: 雙擊需求編號跳去相關測試個案
 ' @Covers: n300_vba_004
 ' @Summary: 喺需求表揀一個編號就跳到個案表並只顯示相關個案，再一撳返回原位；說明附有雙擊功能要貼嘅三行程式碼。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: Show_Cases_For_Req / Back_To_Req
 ' @Tags: UAT, 計劃與個案

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Defect_Owner_Drafts"
 ' @Title: 缺陷跟進 Outlook 草稿按負責人分組
 ' @Covers: n300_vba_053
 ' @Summary: 為每位負責人整理未關閉缺陷表，建立一封 Outlook 草稿俾你檢查，唔會自動寄出。
-' @Category: export
+' @Category: uat
 ' @App: Excel + Outlook
 ' @Macro: Draft_Owner_Mails
 ' @Tags: UAT, 缺陷 Defect

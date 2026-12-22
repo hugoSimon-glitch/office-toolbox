@@ -2,6 +2,7 @@
 
 > 每次由 Antigravity 或 Claude 完成重要改動，於最頂加 1-2 行，方便下一個 AI 快速接手。
 
+- **2026-12-22** [Claude] VBA 模組庫加「🧪 UAT 測試」分類（120 個 UAT 模組由月結 / 對賬等分類轉過嚟，只改 `@Category`，檔案位置同 ID 不變）；可以自訂分類（`vba_store/suggest/categories.json`，`/api/vba-categories`），亦可以喺模組視窗直接改分類。
 - **2026-12-22** [Claude] 「PDF 小工具」頁加 PDF 閱讀器（輸入夾 / 輸出夾 / 自選資料夾，`POST /api/pdf-files`、`GET /api/files/preview/…`，用瀏覽器內置閱讀器）；檔案清單、執行視窗同結果都有 👁 預覽。`start.bat`：自己解壓嘅 embeddable Python 都用得（將 `python311._pth` 改名做 `.off`，再裝 `portable/wheels`）。
 - **2026-12-22** [Claude] 新增 `portable/`：內附官方 Python 3.11.9（embeddable）同 `requirements.txt` 全部套件，`start.bat` 揀 5 就可以離線使用；其他 Python 3.11 亦會先用 `portable/wheels`。改 `requirements.txt` 時要更新 wheels（見 `portable/README.md`）。冇 tkinter 時，揀資料夾改用 Windows 視窗。
 - **2026-12-22** [Claude] 全部 537 個工具（275 Python + 262 VBA）補回「要準備嘅工作表 + 欄位對照」：資料喺 `tool_specs.json`，`tool_specs.py` 供介面（卡片、執行 / 預覽視窗）同說明文件使用；`tests/check_tool_specs.py` 會檢查有冇漏。以後新工具必須加規格（見 `CLAUDE.md`）。

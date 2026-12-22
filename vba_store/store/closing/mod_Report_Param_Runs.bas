@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Report_Param_Runs"
 ' @Title: 報表參數組合執行記錄
 ' @Covers: n300_vba_079
 ' @Summary: 按公司、期間同部門產生參數組合，記錄每次報表時間、檔案同結果。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Build_Report_Runs / Log_Report_Run
 ' @Tags: UAT, 報表與介面

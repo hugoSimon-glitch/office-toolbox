@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Attendance_Hours"
 ' @Title: UAT 參與部門出席與投入時數表
 ' @Covers: n300_vba_119
 ' @Summary: 按日登記各部門測試員出席同投入時數，對比計劃時數並標示人手不足部門。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Summarise_Attendance
 ' @Tags: UAT, 匯報與簽收

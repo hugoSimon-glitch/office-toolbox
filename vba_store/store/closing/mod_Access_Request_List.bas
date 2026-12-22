@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Access_Request_List"
 ' @Title: 權限申請表轉帳戶設定清單
 ' @Covers: n300_vba_097
 ' @Summary: 由多份權限申請列整成管理員用嘅新增、修改同移除清單，並標示未批核申請。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Make_Admin_List
 ' @Tags: UAT, 權限與控制

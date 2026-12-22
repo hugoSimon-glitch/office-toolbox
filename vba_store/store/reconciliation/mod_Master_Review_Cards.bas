@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Master_Review_Cards"
 ' @Title: 主檔人手抽查並排卡片
 ' @Covers: n300_vba_066
 ' @Summary: 一次顯示一筆舊新資料並排，方便按正確或錯誤，再自動跳下一筆。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Start_Review_Cards / Card_Correct / Card_Wrong
 ' @Tags: UAT, 數據遷移與對數

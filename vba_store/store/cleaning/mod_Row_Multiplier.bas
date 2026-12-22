@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Row_Multiplier"
 ' @Title: 測試列批量複製並自動換參考號
 ' @Covers: n300_vba_028
 ' @Summary: 將一列有效測試資料複製指定次數，自動增加參考號同日期，其餘欄保持一致。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Multiply_Row
 ' @Tags: UAT, 測試資料

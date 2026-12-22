@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Master_Lookup_Check"
 ' @Title: 主檔關聯值檢查
 ' @Covers: n300_vba_027
 ' @Summary: 檢查交易表客戶、產品同部門碼是否存在於主檔，列出漏咗嘅值同數量。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Check_Master_Values
 ' @Tags: UAT, 測試資料

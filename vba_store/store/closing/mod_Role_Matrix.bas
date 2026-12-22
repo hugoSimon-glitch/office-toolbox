@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Role_Matrix"
 ' @Title: 角色權限交叉矩陣產生器
 ' @Covers: n300_vba_091
 ' @Summary: 將角色權限長清單轉為矩陣，用符號顯示可睇、可改、可批同可刪。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Make_Role_Matrix
 ' @Tags: UAT, 權限與控制

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Report_Signoff_Box"
 ' @Title: 報表驗收簽核意見框
 ' @Covers: n300_vba_080
 ' @Summary: 喺每份待驗收報表加入統一意見框，記錄驗收人、結論同待改項目，再彙總到驗收總表。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Add_Signoff_Box / Collect_Signoffs
 ' @Tags: UAT, 報表與介面

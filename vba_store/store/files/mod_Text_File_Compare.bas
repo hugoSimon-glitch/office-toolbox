@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Text_File_Compare"
 ' @Title: 介面檔兩版逐行比較
 ' @Covers: n300_vba_086
 ' @Summary: 讀取兩份文字檔，按行號或鍵值顯示增加、刪除同改動字元位置。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: Compare_Text_Files
 ' @Tags: UAT, 報表與介面

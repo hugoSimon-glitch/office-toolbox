@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Daily_Mail_Draft"
 ' @Title: UAT 日報 Outlook 草稿連圖表
 ' @Covers: n300_vba_108
 ' @Summary: 將今日數字、圖表同三項重點放入 Outlook 草稿，收件人由設定表讀取但唔會自動寄出。
-' @Category: export
+' @Category: uat
 ' @App: Excel + Outlook
 ' @Macro: Draft_Daily_Mail
 ' @Tags: UAT, 匯報與簽收

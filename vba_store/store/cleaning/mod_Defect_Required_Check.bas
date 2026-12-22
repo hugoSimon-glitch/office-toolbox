@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Defect_Required_Check"
 ' @Title: 缺陷清單欄位完整提示
 ' @Covers: n300_vba_058
 ' @Summary: 儲存前檢查標題、步驟、環境、嚴重程度同證據，跳到第一個漏填格。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Check_Defect_Fields
 ' @Tags: UAT, 缺陷 Defect

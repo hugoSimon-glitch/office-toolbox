@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Merge_Tester_Files"
 ' @Title: 離線結果檔合併與衝突提示
 ' @Covers: n300_vba_043
 ' @Summary: 合併多位測試員活頁簿，同一個案有兩個結果時並排顯示，由負責人選擇。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: Merge_Tester_Files / Apply_Conflict_Choices
 ' @Tags: UAT, 執行與證據

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Meeting_Writeback"
 ' @Title: 缺陷會議決定寫回主表
 ' @Covers: n300_vba_050
 ' @Summary: 將會議檢視頁決定按缺陷編號更新主表，保留原來意見並加上日期。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Write_Back_Decisions
 ' @Tags: UAT, 缺陷 Defect

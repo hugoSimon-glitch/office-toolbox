@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Case_ID_Fill"
 ' @Title: 測試個案編號自動產生
 ' @Covers: n300_vba_002
 ' @Summary: 按模組代碼同流水號為空白個案補編號，保留已有編號，並標示重複項目。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Fill_Case_IDs
 ' @Tags: UAT, 計劃與個案

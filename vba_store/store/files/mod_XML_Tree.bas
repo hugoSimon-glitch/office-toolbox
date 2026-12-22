@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_XML_Tree"
 ' @Title: XML 樣本檔讀入樹狀清單
 ' @Covers: n300_vba_084
 ' @Summary: 選 XML 測試檔後列出節點路徑同值，搜尋交易編號時跳到對應位置。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: Read_XML / Find_In_XML
 ' @Tags: UAT, 報表與介面

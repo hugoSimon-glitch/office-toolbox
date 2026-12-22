@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Case_To_Defect"
 ' @Title: 由失敗個案一鍵建立缺陷列
 ' @Covers: n300_vba_046
 ' @Summary: 將個案編號、步驟、預期同實際結果複製到缺陷表，產生新編號並回填連結。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Create_Defects
 ' @Tags: UAT, 缺陷 Defect

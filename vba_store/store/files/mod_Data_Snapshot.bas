@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Data_Snapshot"
 ' @Title: 測試資料版本快照與還原
 ' @Covers: n300_vba_026
 ' @Summary: 為測試資料表建立帶時間嘅快照，可列出版本並還原到新工作表比較。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: Save_Snapshot / Restore_Snapshot
 ' @Tags: UAT, 測試資料

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Role_Views"
 ' @Title: 不同角色測試資料篩選檢視
 ' @Covers: n300_vba_021
 ' @Summary: 按測試員角色顯示佢需要嘅資料同輸入欄，再一撳還原。只係隱藏，唔係保安控制。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: Show_Role_View / Show_Full_View
 ' @Tags: UAT, 測試資料

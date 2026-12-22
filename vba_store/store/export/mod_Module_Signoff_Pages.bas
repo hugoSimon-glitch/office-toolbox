@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Module_Signoff_Pages"
 ' @Title: 模組負責人簽收頁批量產生
 ' @Covers: n300_vba_109
 ' @Summary: 按模組建立簽收頁，填入個案數、通過數、未關閉缺陷同簽名位置，再匯出 PDF。
-' @Category: export
+' @Category: uat
 ' @App: Excel
 ' @Macro: Make_Signoff_Pages
 ' @Tags: UAT, 匯報與簽收

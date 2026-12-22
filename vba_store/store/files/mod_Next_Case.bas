@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Next_Case"
 ' @Title: 下一個未執行個案導航
 ' @Covers: n300_vba_037
 ' @Summary: 按優先級跳到自己下一個未執行個案，同時篩走已完成同阻塞項目。
-' @Category: files
+' @Category: uat
 ' @App: Excel
 ' @Macro: Go_Next_Case
 ' @Tags: UAT, 執行與證據

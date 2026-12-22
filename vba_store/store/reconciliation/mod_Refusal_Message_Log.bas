@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Refusal_Message_Log"
 ' @Title: 權限拒絕訊息驗證記錄表
 ' @Covers: n300_vba_105
 ' @Summary: 記錄負面權限測試時系統實際顯示嘅訊息，對照預期訊息，標示冇攔截或者訊息唔清楚嘅功能。
-' @Category: reconciliation
+' @Category: uat
 ' @App: Excel
 ' @Macro: Log_Refusal_Test / Check_Refusal_Messages
 ' @Tags: UAT, 權限與控制

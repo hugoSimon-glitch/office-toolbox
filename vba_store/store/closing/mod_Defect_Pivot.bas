@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Defect_Pivot"
 ' @Title: 缺陷熱點樞紐表一鍵刷新
 ' @Covers: n300_vba_056
 ' @Summary: 刷新缺陷樞紐表、模組圖同狀態切片器，並檢查資料範圍有冇漏列。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Refresh_Defect_Pivot
 ' @Tags: UAT, 缺陷 Defect

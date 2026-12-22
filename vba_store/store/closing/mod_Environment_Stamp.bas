@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Environment_Stamp"
 ' @Title: 執行環境資料自動蓋印
 ' @Covers: n300_vba_045
 ' @Summary: 為執行結果填入電腦名、Excel 版本、測試環境同版本號，敏感欄可以關閉。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Stamp_Environment
 ' @Tags: UAT, 執行與證據

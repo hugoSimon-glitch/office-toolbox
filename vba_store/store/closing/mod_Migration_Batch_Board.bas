@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Migration_Batch_Board"
 ' @Title: 遷移批次簽核進度板
 ' @Covers: n300_vba_073
 ' @Summary: 按主檔、餘額同交易批次顯示載入、核對、修正同簽核階段。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Make_Batch_Board / Stage_Done / Undo_Stage / Board_Summary
 ' @Tags: UAT, 數據遷移與對數

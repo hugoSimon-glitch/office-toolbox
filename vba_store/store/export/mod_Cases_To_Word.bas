@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Cases_To_Word"
 ' @Title: 測試個案匯出 Word 測試腳本
 ' @Covers: n300_vba_012
 ' @Summary: 將選取個案轉成 Word 表格，每案附目的、前置條件、步驟同簽署位置。
-' @Category: export
+' @Category: uat
 ' @App: Excel + Word
 ' @Macro: Cases_To_Word
 ' @Tags: UAT, 計劃與個案

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Step_Renumber"
 ' @Title: 測試步驟自動重新編號
 ' @Covers: n300_vba_003
 ' @Summary: 插入或刪除步驟後，按個案重新排步驟號，唔改動已填執行結果。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Renumber_Steps
 ' @Tags: UAT, 計劃與個案

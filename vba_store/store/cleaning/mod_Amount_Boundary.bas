@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Amount_Boundary"
 ' @Title: 金額邊界測試值快速填入
 ' @Covers: n300_vba_023
 ' @Summary: 按上限產生零、一仙、剛好、超出一仙同負數測試值，並列預期可接受或拒絕。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Fill_Boundary_Values
 ' @Tags: UAT, 測試資料

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Import_Mapper"
 ' @Title: 匯入範本欄位對照助手
 ' @Covers: n300_vba_024
 ' @Summary: 將測試資料欄名對照系統匯入範本，漏欄同未知欄標色，再輸出新表。
-' @Category: cleaning
+' @Category: uat
 ' @App: Excel
 ' @Macro: Map_To_Import
 ' @Tags: UAT, 測試資料

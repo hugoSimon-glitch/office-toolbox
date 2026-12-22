@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Dual_Confirm_Change"
 ' @Title: 敏感操作雙人確認記錄
 ' @Covers: n300_vba_099
 ' @Summary: 改動已簽核結果前要求填第二確認人同理由，將兩人姓名、時間同改動內容記錄存檔。
-' @Category: closing
+' @Category: uat
 ' @App: Excel
 ' @Macro: Lock_Signed_Sheet / Change_Signed_Cell
 ' @Tags: UAT, 權限與控制

@@ -2,7 +2,7 @@ Attribute VB_Name = "mod_Signoff_Chaser"
 ' @Title: 簽收狀態追蹤與催辦草稿
 ' @Covers: n300_vba_110
 ' @Summary: 列出未簽收模組同逾期日數，為負責人建立提醒草稿供人手檢查。
-' @Category: export
+' @Category: uat
 ' @App: Excel + Outlook
 ' @Macro: Chase_Signoffs
 ' @Tags: UAT, 匯報與簽收
