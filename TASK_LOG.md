@@ -1,0 +1,56 @@
+# TASK_LOG.md — 跨 AI 協作紀錄
+
+> 每次由 Antigravity 或 Claude 完成重要改動，於最頂加 1-2 行，方便下一個 AI 快速接手。
+
+- **2026-12-21** [Antigravity] 完成 4 項升級：1) 🔎 全域快捷搜尋（`Ctrl+K` Spotlight，`GET /api/global-search`，一次搜 PY/VBA/公式/Prompt）；2) 📊 常用度自動排序（`workspace/usage_stats.json` + Python/VBA/合併庫支援 `預設 / 最常用 / 最近用過` + 自動紀錄執行/複製/下載次數）；3) 🔗 新增 **「PY + VBA 組合」** 分頁（`GET /api/combined` 統一瀏覽全部 237 工具）；4) ⚡ **月結 / 審計批次工作流**（`workspace/workflows.json`，預載 3 套 PY+VBA 流程，支援串聯執行 Python 步驟及自訂新增/刪除流程）。
+- **2026-12-20** [Claude] 新增 `build_offline.py`：產生單一 HTML 離線版（Python / PDF 工具可下載 `.py` 同複製執行指令，另有 VBA、Excel 公式 / 小工具、Word、Prompt）。公式分析規則有 JavaScript 版，改 `formula_analyzer.py` 時要同步。
+- **2026-12-20** [Claude] 執行工具 / 草稿時即時顯示輸出（`run_python_file` 改用 `Popen`，`GET /api/runs/<run_id>`），並列出實際指令、資料夾、時間（密碼遮住）；逾時會保留已有輸出；「彈窗放大」會同步更新。
+- **2026-12-20** [Claude] 新增「📄 PDF 小工具」頁（`static/app.js` 嘅 `PDF_GROUPS` 分組；其他搜尋到 `pdf` 嘅工具自動列喺最底）；左邊選單太長時可以捲動。
+- **2026-12-20** [Claude] 工具箱改名為 **「Office Toolbox — Excel・Word・PDF 私人工具庫」**（舊名：PVE Toolbox / PY + VBA Hub / PY Store）。資料夾名、`PYSTORE_*` 環境變數同備份格式不變。
+- **2026-12-20** [Claude] 新增 11 個 PDF 工具（`store/invoice_pdf/pdf_*.py`、`images_to_pdf.py`：合併、抽頁 / 拆分、旋轉、浮水印 / 頁碼、圖片互轉、轉 Excel、密碼、壓縮、比較、清單）；輸出絕不覆寫原檔。介面嘅 `password` 參數唔會存入「上次參數」。
+- **2026-12-20** [Claude] 新增「📝 Word 小工具」頁（資料：`suggest/word_tools.json`，API：`/api/word-tools`）、`mod_Word_Helpers.bas`（12 個 Word 巨集 / 函式）及 VBA 模組庫「Word」篩選（`category=word`，按 `@App` 篩選）。
+- **2026-12-20** [Claude] 發佈 VBA 時自動填名稱 / 分類 / 用途說明 / 標籤（`auto_namer.suggest_vba_name`，優先用檔頭 `@` 標籤同 `covers` 建議）；修正視窗改動被原有標籤忽略及多行說明破壞語法。
+- **2026-12-20** [Claude] 建議區新增狀態篩選（全部 / Done / Thinking / WIP，對應 `done` / `todo` / `drafting`），VBA 建議亦可更改狀態（`PATCH /api/suggest/vba/<id>`）。
+- **2026-12-20** [Claude] 工具由介面執行時自動由 `data_in` 搵輸入檔、結果寫入 `data_out`（`app.py` 執行器 + 23 個工具嘅預設輸出位置）；結果清單同下載支援一層子資料夾。
+- **2026-12-20** [Claude] 準備俾公司電腦使用：新增 `json_store.py`（安全寫入 + 自動備份）、`backup_manager.py`（ZIP 備份 / 還原）、`requirements.txt`、`.gitignore`，`start.bat` 自動建立 `.venv`；關閉 Flask debugger、擋外來網站請求。
+- **2026-12-20** [Claude] 工具庫新增 `word` / `web` / `database` 分類並搬移放錯位置嘅腳本（工具 ID 不變）；`run_all_tests.py` 移至 `tests/run_store_tests.py`。
+- **2026-12-20** [Antigravity] 完成 `acc-automation.zip` 全套部署：Python **116 個工具（116/116 語法正常，108/108 建議全部 Done）** + VBA **112 個 `.bas` 模組（108/108 建議全部 Done）**；並擴充 Excel 公式速查手冊至 **164 項（新增 32 個 Excel 2024 / 365 新函數如 `GROUPBY`/`PIVOTBY`/`TEXTBEFORE`/`TEXTAFTER`/`REGEX*`/`MAP`/`SCAN`/`CHOOSEROWS` 等）**。
+- **2026-12-20** [Antigravity] 擴充 **「💲 自訂數字格式代碼」** 至完整 **32 條**（涵蓋會計金額 / 多幣別 / Dr-Cr / K-M-B 大數縮寫 / 升跌箭頭百分比 / 比率倍數 / 日期時間 / 補零編碼與隱藏格式），加上即時搜尋框及離線速查表 `EXCEL_NUMBER_FORMATS.md`。
+- **2026-12-20** [Antigravity] 拆分 **「🧮 Excel 公式」**（專注公式分析/修復/拼裝/收藏/32條範本/132項速查手冊）與獨立新分頁 **「🧰 Excel 小工具」**，並新增 4 個實用小工具：1) 📅 日期序號 ↔ 真實日期互換；2) 💲 自訂數字格式代碼產生器；3) 📋 清單文字一鍵轉換（逗號 / `SQL IN` / `VBA Array` / 去重排序）；4) 🏷️ 工作表名稱合法清理器（31 字元上限）。
+- **2026-12-20** [Antigravity] 升級「🧮 Excel 工具與公式」分頁（一次完成 1-5 迷你工具）：1) 🔢 金額大寫轉換器（HKD/USD/CNY 英中支票格式）；2) 🔤 欄位字母 ↔ 數字互換器（附 VBA `Private Const`）；3) 🎨 條件格式速成卡（6 條常用高亮公式）；4) ⚡ 會計必背 15 個 Excel 快捷鍵；5) 🚀 常用 PY / VBA Excel 工具快捷列。
+- **2026-12-20** [Antigravity] 為「執行結果」及「執行輸出 (Console)」加上 **「⤢ 彈窗放大」** 大視窗 (`#modal-console-full`)，支援完整顯示長輸出/報錯訊息、切換自動換行及一鍵複製全部輸出。
+- **2026-12-20** [Antigravity] 新增 **《完整 Excel 公式速查手冊（中英對照 · 132 項）》**：建立 `suggest/excel_formula_checkbook.json` 與可下載離線手冊 `EXCEL_FORMULA_CHECKBOOK.md`（涵蓋 Logical / Lookup / Math / Financial / Date / Text / Array365 / Errors 8 大類），並內嵌於 **🧮 Excel 公式分析** 分頁（支援 8 類篩選、中英文搜尋、一鍵複製範例與送入分析器）。
+- **2026-12-20** [Antigravity] 專案正式改名為 **「PVE Toolbox — Python・VBA・Excel 私人工具庫」**（更新 `config.json`、`app.py`、`templates/index.html`、`start.bat`、`CLAUDE.md`）。
+- **2026-12-20** [Antigravity] 升級「🧮 Excel 公式分析」為完整工作台（一次完成 1-5）：1) 🔧 一鍵自動修復（補齊括號 / 包 `IFERROR` / `VLOOKUP→XLOOKUP` / `VLOOKUP→INDEX+MATCH`，`POST /api/formula/autofix`）；2) 🧩 互動式公式拼裝器；3) ⭐ 個人公式收藏夾（`suggest/saved_formulas.json`）；4) 📚 擴充公式建議庫至 **32 條**（新增 `SUMPRODUCT`、`NETWORKDAYS`、`PMT`、`NPV`、`IRR`、條件格式等 20 條）；5) 🤖 一鍵轉成公式 AI Prompt。
+- **2026-12-20** [Antigravity] 完善移除已儲存 Python / VBA 工具功能：`DELETE /api/store/<id>` 前端支援選擇只移除清單或連同 `.py` 檔案刪除（並自動移除常用釘選）；新增 `DELETE /api/vba/<id>` 及 VBA 視窗「🗑 移除模組」按鈕（同步移除 `.bas`、對應 `.md` 及釘選）。
+- **2026-12-20** [Antigravity] 一次過完成 6 大升級：1) ⭐ 常用工具釘選（`favorites.json` + 總覽快捷列）；2) 💾 自動記住每個 Python 工具上次執行參數（`workspace/param_presets.json` + 重設預設）；3) 🔒 敏感資料匿名化（`data_masker.py` + `POST /api/mask-file`，於設定頁使用）；4) 📚 一鍵產生合併版總使用手冊 `HUB_MANUAL.md`（66 PY + 62 VBA）；5) 🧹 清理重複副本 `vba_store/python/` 並於設定頁加「清理 data_out 暫存」；6) ⚡ 一鍵產生單一 Python / VBA `.md` 說明檔（儲存至 `docs/` 及 `data_out/` 並支援下載）。
+- **2026-12-20** [Antigravity] 新增 **「⚙️ 設定」分頁**（`GET/POST /api/settings`）：支援透過本機原生資料夾選擇視窗自訂預設 **📂 輸入夾 (`data_in_dir`)** 與 **📤 輸出夾 (`data_out_dir`)**、執行逾時秒數及 `auto_reload`，儲存後即時寫入 `config.json` 並**免重啟即時生效**。
+- **2026-12-20** [Antigravity] 固定所有彈出視窗 (Modal) 頂部標題欄 `.modal-head` 唔會隨捲動移走（`.modal` 改為 `display: flex; flex-direction: column; overflow: hidden`，只捲動 `.modal-body`）。
+- **2026-12-20** [Antigravity] Python 工具執行視窗加上 **「📁 選擇其他資料夾」** 按鈕：新增 `POST /api/pick-folder`（原生 Windows 資料夾選擇視窗）及 `POST /api/list-custom-folder`，支援直接喺本機揀選其他資料夾作 `PYSTORE_DATA_IN`（免複製檔案，並提供 `↩ 恢復預設`）。
+- **2026-12-20** [Antigravity] 升級 Python 工具執行視窗支援**直接揀選／上傳 `workspace/data_in/` 檔案**：藍色提示框新增「📤 選擇 / 上傳檔案」按鈕與現有檔案快速點選 Chips，檔案類參數自動綁定 `<datalist>` 下拉選單，一點即填入檔名。
+- **2026-12-20** [Antigravity] Python 工具執行視窗加上 **「+ 新增參數」** 自訂額外 CLI 參數列（支援重複旗標如 `--rate USD=7.78` 或無值旗標），並改善 `✓ 所需套件已安裝` 與 `⚙️ 執行參數` 間距排版。
+- **2026-12-20** [Antigravity] 新增「📤 批量匯出建議 (.md / Batch Prompt)」功能（`GET /api/suggest/export-batch` 及 Modal）：可篩選 Python/VBA、只匯出待辦/全部、每類限制 5/10/20/全部，產生標準 Batch Prompt 一鍵複製或下載 `.md`，寫完直接貼返入「📥 批量匯入」即完成閉環！
+- **2026-12-20** [Antigravity] 新增 **50 個實用慳 Token AI Prompt 範本**（`suggest/prompts.json` 總計 **55** 個，涵蓋會計/審計/稅務、Excel 公式、VBA 開發除錯、Python 開發測試、PDF/爬蟲/SQL/Word/批量開發/交接）；並於 AI Prompt 區加上即時搜尋框。
+- **2026-12-20** [Antigravity] 為「🧩 VBA 模組建議」加上專屬 **「記低新 VBA 靈感」表單**（已移除唔適用嘅 Python 套件欄，改為 VBA 專用欄位：分類、`用喺` Excel/Word/Outlook、難度、工作表/欄位描述），新增後自動產生符合《使用說明》標準嘅 VBA Prompt（`POST /api/suggest/vba`、`DELETE /api/suggest/vba/<id>`）。
+- **2026-12-20** [Antigravity] 按《使用說明（草稿）》全面 Patch 已上傳嘅 Python / VBA 工具庫與介面：1) 更新 **56 個 Python 工具**（`store/registry.json` 真實中文標題、用途、`covers_ids`、`argparse` 參數及 `usage_doc` 準備資料/範例指令）；2) 更新 **51 個 VBA 模組**標頭（`@Title` / `@Summary` / `@App: Excel/Word` / `@Macro` / `@Covers`）；3) `vba_manager.py` 與前端 Modal 顯示 **用喺、巨集名、Private Const 設定區及註解原文**；4) 升級 `suggest/prompts.json` 5 個範本納入《使用說明》全部強制規範；5) 重新產生 `store/DOCS.md`（66 個工具）。
+- **2026-12-20** [Antigravity] 新增**主動偵測缺少嘅 pip 套件 + 一鍵批量安裝**：`app.py` 新增 `check_code_packages()`、`POST /api/packages/check`、`GET /api/packages/scan-store`、`POST /api/packages/install-batch`；並於 **Python 工作區**、**工具執行 Modal** 及 **📦 安裝套件 Modal** 加入即時缺少提示同「一鍵安裝全部」按鈕。
+- **2026-12-20** [Antigravity] 修復總覽右側工作流卡被壓窄排版問題（`.overview-grid` 加上 `minmax(0, 1.55fr) minmax(280px, 1fr)` 及 `min-width: 0`）；並為「最近執行紀錄」加上點擊跳轉連結（`target_id`，舊紀錄亦會按標題/檔名自動匹配打開對應工具視窗）。
+- **2026-12-20** [Antigravity] 新增自動偵測 `argparse` CLI 參數功能：`doc_analyzer.py` 新增 `extract_py_params()`，所有批量匯入但未填 `params` 嘅 Python 工具（例如 `web_attachment_downloader.py`）開啟時會自動顯示 `--url` / `--list` 等參數輸入框，並於執行時自動帶入（支援 `store_true` 旗標）。
+- **2026-12-20** [Antigravity] 為所有 Python 工具及 VBA 模組自動加入 **「📥 需要輸入檔案 / 工作表 + 📤 預期輸出檔名」** 標示：`doc_analyzer.py` 新增 `extract_py_io_spec()`，`vba_manager.py` 新增 `extract_vba_io_spec()`，並直接顯示於 Store / VBA 卡片及詳情視窗。
+- **2026-12-20** [Antigravity] 新增「🧮 Excel 公式分析與建議工具」：`formula_analyzer.py`、`POST /api/formula/analyze`、`GET /api/formula/templates` 及側欄「Excel 公式分析」分頁；支援函數中文解釋（50+ 常用函數）、括號平衡檢查、嵌套深度、跨表參照、效能/防呆優化建議，以及 12 個常用會計公式一鍵複製庫。
+- **2026-12-20** [Antigravity] 修復批量匯入完成後輸入框未重置問題：`commitBatchImport()` 成功後自動清空檔案選擇器 (`#batch-files`)、貼上框 (`#batch-text`) 及 `batchItems`，避免誤將同一批檔案重複匯入。
+- **2026-12-20** [Antigravity] 升級「📥 批量匯入」支援**自動對應建議並標記已完成**：`batch_importer.py` 新增 `attach_idea_matches()`（優先精準 ID 匹配，其次中英文詞彙相似度），預覽畫面可手動微調對應下拉選單；匯入後自動將 Python / VBA 建議標記為 `done` 並記錄 `linked_path`，VBA 建議卡亦會顯示「✓ 已完成」徽章。
+- **2026-12-20** [Antigravity] 新增「🛠️ VBA 工作區」（`vba_store/workspace/`）：支援新建/編輯/儲存/刪除 `.bas` 草稿、`Ctrl+S` 快速儲存、自動命名 (`mod_*`)、即時 4 項 VBA 品質檢查、下載 `.bas` 及一鍵發佈至 VBA 模組庫（`/api/vba-drafts/*`）。
+- **2026-12-20** [Antigravity] 升級 `mod_AutoSearch_CapScreen.bas` 支援**多關鍵字批量搜尋並截圖**（逗號/分號分隔，支援全形 `，` `；`），每個關鍵字各自輸出標黃 PNG 並於結尾顯示 `[OK]`/`[-]` 彙總報告。
+- **2026-12-20** [Antigravity] 新增 VBA 模組 `vba_store/store/export/mod_AutoSearch_CapScreen.bas`（自動搜尋關鍵字、標黃高亮符合列並截圖匯出 PNG 至 `Screenshots\`）及中文說明檔 `vba_store/docs/mod_AutoSearch_CapScreen.md`。
+- **2026-12-20** [Antigravity] 新增 **第二批 100 項自動化建議（Batch 2，無重複）**：Python 再加 50 項（總計 **108** 項）＋ VBA 再加 50 項（總計 **108** 項），已匯入 `suggest/ideas.json`、`vba_store/suggest/suggestions.json` 及精簡目錄 `suggest/IDEAS_200_CATALOG.md`。
+- **2026-12-20** [Antigravity] 修復 `start.bat` 喺 Windows Big5/CP950 下中文亂碼導致 `cd`/`echo` 報錯問題（改為純 ASCII 指令）。
+- **2026-12-20** [Antigravity] 啟用 Flask 自動重載 (`auto_reload: true` in `config.json`、`TEMPLATES_AUTO_RELOAD=True`、`SEND_FILE_MAX_AGE_DEFAULT=0`)，以後改 `app.py` / HTML / CSS / JS 唔使手動重開伺服器。
+- **2026-12-20** [Antigravity] 新增「📥 批量匯入程式碼 (Python + VBA)」：`batch_importer.py`、`POST /api/batch-import/parse`、`POST /api/batch-import/commit` 及右上角 Modal；支援直接貼上 Claude Markdown 回覆或同時上傳多個 `.md`/`.txt`/`.py`/`.bas` 檔，自動抽取所有程式碼區塊、識別語言、重用 `auto_namer.py` 自動命名分類，預覽確認後一鍵批量存入 Workspace 或 Store / VBA 模組庫（VBA 自動補齊 `Attribute VB_Name` 同標頭）。
+- **2026-12-20** [Antigravity] 新增 **100 項自動化建議**（Python 50 選：會計/爬蟲/資料庫/Word/Excel 各 10 項，共 58 項；VBA 50 選：會計 20 / Excel 20 / Word 10，共 58 項），已寫入 `suggest/ideas.json`、`vba_store/suggest/suggestions.json` 及精簡目錄 `suggest/IDEAS_100_CATALOG.md`。
+- **2026-12-20** [Antigravity] 擴展 `auto_namer.py` 支援通用日常腳本（唔止會計）：新增影音下載 (`yt_dlp`)、翻譯 (`deep_translator`)、圖片處理、圖表 (`matplotlib`)、網頁爬蟲/API、SQL 資料庫、Word/PPT、備份壓縮、JSON/YAML 及通用 VBA (`mod_Util_*` / `mod_Web_*` / `mod_Chart_*`) 命名規則。
+- **2026-12-20** [Antigravity] 新增「✨ 自動命名 / 改名助手」：`auto_namer.py`（純本地分析，支援 Python `snake_case .py` 及 VBA `mod_<Cat>_<Action>.bas`）、`POST /api/suggest-name`、`POST /api/drafts/rename`；於 Workspace 加入「✨ 自動改名」按鈕，發佈至 Store Modal 自動填寫建議名稱/分類/標籤。
+- **2026-12-20** [Antigravity] 新增「📦 安裝 Python 套件 (pip)」功能：當腳本出現 `ModuleNotFoundError` 時自動顯示「一鍵安裝」按鈕，並於右上角新增套件安裝 Modal（`POST /api/packages/install`，含套件名稱安全驗證及常用 import 名稱映射如 `fitz`→`pymupdf`）。
+- **2026-12-20** [Antigravity] 完成方案 A 二合一合併（**PY + VBA Hub**）：整合 `vba_store/` 內 10 個 `.bas` 模組、中文 `.md` 說明檔、VBA 建議與品質檢查（`vba_manager.py`）；並將 `vba_store/python/store/excel/ar_aging_report.py` 合併入主 Python Store（共 8 個 Python 工具）；更新統一 AI 交接摘要。
+- **2026-12-20** [Antigravity] 新增「自動檢查 Python 用途並產生中文 MD」功能：`doc_analyzer.py`（AST 靜態分析，免 API 費）、`store/automation/auto_doc_generator.py`（已登記於 Store），並於 `app.py` / 前端加入「自動檢查並寫中文 MD」、「分析此腳本」、「分析草稿」按鈕及 Markdown 預覽 Modal；已產生 `store/DOCS.md`（7/7 工具正常）。
+- **2026-12-20** [Antigravity] 建立 PY Store v1.0 基礎架構：Flask 本地控制台（Store 工具庫 / Workspace 工作區 / Suggest 建議與 AI Prompt 產生器）、`start.bat`、6 個常用會計範例腳本、以及跨 AI 協作文件（`CLAUDE.md` / `AGENTS.md` / `TASK_LOG.md`）。

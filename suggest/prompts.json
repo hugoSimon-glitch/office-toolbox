@@ -1,0 +1,332 @@
+[
+  {
+    "id": "prompt_new_script",
+    "title": "撰寫全新 Python 工具（符合使用說明標準）",
+    "description": "強制包含 (covers ID) docstring、Input/Output、範例指令、argparse 參數同安全預設值。",
+    "template": "請幫我寫一份可獨立執行嘅 Python 腳本，放入 Office Toolbox（回覆用繁體中文 zh-hk）。\n\n【輸入資料結構（切勿貼真實機密數字）】\n{FILE_INFO}\n\n【目標、規則與建議 ID】\n{GOAL_INFO}\n\n【強制規範（跟使用說明_草稿標準）】\n1. 頂部 Docstring 必須寫清楚：(covers <建議ID>)、用途、`Input :`、`Output:`、範例指令。\n2. 所有檔案/欄位/門檻必須用 `argparse` 提供 CLI 參數（支援 `--help` 同 `--out`）。\n3. 支援環境變數 `PYSTORE_DATA_IN`（預設 workspace/data_in）及 `PYSTORE_DATA_OUT`（預設 workspace/data_out）。\n4. 安全原則：會改檔/刪除嘅操作預設先預覽（`--apply` 先正式改）；爬蟲必須遵守 `robots.txt`、唔登入、加延遲。\n5. 優先用已安裝套件（pandas, openpyxl, pdfplumber, python-docx, requests, beautifulsoup4, lxml 或標準庫）。\n6. 慳 Token 要求：直接提供完整可執行程式碼，免冗長教學。"
+  },
+  {
+    "id": "prompt_new_vba",
+    "title": "撰寫全新 VBA 模組（符合使用說明標準）",
+    "description": "強制包含 Private Const 設定區、@Title/@App/@Macro/@Covers、Option Explicit 同安全防護。",
+    "template": "請幫我寫一份 Excel / Word VBA 模組（`.bas`），放入 Office Toolbox（回覆用繁體中文 zh-hk）。\n\n【準備工作表 / 欄位結構（不含真實機密數字）】\n{FILE_INFO}\n\n【功能、巨集需求與建議 ID】\n{GOAL_INFO}\n\n【強制規範（跟使用說明_草稿標準）】\n1. 頂部必須有：`Attribute VB_Name = \"mod_XXX\"`、`' @Title:`、`' @Category:`、`' @App: Excel/Word`、`' @Macro:`、`' @Covers: <建議ID>` 及 `Option Explicit`。\n2. 頂部英文註解清楚列出 `Input`（工作表/欄位/起始行）同 `Output`。\n3. 所有工作表名、欄位編號、起始行、容忍門檻、顏色統一放喺頂部 **`Private Const ...`**，方便改一行就用得。\n4. 大量寫入時關閉 `ScreenUpdating` / `EnableEvents` / `Calculation`，並於 `CleanExit:` 還原；附 `On Error GoTo ErrHandler` 同清晰 `MsgBox`。\n5. 盡量避免 `Select` / `Activate`；Outlook 一律只存草稿 (`.Save`) 絕不自動 `.Send`；會改檔嘅功能預設先預覽或備份。\n6. 慳 Token 要求：直接俾完整 `.bas` 程式碼。"
+  },
+  {
+    "id": "prompt_debug",
+    "title": "修復報錯 / Debug 腳本（最小修改）",
+    "description": "貼出錯誤訊息，只回傳原因同要改嘅幾行。",
+    "template": "我喺 Office Toolbox 執行腳本時出錯，請用繁體中文（zh-hk）幫我最小修改修復。\n\n【腳本 / 檔案】\n{FILE_INFO}\n\n【錯誤訊息 / 異常情況】\n{GOAL_INFO}\n\n【慳 Token 要求】\n只講：1) 出錯原因（1-2句） 2) 需要改邊幾行程式碼。唔好重寫成份檔案。"
+  },
+  {
+    "id": "prompt_reconcile",
+    "title": "客製化對數 / 核對工具（含差異報表）",
+    "description": "針對 Bank Rec / IC / AP / AR / TB 欄位快速產生對數腳本。",
+    "template": "請幫我寫一份客製化對數 Python 腳本（繁體中文 zh-hk，跟使用說明_草稿標準）。\n\n【兩份表欄位結構（不含真實金額）】\n{FILE_INFO}\n\n【配對條件、容忍度與正負號規則】\n{GOAL_INFO}\n\n【輸出與參數要求】\n- 用 `argparse` 提供 `--ref-col`、`--amt-col`、`--tolerance`、`--out` 等參數。\n- 金額以 `round(..., 2)` 消除浮點誤差。\n- 輸出 Excel 報表到 `PYSTORE_DATA_OUT`，分開工作表：已配對、金額差異、只喺表A、只喺表B。\n- 直接俾完整程式碼，並於 docstring 寫明 `(covers <ID>)`、`Input :`、`Output:`。"
+  },
+  {
+    "id": "prompt_pdf_extract",
+    "title": "PDF / 單據 / Word 資料提取轉 Excel",
+    "description": "批量提取單據或報表資料，並留 Audit Trail。",
+    "template": "請幫我寫一份資料提取 Python 腳本轉成 Excel（繁體中文 zh-hk，跟使用說明_草稿標準）。\n\n【PDF / Word 版面或欄位描述（勿貼機密內容）】\n{FILE_INFO}\n\n【要提取嘅欄位與輸出格式】\n{GOAL_INFO}\n\n【要求】\n- Docstring 寫明 `(covers <ID>)`、`需要套件`、`Input :`、`Output:` 同範例指令。\n- 保留原始文字或來源檔名工作表作 Audit Trail（方便覆核）。\n- 支援 `argparse`（`--input` / `--folder` / `--out`），並讀取 `PYSTORE_DATA_IN` / `PYSTORE_DATA_OUT`。\n- 直接提供完整程式碼。"
+  },
+  {
+    "id": "p_acc_01",
+    "title": "會計：起草月結差異解釋 (Variance Commentary)",
+    "description": "快速將數字變動整理成管理層易睇嘅月結評論。",
+    "template": "請幫我根據以下數據變動寫簡明月結 Variance Commentary：\n【科目/期間】{FILE_INFO}\n【變動重點】{GOAL_INFO}\n請列點寫出原因、影響同下月跟進建議（3-5 點內）。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_acc_02",
+    "title": "會計：檢查分錄 (Journal Entry) 借貸方向",
+    "description": "核對交易應記咩 Dr / Cr 科目同確認準則。",
+    "template": "請幫我確認以下會計交易嘅正確分錄（HKFRS / 通用會計準則）：\n【交易背景】{FILE_INFO}\n【金額/期間】{GOAL_INFO}\n請列出 Dr/Cr 表格及 2 句準則解釋。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_acc_03",
+    "title": "會計：設計科目映射表 (TB -> P&L / BS)",
+    "description": "將 ERP 試算表科目編號快速歸類至財務報表項目。",
+    "template": "請幫我設計一份 TB Mapping Table 規則：\n【科目編碼結構】{FILE_INFO}\n【目標報表分類】{GOAL_INFO}\n請輸出 CSV 格式對照表（AccountRange, Statement, LineCaption, Order）。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_acc_04",
+    "title": "審計：撰寫詢證函 / 覆核提問電郵",
+    "description": "專業禮貌咁撰寫向客戶、供應商或銀行跟進嘅電郵。",
+    "template": "請幫我寫一封專業簡潔嘅英文/中文審計跟進電郵：\n【對象與背景】{FILE_INFO}\n【需要確認嘅項目】{GOAL_INFO}\n請同時提供主旨 (Subject) 同正文。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_acc_05",
+    "title": "審計：設計抽樣測試步驟 (Audit Program)",
+    "description": "針對 AR / AP / Payroll / 費用建立簡潔抽查步驟。",
+    "template": "請為以下科目設計簡明實質性測試 (Substantive Test) 步驟：\n【科目/風險點】{FILE_INFO}\n【可用報表】{GOAL_INFO}\n請列 5-7 個可執行步驟及所需佐證文件。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_acc_06",
+    "title": "稅務：香港利得稅調整項目清單 (Tax Comp)",
+    "description": "判斷收入/開支係咪可扣稅或需要加回。",
+    "template": "請協助分析以下項目喺香港利得稅計算中嘅處理（加回 / 扣除 / 無需調整）：\n【項目清單（不含機密名）】{FILE_INFO}\n【補充背景】{GOAL_INFO}\n請以表格列明處理方式及簡短理由（並提醒核對最新 IRD 指引）。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_acc_07",
+    "title": "會計：撰寫固定資產 / 存貨會計政策段落",
+    "description": "為年結報告草擬符合 HKFRS 嘅 Accounting Policy。",
+    "template": "請草擬一段專業嘅財務報表附註 Accounting Policy：\n【科目/準則】{FILE_INFO}\n【公司做法/年期】{GOAL_INFO}\n請提供中英對照精簡版本。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_acc_08",
+    "title": "會計：月結 Checklist 流程優化建議",
+    "description": "搵出月結瓶頸並排列最省時嘅執行順序。",
+    "template": "請幫我檢視以下月結步驟並提出縮短結帳日數嘅建議：\n【現有步驟】{FILE_INFO}\n【目標天數/痛點】{GOAL_INFO}\n請列優先順序表（步驟、可否提前、可否自動化）。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_acc_09",
+    "title": "會計：解釋財務比率異動俾非財會同事",
+    "description": "用白話向老闆或部門主管解釋 KPI 升跌。",
+    "template": "請用簡單易明嘅商業語言解釋以下財務比率變動：\n【比率與數值】{FILE_INFO}\n【受眾（如老闆/銷售）】{GOAL_INFO}\n請限 150 字內，避免過多會計術語。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_acc_10",
+    "title": "會計：將文字描述轉成標準 SOP 步驟",
+    "description": "整理零散筆記做同事都跟得到嘅標準作業程序。",
+    "template": "請將以下工作筆記整理成清晰 SOP（含準備資料、操作步驟、檢查點）：\n【原始筆記】{FILE_INFO}\n【目標讀者】{GOAL_INFO}\n請用 Markdown 排版。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_xl_01",
+    "title": "Excel：幫我寫一條萬能公式（附中文拆解）",
+    "description": "講出條件同欄位，直接回傳可用公式同舊版兼容方案。",
+    "template": "請幫我寫一条 Excel 公式：\n【欄位結構（例：A=日期, B=科目, C=金額）】{FILE_INFO}\n【計算條件與預期結果】{GOAL_INFO}\n請提供：1) Excel 365 新版公式 2) 舊版兼容公式 3) 2 句使用解釋。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_xl_02",
+    "title": "Excel：除錯報錯公式 (#N/A / #VALUE! / #REF!)",
+    "description": "貼上出錯公式同症狀，即刻搵出病根同修復版。",
+    "template": "我條 Excel 公式出錯，請幫我修復：\n【公式內容】{FILE_INFO}\n【錯誤代碼與資料情況】{GOAL_INFO}\n請直接講原因同修復後嘅完整公式。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_xl_03",
+    "title": "Excel：簡化超長多層 IF 公式",
+    "description": "將難睇嘅巢狀 IF 重構做 IFS / XLOOKUP / SWITCH。",
+    "template": "請幫我重構簡化呢條超長公式：\n【原公式】{FILE_INFO}\n【業務規則】{GOAL_INFO}\n請俾更乾淨易維護嘅版本。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_xl_04",
+    "title": "Excel：優化慢到卡住嘅大表公式",
+    "description": "消除 INDIRECT/OFFSET 同整欄參照，大幅加速。",
+    "template": "呢份 Excel 計算好慢，請幫我提出優化方案：\n【問題公式/行數規模】{FILE_INFO}\n【現有結構】{GOAL_INFO}\n請列出具體替換公式同設定建議。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_xl_05",
+    "title": "Excel：設計動態條件格式公式",
+    "description": "幫整行標色、逾期提醒或重複項目自動高亮。",
+    "template": "請幫我寫一條 Excel 條件格式 (Conditional Formatting) 自訂公式：\n【套用範圍（如 $A$2:$G$500）】{FILE_INFO}\n【標色條件】{GOAL_INFO}\n請寫明套用步驟同公式（留意 $ 鎖定）。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_xl_06",
+    "title": "Excel：設計 Data Validation 下拉清單規則",
+    "description": "防呆輸入限制（日期、金額範圍、二級聯動選單）。",
+    "template": "請幫我設計 Excel 資料驗證 (Data Validation) 規則：\n【欄位與允許值】{FILE_INFO}\n【限制要求】{GOAL_INFO}\n請提供設定步驟及公式。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_xl_07",
+    "title": "Excel：Power Query (M 語言) 清洗步驟",
+    "description": "用 PQ 批量整理多份系統匯出報表。",
+    "template": "請幫我寫 Power Query 操作步驟（或 M 語言公式）：\n【原始資料結構】{FILE_INFO}\n【目標清洗格式】{GOAL_INFO}\n請用逐步清單說明。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_xl_08",
+    "title": "Excel：設計月結 Dashboard 版面結構",
+    "description": "規劃 KPI 卡片、圖表類型同篩選器位置。",
+    "template": "請幫我規劃一份管理層月結 Excel Dashboard 佈局：\n【現有數據欄位】{FILE_INFO}\n【管理層最關心嘅指標】{GOAL_INFO}\n請列出 4-6 個 KPI 同建議圖表種類。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_xl_09",
+    "title": "Excel：拆分混亂文字欄（日期/編號/地址）",
+    "description": "處理 ERP 匯出擠喺同一格嘅文字。",
+    "template": "請寫公式將以下混亂文字拆分出目標部分：\n【文字範例（匿名化）】{FILE_INFO}\n【想抽出嘅內容】{GOAL_INFO}\n請提供 TEXTSPLIT / REGEX 或傳統公式。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_xl_10",
+    "title": "Excel：設計雙表對數模板結構",
+    "description": "規劃輸入表、核對欄同摘要頁最穩陣嘅架構。",
+    "template": "請幫我設計一份可重複使用嘅 Excel 對數模板架構：\n【兩份來源表欄位】{FILE_INFO}\n【常見差異類型】{GOAL_INFO}\n請列明工作表清單、關鍵公式同檢查格。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_vba_01",
+    "title": "VBA：修復 Run-time Error（如 9 / 13 / 91 / 1004）",
+    "description": "貼上錯誤碼同問題行，精準最小修改。",
+    "template": "我個 Excel/Word VBA 出 Run-time Error，請幫我最小修改修復：\n【錯誤代碼與出錯嗰行】{FILE_INFO}\n【上下文目的】{GOAL_INFO}\n請只講：1) 原因 2) 要改邊幾行程式碼。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_vba_02",
+    "title": "VBA：將 VBA 加速（改用 Array + Dictionary）",
+    "description": "幫逐格讀寫嘅慢宏提速 10-50 倍。",
+    "template": "呢段 VBA 跑幾萬行好慢，請幫我重構成 Variant Array + Dictionary 加速版：\n【原程式碼】{FILE_INFO}\n【特別要求】{GOAL_INFO}\n請保留原本所有輸出同錯誤處理。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_vba_03",
+    "title": "VBA：為舊宏補齊標準標頭同 Private Const",
+    "description": "將舊腳本升級至符合《使用說明_草稿》規範。",
+    "template": "請幫我幫以下舊 VBA 補齊標準標頭：\n【原 VBA 程式碼】{FILE_INFO}\n【建議 ID / 標題】{GOAL_INFO}\n必須補上：Attribute VB_Name、@Title、@App、@Macro、@Covers、Option Explicit、Private Const 設定區同 CleanExit。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_vba_04",
+    "title": "VBA：將宏加上執行前預覽 / 安全備份",
+    "description": "避免批量改檔或刪除造成不可逆錯誤。",
+    "template": "請幫我喺呢段 VBA 加上「預覽確認 (Yes/No)」同「自動備份副本」保護：\n【現有 VBA】{FILE_INFO}\n【風險操作位置】{GOAL_INFO}\n請直接俾修改後程式碼。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_vba_05",
+    "title": "VBA：寫自訂 Excel 公式 (UDF Function)",
+    "description": "整一條可以喺儲存格直接用嘅 `=MyFunc()`。",
+    "template": "請幫我寫一個 Excel VBA User-Defined Function (UDF)：\n【函數名稱與輸入參數】{FILE_INFO}\n【計算邏輯與回傳格式】{GOAL_INFO}\n請加上 Option Explicit 同錯誤回傳處理。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_vba_06",
+    "title": "VBA：Excel 控制 Outlook 建立 Draft 電郵",
+    "description": "安全批量建立草稿連附件（絕不自動 .Send）。",
+    "template": "請寫一段 Excel VBA 透過 Late Binding 控制 Outlook 建立 Draft 電郵：\n【欄位結構（To/CC/Subject/Body/Attachment）】{FILE_INFO}\n【特殊條件（例如空 Email 跳過）】{GOAL_INFO}\n安全要求：只用 `.Save` 存草稿，唔好 `.Send`。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_vba_07",
+    "title": "VBA：Excel 自動控制 Word 填表匯出 PDF",
+    "description": "由 Excel 數據套入 Word 範本再存 PDF。",
+    "template": "請寫一段 Late Binding VBA，由 Excel 讀取資料套入 Word 範本佔位符並匯出 PDF：\n【Excel 欄位與 Word 佔位符】{FILE_INFO}\n【檔名與輸出資料夾規則】{GOAL_INFO}\n跟 AGENTS.md 標準並自動釋放 Word 物件。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_vba_08",
+    "title": "VBA：幫我解釋一段陌生嘅舊宏做緊咩",
+    "description": "接手同事留落嚟嘅 VBA 前快速摸清風險。",
+    "template": "請用繁體中文（zh-hk）快速解釋呢段 VBA 程式碼：\n【VBA 程式碼】{FILE_INFO}\n【我特別想知嘅重點】{GOAL_INFO}\n請列出：1) 用途 2) 讀寫邊啲表/檔 3) 有冇刪改風險 4) 可改設定位。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_vba_09",
+    "title": "VBA：寫 Word 專用批量排版/清理巨集",
+    "description": "針對 `.docx` 表格、頁首頁尾、段落、註解自動化。",
+    "template": "請寫一份 Word 專用 VBA 模組（`@App: Word`）：\n【文件結構/問題】{FILE_INFO}\n【目標效果】{GOAL_INFO}\n必須支援 Undo 或另存副本，避免破壞原檔。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_vba_10",
+    "title": "VBA：把錄製嘅巨集 (Macro Recorder) 執靚",
+    "description": "清除冗餘 `.Select` / `.Scroll`，變成穩定模組。",
+    "template": "呢段係我用 Excel 錄製出嚟嘅巨集，請幫我執靚並移除所有 `.Select`/`.Activate`：\n【錄製程式碼】{FILE_INFO}\n【想改成通用化嘅位（如自動搵最後一行）】{GOAL_INFO}\n請直接俾完整可匯入 `.bas` 程式碼。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_py_01",
+    "title": "Python：為現有腳本補寫自動化測試 (Sample Data)",
+    "description": "用假數據自動驗證腳本邏輯無誤。",
+    "template": "請幫我為呢份 Python 腳本寫一個簡易測試腳本（產生匿名假資料 -> 執行 -> assert 檢查結果）：\n【目標腳本與參數】{FILE_INFO}\n【想測嘅邊界情況】{GOAL_INFO}\n只用已安裝套件。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_py_02",
+    "title": "Python：把 VBA 宏翻譯重寫成 Python 腳本",
+    "description": "將慢或者需要排程嘅 Excel 宏搬去 Python。",
+    "template": "請幫我將呢段 VBA 邏輯翻譯重寫成高效 Python（pandas / openpyxl）：\n【VBA 程式碼】{FILE_INFO}\n【輸入輸出檔名要求】{GOAL_INFO}\n加上 argparse、PYSTORE_DATA_IN/OUT 同 `(covers ID)` docstring。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_py_03",
+    "title": "Python：批量處理整個資料夾所有檔案",
+    "description": "升級單檔腳本支援 `--folder` 同 `--recursive`。",
+    "template": "請幫我升級以下腳本，令佢同時支援單一檔案 `--input` 同成個資料夾 `--folder`：\n【原腳本】{FILE_INFO}\n【輸出合併定逐檔規則】{GOAL_INFO}\n請用最小改動完成。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_py_04",
+    "title": "Python：修復中文亂碼 / 日期解析錯誤",
+    "description": "解決 Big5/CP950/UTF-8 BOM 同 DD/MM vs MM/DD 問題。",
+    "template": "我個 Python 腳本讀 CSV/Excel 出現亂碼或日期倒轉，請幫我修復：\n【出錯症狀與範例（不含機密）】{FILE_INFO}\n【相關程式碼片段】{GOAL_INFO}\n請提供穩陣支援香港日期格式同編碼自動 fallback 嘅寫法。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_py_05",
+    "title": "Python：加上 Excel 專業樣式（字體/框線/紅字/欄寬）",
+    "description": "令 pandas 匯出嘅 Excel 一開即交得數。",
+    "template": "請寫一個 openpyxl 樣式套用函式，幫 DataFrame 匯出嘅 Excel 變專業：\n【欄位結構（日期/金額/文字欄）】{FILE_INFO}\n【排版要求】{GOAL_INFO}\n要求：凍結標題、自動欄寬、千分位、負數紅色括號、AutoFilter。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_py_06",
+    "title": "Python：大型 CSV 效能與記憶體優化",
+    "description": "改用 chunksize / dtype / usecols 避免 MemoryError。",
+    "template": "呢份腳本處理大 CSV 好慢或者爆記憶體，請幫我優化：\n【檔案大小/欄位數】{FILE_INFO}\n【現有邏輯】{GOAL_INFO}\n請直接俾優化後程式碼片段。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_py_07",
+    "title": "Python：加上安全 `--dry-run` / `--apply` 旗標",
+    "description": "改名/搬檔/刪除工具必備防誤操作保護。",
+    "template": "請幫我喺呢段 Python 加上預覽模式（預設 dry-run，加 `--apply` 先正式寫入/改名）：\n【目標程式碼】{FILE_INFO}\n【操作log需求】{GOAL_INFO}\n同時輸出 CSV log 記錄舊檔名與新檔名方便還原。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_py_08",
+    "title": "Python：幫我 Code Review 搵出隱藏 Bug / 風險",
+    "description": "重點檢查浮點誤差、空值、路徑安全、重複計算。",
+    "template": "請快速 Review 呢段 Python 程式碼，重點搵財務計算同檔案安全風險：\n【程式碼】{FILE_INFO}\n【重點關注】{GOAL_INFO}\n請列最嚴重嘅 3-5 點同最小修復建議。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_py_09",
+    "title": "Python：設定 Windows Task Scheduler 自動排程",
+    "description": "產生一鍵 `.bat` 同每日/每週自動執行設定步驟。",
+    "template": "請幫我寫一份可俾 Windows Task Scheduler 定時執行嘅 `.bat` 檔（純 ASCII 避免 CP950 亂碼）同設定步驟：\n【要執行嘅腳本與參數】{FILE_INFO}\n【排程頻率】{GOAL_INFO}\n請包含 log 輸出紀錄。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_py_10",
+    "title": "Python：把一段零散 Script 整理入 Office Toolbox",
+    "description": "轉成標準 `argparse` + docstring + `registry.json`。",
+    "template": "請幫我將呢段草稿整理成正式 Office Toolbox 工具：\n【草稿程式碼】{FILE_INFO}\n【建議標題/分類/ID】{GOAL_INFO}\n請輸出：1) 完整 `.py` 2) 對應 `registry.json` 片段。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_etc_01",
+    "title": "PDF：設計 Regex 提取發票欄位（日期/單號/金額）",
+    "description": "針對特定供應商 PDF 文字版面寫準確正則表達式。",
+    "template": "請幫我寫 Python Regex 從以下匿名化 PDF 文字樣本提取指定欄位：\n【匿名文字樣本】{FILE_INFO}\n【要提取欄位】{GOAL_INFO}\n請處理千分位、換行同搵唔到時回傳 None。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_etc_02",
+    "title": "爬蟲：寫禮貌合法嘅 HTML 表格抓取器",
+    "description": "遵守 robots.txt、單次請求、唔登入，失敗清楚提示。",
+    "template": "請幫我寫 Python 爬蟲抓取公開網頁表格存成 Excel：\n【網頁結構/欄位描述】{FILE_INFO}\n【輸出要求】{GOAL_INFO}\n必須檢查 `robots.txt`、加 User-Agent、逾時處理及延遲。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_etc_03",
+    "title": "爬蟲：將網頁改動做成每日快照對比",
+    "description": "只報告新增或改變咗嘅項目，唔重複洗版。",
+    "template": "請寫 Python 腳本對比公開網頁最新內容同上次快照（JSON/CSV）：\n【目標頁面特徵】{FILE_INFO}\n【比較關鍵字/輸出格式】{GOAL_INFO}\n輸出簡明 Markdown 差異報告。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_etc_04",
+    "title": "SQL：幫我寫 SQLite 複雜查詢（JOIN / GROUP / Window）",
+    "description": "針對會計交易表快速搵重複、滾動結餘或跨月差異。",
+    "template": "請幫我寫一條 SQLite SQL 查詢：\n【資料表結構 (Schema)】{FILE_INFO}\n【查詢目標】{GOAL_INFO}\n請附上簡短效能索引建議。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_etc_05",
+    "title": "SQL：將 Excel 透視表需求轉成 SQL 查詢",
+    "description": "方便大數據時改用 SQLite 秒速計完再匯出。",
+    "template": "請幫我將以下 Excel PivotTable 計算邏輯轉成 SQLite SQL：\n【原始欄位與資料量】{FILE_INFO}\n【分組/篩選/合計要求】{GOAL_INFO}\n請直接俾 SQL 語句。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_etc_06",
+    "title": "Word：用 python-docx 套印報表範本佔位符",
+    "description": "確保保留原粗體、字體同頁首頁尾格式。",
+    "template": "請寫 python-docx 程式取代 `.docx` 內 `{{Placeholder}}`（包含表格、頁首頁尾）：\n【佔位符與 Excel 欄位】{FILE_INFO}\n【檔名規則與錯誤檢查】{GOAL_INFO}\n提示：避免破壞 Run 格式。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_etc_07",
+    "title": "資料安全：寫匿名化腳本俾 AI 睇假數據",
+    "description": "自動遮蓋公司名、員工姓名、電話、銀行戶口。",
+    "template": "請寫一份 Python 敏感資料匿名化 (Masking) 腳本：\n【敏感欄位清單】{FILE_INFO}\n【需保留嘅一致性要求（如同一供應商同一個代號）】{GOAL_INFO}\n必須支援輸出對照表（只留本地唔上載）。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_etc_08",
+    "title": "批量開發：叫 Claude 一次過出 5 個工具俾我匯入",
+    "description": "用標準 Markdown 格式輸出，方便直接貼去「批量匯入」。",
+    "template": "請一次過幫我寫以下多個 Python / VBA 工具，方便我直接貼入 Office Toolbox「📥 批量匯入」：\n【要寫嘅建議 ID 清單】{FILE_INFO}\n【特別要求】{GOAL_INFO}\n【格式要求】每個工具用獨立 `### 檔名.py` 或 `### mod_名稱.bas` 標題起頭，再用 fenced code block 包住，並喺頂部寫清楚 `(covers <ID>)`。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_etc_09",
+    "title": "協作交接：產生超精簡 Session Summary",
+    "description": "換新對話或轉去 Antigravity / Claude 前慳盡 Token。",
+    "template": "我準備開新對話慳 Token，請將我哋呢輪進度濃縮成 10 行內嘅交接摘要：\n【今輪完成重點】{FILE_INFO}\n【下輪想繼續做咩】{GOAL_INFO}\n直接輸出可貼上 `TASK_LOG.md` 同新對話嘅 Markdown。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  },
+  {
+    "id": "p_etc_10",
+    "title": "文件：將一堆腳本自動寫成繁中操作指南",
+    "description": "適合交接俾同事或留底備忘。",
+    "template": "請根據以下工具清單寫一份簡潔繁體中文（zh-hk）快速操作指南：\n【工具名、參數同用途】{FILE_INFO}\n【目標讀者】{GOAL_INFO}\n請包含「準備資料 -> 執行指令 -> 檢查結果 -> 常見錯誤」。\n\n【慳 Token 要求】用繁體中文（zh-hk）直接俾答案/完整程式碼，唔好講客套開場白。"
+  }
+]

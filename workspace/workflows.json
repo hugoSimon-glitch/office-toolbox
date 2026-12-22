@@ -1,0 +1,95 @@
+[
+  {
+    "id": "wf_month_end",
+    "title": "月底結帳標準流程（PY + VBA）",
+    "desc": "先清理資料、核對借貸、套用會計排版、掃描公式錯誤，再用 VBA 統一列印設定。",
+    "steps": [
+      {
+        "kind": "py",
+        "id": "clean_text_numbers",
+        "filename": "clean_text_numbers.py",
+        "label": "清理空格與文字數字"
+      },
+      {
+        "kind": "py",
+        "id": "je_balance_check",
+        "filename": "je_balance_check.py",
+        "label": "JE 借貸平衡檢查"
+      },
+      {
+        "kind": "py",
+        "id": "format_accounting",
+        "filename": "format_accounting.py",
+        "label": "會計專業排版"
+      },
+      {
+        "kind": "py",
+        "id": "scan_formula_errors",
+        "filename": "scan_formula_errors.py",
+        "label": "公式錯誤掃描"
+      },
+      {
+        "kind": "vba",
+        "id": "mod_Print_Setup",
+        "filename": "mod_Print_Setup.bas",
+        "label": "VBA 統一列印邊界"
+      }
+    ]
+  },
+  {
+    "id": "wf_bank_rec",
+    "title": "銀行對數一條龍（PY + VBA）",
+    "desc": "PDF 月結單轉 Excel → 執行 Bank Rec 核對 → 如用 Excel 手動調數可用 VBA 修復日期。",
+    "steps": [
+      {
+        "kind": "py",
+        "id": "bank_statement_pdf_to_excel",
+        "filename": "bank_statement_pdf_to_excel.py",
+        "label": "月結單 PDF 轉 Excel"
+      },
+      {
+        "kind": "py",
+        "id": "bank_reconciliation",
+        "filename": "bank_reconciliation.py",
+        "label": "銀行存款餘額調節表"
+      },
+      {
+        "kind": "vba",
+        "id": "mod_Fix_BankDates",
+        "filename": "mod_Fix_BankDates.bas",
+        "label": "VBA 修復銀行日期格式"
+      }
+    ]
+  },
+  {
+    "id": "wf_audit_prep",
+    "title": "審計覆核準備（PY + VBA）",
+    "desc": "檢查重複發票、生成 AR/AP 帳齡表，再用 VBA 標記大額抽樣同批量搜尋截圖做 Audit Evidence。",
+    "steps": [
+      {
+        "kind": "py",
+        "id": "duplicate_invoices",
+        "filename": "duplicate_invoices.py",
+        "label": "重複發票偵測"
+      },
+      {
+        "kind": "py",
+        "id": "aging_report",
+        "filename": "aging_report.py",
+        "label": "AR / AP 帳齡分析表"
+      },
+      {
+        "kind": "vba",
+        "id": "mod_Materiality_Flag",
+        "filename": "mod_Materiality_Flag.bas",
+        "label": "VBA 大額異動抽樣"
+      },
+      {
+        "kind": "vba",
+        "id": "mod_AutoSearch_CapScreen",
+        "filename": "mod_AutoSearch_CapScreen.bas",
+        "label": "VBA 多關鍵字搜尋截圖"
+      }
+    ]
+  }
+]

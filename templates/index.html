@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" style="font-size:15px;">OT</div>
+        <div>
+          <div class="brand-title">Office Toolbox</div>
+          <div class="brand-sub">Excel・Word・PDF 私人工具庫</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="overview">
+          <span class="nav-ico">🏠</span><span>總覽</span>
+        </button>
+        <button class="nav-btn" data-tab="store">
+          <span class="nav-ico">🧰</span><span>Python 工具庫</span>
+          <span class="nav-badge" id="badge-tools">0</span>
+        </button>
+        <button class="nav-btn" data-tab="vba">
+          <span class="nav-ico">🧩</span><span>VBA 模組庫</span>
+          <span class="nav-badge" id="badge-vba">0</span>
+        </button>
+        <button class="nav-btn" data-tab="combined">
+          <span class="nav-ico">🔗</span><span>PY + VBA 組合</span>
+        </button>
+        <button class="nav-btn" data-tab="workspace">
+          <span class="nav-ico">🧪</span><span>Python 工作區</span>
+          <span class="nav-badge" id="badge-drafts">0</span>
+        </button>
+        <button class="nav-btn" data-tab="vba-workspace">
+          <span class="nav-ico">🛠️</span><span>VBA 工作區</span>
+          <span class="nav-badge" id="badge-vba-drafts">0</span>
+        </button>
+        <button class="nav-btn" data-tab="suggest">
+          <span class="nav-ico">💡</span><span>建議與 Prompt</span>
+          <span class="nav-badge" id="badge-ideas">0</span>
+        </button>
+        <button class="nav-btn" data-tab="formula">
+          <span class="nav-ico">🧮</span><span>Excel 公式</span>
+        </button>
+        <button class="nav-btn" data-tab="excel-tools">
+          <span class="nav-ico">🧰</span><span>Excel 小工具</span>
+        </button>
+        <button class="nav-btn" data-tab="word-tools">
+          <span class="nav-ico">📝</span><span>Word 小工具</span>
+        </button>
+        <button class="nav-btn" data-tab="pdf-tools">
+          <span class="nav-ico">📄</span><span>PDF 小工具</span>
+        </button>
+        <button class="nav-btn" data-tab="settings">
+          <span class="nav-ico">⚙️</span><span>設定</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-handoff" id="btn-copy-handoff">
+          🤝 複製 AI 交接摘要
+        </button>
+        <div class="meta-line" id="py-version">Python 3.11</div>
+        <div class="meta-line">本地離線運作 · 免 API 費</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">總覽</h1>
+          <p class="page-sub" id="page-sub">管理日常會計 Python 腳本、測試草稿與自動化靈感</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="btn-global-search" title="按 Ctrl+K 快速搜尋全部工具">🔎 搜尋 (Ctrl+K)</button>
+          <button class="btn btn-ghost" id="btn-open-batch">📥 批量匯入</button>
+          <button class="btn btn-ghost" id="btn-open-pip">📦 安裝套件</button>
+          <button class="btn btn-ghost" onclick="openFolder('data_in')">📂 輸入夾</button>
+          <button class="btn btn-ghost" onclick="openFolder('data_out')">📤 輸出夾</button>
+          <button class="btn btn-primary" id="btn-quick-draft">+ 新建草稿</button>
+        </div>
+      </header>
+
+      <!-- TAB: Overview -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="stats-grid">
+          <div class="stat-card" onclick="switchTab('store')">
+            <div class="stat-label">Python 工具庫 (Store)</div>
+            <div class="stat-value" id="stat-tools">0</div>
+            <div class="stat-hint">可隨時一鍵執行 →</div>
+          </div>
+          <div class="stat-card" onclick="switchTab('vba')">
+            <div class="stat-label">VBA 模組庫 (.bas)</div>
+            <div class="stat-value" id="stat-vba">0</div>
+            <div class="stat-hint">搜尋、複製與下載匯入 →</div>
+          </div>
+          <div class="stat-card" onclick="switchTab('workspace')">
+            <div class="stat-label">開發中草稿 (Workspace)</div>
+            <div class="stat-value" id="stat-drafts">0</div>
+            <div class="stat-hint">編輯、檢查與測試 →</div>
+          </div>
+          <div class="stat-card" onclick="switchTab('suggest')">
+            <div class="stat-label">待辦自動化建議</div>
+            <div class="stat-value" id="stat-ideas">0</div>
+            <div class="stat-hint">含 Python / VBA Prompt →</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-head">
+            <h2>⭐ 常用 / 月結快捷列（釘選你最常用嘅 PY / VBA 工具）</h2>
+            <button class="btn btn-sm btn-primary" onclick="generateHubManual()">📚 產生總手冊 (HUB_MANUAL.md)</button>
+          </div>
+          <div id="favorites-bar" class="tag-row">
+            <span class="empty-msg" style="padding:4px;">暫無釘選工具 — 去 Python 工具庫或 VBA 模組庫撳卡片右上角粒星 ☆ 即可釘選！</span>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2>最近執行紀錄</h2>
+              <button class="btn btn-sm btn-ghost" onclick="loadOverview()">重新整理</button>
+            </div>
+            <div id="history-list" class="history-list">
+              <div class="empty-msg">暫無執行紀錄</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Claude / Antigravity 慳 Token 工作流</h2>
+            </div>
+            <ol class="workflow-steps">
+              <li>
+                <strong>有新會計痛點？</strong>去 <code>建議與 Prompt</code> 記低或揀內建靈感，一鍵產生「慳 Token Prompt」。
+              </li>
+              <li>
+                <strong>貼俾 Claude / Antigravity 寫碼</strong>（開始新對話前撳左下角 <code>複製 AI 交接摘要</code>）。
+              </li>
+              <li>
+                <strong>放去 Workspace 測試</strong>：上傳範例 Excel/CSV 到 <code>data_in</code>，喺網頁直接 Run 同睇結果。
+              </li>
+              <li>
+                <strong>滿意就發佈去 Store</strong>：按「發佈至工具庫」，以後每月月結一鍵重複使用！
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Store -->
+      <section class="tab-panel" id="tab-store">
+        <div class="toolbar">
+          <input type="text" id="store-search" class="input" placeholder="搜尋工具名稱、標籤或用途…" />
+          <div class="pill-group" id="store-category-pills">
+            <button class="pill active" data-cat="all">全部</button>
+            {% for cat in categories %}
+            <button class="pill" data-cat="{{ cat.id }}">{{ cat.icon }} {{ cat.label }}</button>
+            {% endfor %}
+          </div>
+          <button class="btn btn-sm btn-primary" id="btn-gen-store-docs" style="margin-left:auto;">📝 自動檢查並寫中文 MD</button>
+          <select id="store-sort" class="input select-sm" style="min-width:130px; padding:5px 8px; font-size:12.5px;">
+            <option value="default">排序：預設</option>
+            <option value="most_used">🔥 最常用</option>
+            <option value="recent">🕒 最近用過</option>
+          </select>
+        </div>
+
+        <div class="store-grid" id="store-grid"></div>
+      </section>
+
+      <!-- TAB: VBA Store -->
+      <section class="tab-panel" id="tab-vba">
+        <div class="toolbar">
+          <input type="text" id="vba-search" class="input" placeholder="搜尋 VBA 模組名稱、標籤或用途…" />
+          <div class="pill-group" id="vba-category-pills">
+            <button class="pill active" data-vcat="all">全部</button>
+            {% for cat in vba_categories %}
+            <button class="pill" data-vcat="{{ cat.id }}">{{ cat.icon }} {{ cat.label }}</button>
+            {% endfor %}
+            <button class="pill" data-vcat="word">📝 Word</button>
+          </div>
+          <button class="btn btn-sm btn-primary" id="btn-vba-index-md" style="margin-left:auto;">📝 查看 VBA 索引 MD</button>
+          <select id="vba-sort" class="input select-sm" style="min-width:130px; padding:5px 8px; font-size:12.5px;">
+            <option value="default">排序：預設</option>
+            <option value="most_used">🔥 最常用</option>
+            <option value="recent">🕒 最近用過</option>
+          </select>
+        </div>
+
+        <div class="store-grid" id="vba-grid"></div>
+      </section>
+
+      <!-- TAB: Combined PY + VBA & Pipeline Runner -->
+      <section class="tab-panel" id="tab-combined">
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-head" style="flex-wrap:wrap; gap:8px;">
+            <div>
+              <h2>⚡ 月結 / 審計批次工作流（PY + VBA 串聯執行）</h2>
+              <div class="editor-status">Python 步驟可一鍵順序自動執行（自動用目前預設輸入/輸出夾）；VBA 步驟提供一鍵開啟/複製/下載匯入 Excel。</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-new-workflow">+ 新增自訂流程</button>
+          </div>
+          <div id="workflows-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="flex-wrap:wrap; gap:8px;">
+            <h2>🗂️ PY + VBA 合併總覽庫</h2>
+            <span class="run-meta" id="combined-meta"></span>
+          </div>
+          <div class="toolbar">
+            <input type="text" id="combined-search" class="input" placeholder="同時搜尋全部 Python + VBA 工具…" />
+            <div class="pill-group" id="combined-kind-pills">
+              <button class="pill active" data-ckind="all">全部</button>
+              <button class="pill" data-ckind="py">🐍 Python</button>
+              <button class="pill" data-ckind="vba">🧩 VBA</button>
+            </div>
+            <select id="combined-sort" class="input select-sm" style="margin-left:auto; min-width:130px;">
+              <option value="default">排序：預設</option>
+              <option value="most_used">🔥 最常用</option>
+              <option value="recent">🕒 最近用過</option>
+            </select>
+          </div>
+          <div class="store-grid" id="combined-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB: Workspace -->
+      <section class="tab-panel" id="tab-workspace">
+        <div class="workspace-grid">
+          <!-- Draft list -->
+          <div class="card ws-sidebar">
+            <div class="card-head">
+              <h3>草稿檔案 (drafts/)</h3>
+              <button class="btn btn-sm btn-primary" id="btn-new-draft">+ 新增</button>
+            </div>
+            <div id="draft-list" class="file-list"></div>
+
+            <div class="divider"></div>
+
+            <div class="card-head">
+              <h3>輸入檔 (data_in/)</h3>
+              <label class="btn btn-sm btn-ghost upload-label">
+                上傳<input type="file" id="file-upload" multiple hidden />
+              </label>
+            </div>
+            <div id="data-in-list" class="file-list compact"></div>
+
+            <div class="divider"></div>
+
+            <div class="card-head">
+              <h3>輸出結果 (data_out/)</h3>
+              <button class="btn btn-sm btn-ghost" onclick="loadFiles()">↻</button>
+            </div>
+            <div id="data-out-list" class="file-list compact"></div>
+          </div>
+
+          <!-- Editor & Output -->
+          <div class="ws-main">
+            <div class="card editor-card">
+              <div class="editor-toolbar">
+                <div class="btn-row">
+                  <input type="text" id="draft-filename" class="input filename-input" placeholder="my_script.py" />
+                  <button class="btn btn-sm btn-ghost" id="btn-auto-rename" title="根據程式碼自動建議 / 改名（支援 Python & VBA）">✨ 自動改名</button>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-sm btn-ghost" id="btn-check-syntax">✓ 語法檢查</button>
+                  <button class="btn btn-sm btn-ghost" id="btn-analyze-draft">📝 分析草稿</button>
+                  <button class="btn btn-sm btn-ghost" id="btn-save-draft">💾 儲存</button>
+                  <button class="btn btn-sm btn-success" id="btn-run-draft">▶ 執行草稿</button>
+                  <button class="btn btn-sm btn-primary" id="btn-open-promote">🚀 發佈至 Store</button>
+                  <button class="btn btn-sm btn-danger" id="btn-delete-draft" title="刪除草稿">🗑</button>
+                </div>
+              </div>
+              <textarea id="draft-editor" class="code-editor" spellcheck="false" placeholder="# 喺呢度寫或者貼上你嘅 Python 腳本...&#10;# 可用 os.environ['PYSTORE_DATA_IN'] 同 os.environ['PYSTORE_DATA_OUT'] 存取輸入輸出資料夾"></textarea>
+              <div class="editor-status" id="editor-status">就緒（按 Ctrl+S 快速儲存）</div>
+              <div id="draft-pip-bar" class="tag-row" style="margin-top:6px; align-items:center;"></div>
+            </div>
+
+            <div class="card console-card">
+              <div class="card-head">
+                <h3>執行輸出 (Console)</h3>
+                <div class="btn-row">
+                  <span class="run-meta" id="ws-run-meta"></span>
+                  <button type="button" class="btn btn-sm btn-ghost" onclick="openConsolePopup('ws-console', 'Python 工作區 — 完整執行輸出')">⤢ 彈窗放大</button>
+                </div>
+              </div>
+              <pre class="console-out" id="ws-console">尚未執行草稿…</pre>
+              <div id="ws-new-outputs" class="new-outputs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: VBA Workspace -->
+      <section class="tab-panel" id="tab-vba-workspace">
+        <div class="workspace-grid">
+          <div class="card ws-sidebar">
+            <div class="card-head">
+              <h3>VBA 草稿 (.bas)</h3>
+              <button class="btn btn-sm btn-primary" id="btn-new-vba-draft">+ 新增</button>
+            </div>
+            <div id="vba-draft-list" class="file-list" style="max-height: 460px;"></div>
+            <div class="divider"></div>
+            <div class="editor-status">目錄：<code>vba_store/workspace/</code><br />寫完品質檢查過關，撳「🚀 發佈至 VBA 庫」就會自動搬入 Store。</div>
+          </div>
+
+          <div class="ws-main">
+            <div class="card editor-card">
+              <div class="editor-toolbar">
+                <div class="btn-row">
+                  <input type="text" id="vba-draft-filename" class="input filename-input" placeholder="mod_NewMacro.bas" />
+                  <button class="btn btn-sm btn-ghost" id="btn-vba-auto-rename" title="自動建議標準 mod_* 名稱">✨ 自動改名</button>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-sm btn-ghost" id="btn-vba-check-quality">✓ 品質檢查</button>
+                  <button class="btn btn-sm btn-ghost" id="btn-vba-save-draft">💾 儲存</button>
+                  <button class="btn btn-sm btn-ghost" id="btn-vba-copy-draft">📋 複製</button>
+                  <button class="btn btn-sm btn-success" id="btn-vba-download-draft">⬇ .bas</button>
+                  <button class="btn btn-sm btn-primary" id="btn-vba-open-promote">🚀 發佈至 VBA 庫</button>
+                  <button class="btn btn-sm btn-danger" id="btn-vba-delete-draft" title="刪除草稿">🗑</button>
+                </div>
+              </div>
+              <textarea id="vba-draft-editor" class="code-editor" spellcheck="false" placeholder="Attribute VB_Name = &quot;mod_MyMacro&quot;&#10;Option Explicit&#10;&#10;Public Sub My_Macro()&#10;    ...&#10;End Sub"></textarea>
+              <div class="editor-status" id="vba-editor-status">就緒（按 Ctrl+S 快速儲存）</div>
+            </div>
+
+            <div class="card console-card">
+              <div class="card-head">
+                <h3>VBA 品質檢查結果 (AGENTS.md 標準)</h3>
+                <span class="run-meta" id="vba-quality-score"></span>
+              </div>
+              <div id="vba-quality-results" class="tag-row">
+                <span class="empty-msg" style="padding:4px;">撳「✓ 品質檢查」即時檢查 Option Explicit、Error Handler、ScreenUpdating 還原同 Select/Activate。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Suggest -->
+      <section class="tab-panel" id="tab-suggest">
+        <div class="suggest-tabs" style="align-items:center;">
+          <button class="pill active" data-sub="ideas">💡 Python 自動化建議</button>
+          <button class="pill" data-sub="vba-ideas">🧩 VBA 模組建議</button>
+          <button class="pill" data-sub="prompts">🤖 慳 Token AI Prompt 產生器</button>
+          <button class="btn btn-sm btn-primary" id="btn-open-export-ideas" style="margin-left:auto;">📤 批量匯出建議 (.md / Prompt)</button>
+        </div>
+
+        <!-- Sub: Ideas -->
+        <div class="suggest-sub active" id="sub-ideas">
+          <div class="card add-idea-card">
+            <h3>記低新靈感 / 想自動化嘅會計流程</h3>
+            <div class="form-row">
+              <input type="text" id="idea-title" class="input" placeholder="例如：每月銀行對帳單 PDF 轉 Excel 並對數" />
+              <select id="idea-category" class="input select-sm">
+                {% for cat in categories %}
+                <option value="{{ cat.id }}">{{ cat.icon }} {{ cat.label }}</option>
+                {% endfor %}
+              </select>
+              <input type="text" id="idea-deps" class="input input-sm" placeholder="建議套件 (如 pandas)" />
+            </div>
+            <div class="form-row">
+              <input type="text" id="idea-desc" class="input" placeholder="簡單描述輸入檔案格式、處理規則、想要嘅輸出結果…" />
+              <button class="btn btn-primary" id="btn-add-idea">+ 加入建議清單</button>
+            </div>
+          </div>
+
+          <div class="pill-group" id="py-status-filter" role="group" aria-label="按狀態篩選" style="margin: 14px 0;"></div>
+          <div class="ideas-grid" id="ideas-grid"></div>
+        </div>
+
+        <!-- Sub: VBA Ideas -->
+        <div class="suggest-sub" id="sub-vba-ideas">
+          <div class="card add-idea-card">
+            <h3>記低新 VBA 靈感 / 想自動化嘅 Excel / Word 流程</h3>
+            <div class="form-row">
+              <input type="text" id="vba-idea-title" class="input" placeholder="例如：按供應商自動生成對賬單並匯出 PDF" />
+              <select id="vba-idea-category" class="input select-sm">
+                {% for cat in vba_categories %}
+                <option value="{{ cat.id }}">{{ cat.icon }} {{ cat.label }}</option>
+                {% endfor %}
+              </select>
+              <select id="vba-idea-app" class="input select-sm" style="min-width:130px;">
+                <option value="Excel">Excel</option>
+                <option value="Word">Word</option>
+                <option value="Excel + Word">Excel + Word</option>
+                <option value="Excel + Outlook">Excel + Outlook</option>
+              </select>
+              <select id="vba-idea-diff" class="input select-sm" style="min-width:95px;">
+                <option value="易">難度：易</option>
+                <option value="中" selected>難度：中</option>
+                <option value="高">難度：高</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <input type="text" id="vba-idea-desc" class="input" placeholder="需要準備嘅工作表 / 欄位（例如 CoA 表 A 欄 Ref、D 欄 Amount）、處理規則同預期輸出…" />
+              <button class="btn btn-primary" id="btn-add-vba-idea">+ 加入 VBA 建議清單</button>
+            </div>
+          </div>
+          <div class="pill-group" id="vba-status-filter" role="group" aria-label="按狀態篩選" style="margin: 14px 0;"></div>
+          <div class="ideas-grid" id="vba-ideas-grid"></div>
+        </div>
+
+        <!-- Sub: Prompts -->
+        <div class="suggest-sub" id="sub-prompts">
+          <div class="prompt-layout">
+            <div class="card">
+              <h3>1. 揀選 Prompt 範本</h3>
+              <input type="text" id="prompt-search" class="input" placeholder="搜尋：VBA、公式、對數、PDF、爬蟲、SQL…" style="margin: 8px 0 10px;" />
+              <div id="prompt-template-list" class="template-list" style="max-height: 440px; overflow-y: auto;"></div>
+            </div>
+
+            <div class="card">
+              <h3>2. 填入你嘅需求並複製俾 Claude / Antigravity</h3>
+              <div class="form-group">
+                <label>檔案名稱 / 格式（切勿貼真實機密數字，只需欄位名！）</label>
+                <input type="text" id="prompt-input-file" class="input" placeholder="例如：bank_statement.xlsx（欄位：日期, 摘要, 支出, 存入, 結餘）" />
+              </div>
+              <div class="form-group">
+                <label>處理規則 / 目標輸出</label>
+                <textarea id="prompt-input-goal" class="input textarea-sm" placeholder="例如：按日期同金額配對 GL 明細，輸出差異報表到 data_out/reconcile_diff.xlsx"></textarea>
+              </div>
+              <div class="form-group">
+                <label>產生結果（可直接一鍵複製，預設已加入「慳 Token 指令」）</label>
+                <textarea id="prompt-output" class="code-editor prompt-out" readonly></textarea>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="btn-copy-prompt">📋 複製 Prompt</button>
+                <button class="btn btn-ghost" id="btn-copy-prompt-handoff">🤝 連同交接摘要一齊複製</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Excel Formula Analyzer & Suggester (Formula items ONLY) -->
+      <section class="tab-panel" id="tab-formula">
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-head">
+            <h2>Excel 公式分析器（拆解函數 / 查括號 / 優化建議）</h2>
+            <div class="pill-group">
+              <button class="pill" onclick="fillSampleFormula('=IFERROR(VLOOKUP(A2,Sheet2!A:D,4,FALSE),0)')">VLOOKUP 範例</button>
+              <button class="pill" onclick="fillSampleFormula('=SUMIFS(GL!$D$2:$D$5000,GL!$A$2:$A$5000,&quot;&gt;=&quot;&amp;EOMONTH($A$1,-1)+1,GL!$B$2:$B$5000,B2)')">SUMIFS 月結</button>
+              <button class="pill" onclick="fillSampleFormula('=IF(C2<=0,&quot;Current&quot;,IF(C2<=30,&quot;1-30&quot;,IF(C2<=60,&quot;31-60&quot;,&quot;60+&quot;)))')">多層 IF</button>
+            </div>
+          </div>
+          <textarea id="formula-input" class="code-editor" style="min-height: 92px;" placeholder="貼入你嘅 Excel 公式，例如：=IFERROR(INDEX(GL!D:D, MATCH(A2, GL!A:A, 0)), 0)"></textarea>
+          <div class="btn-row" style="margin-top: 10px;">
+            <button class="btn btn-primary" id="btn-analyze-formula">🔍 分析公式</button>
+            <button class="btn btn-ghost" id="btn-copy-formula">📋 複製公式</button>
+            <button class="btn btn-ghost" onclick="saveCurrentFormula()">⭐ 收藏</button>
+            <button class="btn btn-ghost" onclick="copyFormulaAiPrompt()">🤖 轉成 AI Prompt</button>
+            <button class="btn btn-ghost" onclick="document.getElementById('formula-input').value=''; document.getElementById('formula-result').classList.add('hidden');">清空</button>
+          </div>
+          <div class="btn-row" style="margin-top: 8px; align-items:center;">
+            <span style="font-size:12px; color:#475569; font-weight:600;">🔧 一鍵修復：</span>
+            <button class="pill" onclick="runFormulaAutofix('fix_parens')">補齊/修正括號</button>
+            <button class="pill" onclick="runFormulaAutofix('wrap_iferror')">外包 IFERROR(…,0)</button>
+            <button class="pill" onclick="runFormulaAutofix('vlookup_to_xlookup')">VLOOKUP → XLOOKUP</button>
+            <button class="pill" onclick="runFormulaAutofix('vlookup_to_index_match')">VLOOKUP → INDEX/MATCH</button>
+          </div>
+
+          <div id="formula-result" class="hidden" style="margin-top: 16px;">
+            <div class="tag-row" id="formula-badges" style="margin-bottom: 12px;"></div>
+            <div class="overview-grid">
+              <div class="card" style="box-shadow:none; background:#f8fafc;">
+                <h3 style="margin-top:0; font-size:14px;">用到的函數（中文用途）</h3>
+                <div id="formula-functions" style="display:flex; flex-direction:column; gap:6px; font-size:13px;"></div>
+              </div>
+              <div class="card" style="box-shadow:none; background:#f8fafc;">
+                <h3 style="margin-top:0; font-size:14px;">優化與防呆建議</h3>
+                <ul id="formula-suggestions" style="margin:0; padding-left:18px; font-size:13px; display:flex; flex-direction:column; gap:6px;"></ul>
+                <div id="formula-refs" style="margin-top:10px; font-size:12px; color:#475569;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-head">
+            <h2>🧩 互動式公式拼裝器（填欄位即出公式，免 API）</h2>
+          </div>
+          <div class="form-row">
+            <select id="fb-type" class="input select-sm" onchange="buildFormula()">
+              <option value="sumifs">SUMIFS 多條件月份加總</option>
+              <option value="xlookup">XLOOKUP 查詢對數 (365)</option>
+              <option value="index_match">INDEX / MATCH 查詢 (舊版兼容)</option>
+              <option value="aging">IFS 帳齡分組 (0-30/60/90+)</option>
+              <option value="dup">COUNTIF 檢查重複發票</option>
+              <option value="yoy">YoY / MoM 變動百分比</option>
+              <option value="diff">雙表對數差異檢查</option>
+            </select>
+            <input type="text" id="fb-sheet" class="input input-sm" value="GL" placeholder="來源表名 (如 GL)" oninput="buildFormula()" />
+            <input type="text" id="fb-key-col" class="input input-sm" value="A" placeholder="條件欄 (如 A)" style="max-width:110px;" oninput="buildFormula()" />
+            <input type="text" id="fb-val-col" class="input input-sm" value="D" placeholder="金額/回傳欄 (如 D)" style="max-width:130px;" oninput="buildFormula()" />
+            <input type="text" id="fb-cell" class="input input-sm" value="A2" placeholder="目標格 (如 A2)" style="max-width:110px;" oninput="buildFormula()" />
+          </div>
+          <div class="form-row" style="margin-bottom:0; align-items:center;">
+            <input type="text" id="fb-output" class="input" readonly style="flex:1; font-family:Consolas,monospace; background:#f8fafc;" />
+            <button type="button" class="btn btn-sm btn-primary" onclick="copyText(document.getElementById('fb-output').value, '已複製拼裝公式！')">📋 複製</button>
+            <button type="button" class="btn btn-sm btn-ghost" onclick="fillSampleFormula(document.getElementById('fb-output').value)">🔍 送去分析</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-head">
+            <h2>⭐ 個人公式收藏夾 (My Saved Formulas)</h2>
+          </div>
+          <div id="saved-formulas-grid" class="ideas-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>📚 常用會計 Excel 公式建議庫（32 條）</h2>
+            <input type="text" id="formula-tpl-search" class="input" style="max-width: 280px;" placeholder="搜尋：對數、帳齡、條件格式、pmt、round…" />
+          </div>
+          <div class="ideas-grid" id="formula-tpl-grid"></div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <div class="card-head" style="flex-wrap:wrap; gap:10px;">
+            <h2>📖 完整 Excel 公式速查手冊（中英對照 · 164 項 · 含 Excel 2024 新函數）</h2>
+            <div class="btn-row">
+              <input type="text" id="cb-search" class="input" style="max-width: 240px;" placeholder="搜尋函數 / 中英文 / #SPILL!…" />
+              <a class="btn btn-sm btn-success" href="/api/formula/checkbook/download" target="_blank">⬇ 下載速查手冊 (.md)</a>
+            </div>
+          </div>
+          <div class="pill-group" id="cb-category-pills" style="margin-bottom: 12px;">
+            <button class="pill active" data-cbcat="all">全部 (164)</button>
+            <button class="pill" data-cbcat="Logical">邏輯 Logical</button>
+            <button class="pill" data-cbcat="Lookup">查詢 Lookup</button>
+            <button class="pill" data-cbcat="Math">數學統計 Math</button>
+            <button class="pill" data-cbcat="Financial">財務 Financial</button>
+            <button class="pill" data-cbcat="Date">日期 Date</button>
+            <button class="pill" data-cbcat="Text">文字 Text</button>
+            <button class="pill" data-cbcat="Array365">動態陣列 365</button>
+            <button class="pill" data-cbcat="Errors">錯誤碼 Errors</button>
+          </div>
+          <div style="overflow-x:auto; max-height: 520px; overflow-y:auto; border:1px solid #e2e8f0; border-radius:10px;">
+            <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+              <thead style="position:sticky; top:0; background:#132238; color:#fff; z-index:2;">
+                <tr>
+                  <th style="padding:9px 10px; text-align:left; white-space:nowrap;">函數 / 錯誤碼</th>
+                  <th style="padding:9px 10px; text-align:left; white-space:nowrap;">中文名</th>
+                  <th style="padding:9px 10px; text-align:left; min-width:190px;">語法 (Syntax)</th>
+                  <th style="padding:9px 10px; text-align:left; min-width:240px;">中文用途 / English Usage</th>
+                  <th style="padding:9px 10px; text-align:left; min-width:190px;">範例 / 操作</th>
+                </tr>
+              </thead>
+              <tbody id="cb-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Excel Mini Tools (ALL tools on dedicated page) -->
+      <section class="tab-panel" id="tab-excel-tools">
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-head">
+            <h2>🚀 Excel 常用工具快捷列（一鍵直達 Python / VBA）</h2>
+          </div>
+          <div class="tag-row">
+            <button type="button" class="pill" onclick="switchTab('store'); openToolModal('excel_reconcile')">🐍 雙表對數</button>
+            <button type="button" class="pill" onclick="switchTab('store'); openToolModal('excel_merger')">🐍 批量合併</button>
+            <button type="button" class="pill" onclick="switchTab('store'); openToolModal('ar_aging_report')">🐍 AR 帳齡</button>
+            <button type="button" class="pill" onclick="switchTab('store'); document.getElementById('store-search').value='format_accounting'; loadStore();">🐍 會計專業排版</button>
+            <button type="button" class="pill" onclick="switchTab('store'); document.getElementById('store-search').value='scan_formula_errors'; loadStore();">🐍 公式錯誤掃描</button>
+            <button type="button" class="pill" style="border-color:#6ee7b7;background:#ecfdf5;color:#065f46;" onclick="switchTab('vba'); document.getElementById('vba-search').value='Clean'; loadVbaStore();">🧩 VBA 清理資料</button>
+            <button type="button" class="pill" style="border-color:#6ee7b7;background:#ecfdf5;color:#065f46;" onclick="switchTab('vba'); document.getElementById('vba-search').value='Compare'; loadVbaStore();">🧩 VBA 逐格比對</button>
+            <button type="button" class="pill" style="border-color:#6ee7b7;background:#ecfdf5;color:#065f46;" onclick="switchTab('vba'); document.getElementById('vba-search').value='AutoSearch'; loadVbaStore();">🧩 VBA 搜尋截圖</button>
+          </div>
+        </div>
+
+        <div class="overview-grid" style="margin-bottom: 16px;">
+          <div class="card">
+            <div class="card-head"><h2>🔢 支票 / 收據金額大寫轉換器</h2></div>
+            <div class="form-row">
+              <input type="text" id="amt-words-input" class="input" placeholder="輸入金額，例如：12345.67" oninput="convertAmountToWords()" style="flex:1; font-family:Consolas,monospace;" />
+              <select id="amt-words-ccy" class="input select-sm" style="min-width:105px;" onchange="convertAmountToWords()">
+                <option value="HKD">HKD 港幣</option>
+                <option value="USD">USD 美元</option>
+                <option value="CNY">CNY 人民幣</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label style="font-size:12px;">英文大寫（支票格式）</label>
+              <div class="form-row" style="margin-bottom:0;">
+                <input type="text" id="amt-words-en" class="input" readonly style="flex:1; font-size:12.5px; background:#f8fafc;" />
+                <button type="button" class="btn btn-sm btn-ghost" onclick="copyText(document.getElementById('amt-words-en').value, '已複製英文金額大寫！')">複製</button>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label style="font-size:12px;">繁體中文大寫</label>
+              <div class="form-row" style="margin-bottom:0;">
+                <input type="text" id="amt-words-zh" class="input" readonly style="flex:1; font-size:12.5px; background:#f8fafc;" />
+                <button type="button" class="btn btn-sm btn-ghost" onclick="copyText(document.getElementById('amt-words-zh').value, '已複製中文金額大寫！')">複製</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>🔤 Excel 欄位字母 ↔ 數字互換器</h2></div>
+            <div class="form-row">
+              <div style="flex:1;">
+                <label style="font-size:12px;display:block;margin-bottom:4px;">欄位字母（例：A、Z、AP）</label>
+                <input type="text" id="col-conv-letter" class="input" value="D" oninput="convertColLetter()" style="font-family:Consolas,monospace; text-transform:uppercase;" />
+              </div>
+              <div style="flex:1;">
+                <label style="font-size:12px;display:block;margin-bottom:4px;">欄位數字（例：1、26、42）</label>
+                <input type="number" id="col-conv-num" class="input" value="4" min="1" max="16384" oninput="convertColNum()" style="font-family:Consolas,monospace;" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label style="font-size:12px;">VBA <code>Private Const</code> 常用寫法</label>
+              <div class="form-row" style="margin-bottom:0;">
+                <input type="text" id="col-conv-vba" class="input" readonly value="Private Const COL_AMT As Long = 4  ' D" style="flex:1; font-family:Consolas,monospace; background:#f8fafc;" />
+                <button type="button" class="btn btn-sm btn-ghost" onclick="copyText(document.getElementById('col-conv-vba').value, '已複製 VBA 欄位常數！')">複製</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-grid" style="margin-bottom: 16px;">
+          <!-- Tool 1: Excel Serial Date Converter -->
+          <div class="card">
+            <div class="card-head"><h2>📅 Excel 日期序號 ↔ 真實日期互換器</h2></div>
+            <div class="form-row">
+              <div style="flex:1;">
+                <label style="font-size:12px;display:block;margin-bottom:4px;">Excel 日期序號（例：46387）</label>
+                <input type="number" id="xl-serial-in" class="input" value="46387" oninput="convertSerialToDate()" style="font-family:Consolas,monospace;" />
+              </div>
+              <div style="flex:1;">
+                <label style="font-size:12px;display:block;margin-bottom:4px;">真實日期 (YYYY-MM-DD)</label>
+                <input type="date" id="xl-date-in" class="input" value="2026-12-31" oninput="convertDateToSerial()" style="font-family:Consolas,monospace;" />
+              </div>
+            </div>
+            <div class="editor-status" id="xl-date-status">46387 = 2026-12-31（Windows 1900 日期系統）</div>
+          </div>
+
+          <!-- Tool 4: Sheet / File Name Sanitizer -->
+          <div class="card">
+            <div class="card-head"><h2>🏷️ 工作表名稱 / 檔名合法清理器</h2></div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <input type="text" id="sh-clean-in" class="input" placeholder="貼上公司名或標題，例：ABC [HK] Ltd: 2026/12*Report?" oninput="sanitizeSheetNameTool()" />
+            </div>
+            <div class="form-row" style="margin-bottom:4px;">
+              <input type="text" id="sh-clean-out" class="input" readonly placeholder="清理後安全名稱（自動 ≤ 31 字元）" style="flex:1; font-family:Consolas,monospace; background:#f8fafc;" />
+              <button type="button" class="btn btn-sm btn-ghost" onclick="copyText(document.getElementById('sh-clean-out').value, '已複製安全工作表名稱！')">複製</button>
+            </div>
+            <div class="editor-status" id="sh-clean-status">自動清除 <code>: \ / ? * [ ]</code> 並截短至 Excel 31 字元上限。</div>
+          </div>
+        </div>
+
+        <div class="overview-grid" style="margin-bottom: 16px;">
+          <!-- Tool 2: Custom Number Format Generator (Full) -->
+          <div class="card">
+            <div class="card-head" style="flex-wrap:wrap; gap:6px;">
+              <h2>💲 自訂數字格式代碼（完整 32 條）</h2>
+              <input type="text" id="num-fmt-search" class="input" style="max-width:170px; padding:4px 8px; font-size:12px;" placeholder="搜尋：HK$、K、紅、日期…" oninput="renderNumFmtList()" />
+            </div>
+            <div class="editor-status" style="margin-bottom:8px;">語法順序：<code>正數 ; 負數 ; 零 ; 文字</code>（<code>#</code> 可選位 · <code>0</code> 強制補零 · <code>@</code> 文字 · <code>;;;</code> 隱藏）</div>
+            <div id="num-fmt-list" style="display:flex; flex-direction:column; gap:6px; font-size:12.5px; max-height:320px; overflow-y:auto;"></div>
+          </div>
+
+          <!-- Tool 3: List Text Converter -->
+          <div class="card">
+            <div class="card-head"><h2>📋 清單文字一鍵轉換器（Excel 欄位 → SQL / VBA）</h2></div>
+            <textarea id="list-conv-in" class="code-editor" style="min-height:95px;" placeholder="貼入一欄 Excel 編號或科目（每行一個），例：&#10;INV-001&#10;INV-002&#10;INV-001"></textarea>
+            <div class="btn-row" style="margin:8px 0;">
+              <button type="button" class="pill" onclick="convertListText('comma')">逗號分隔</button>
+              <button type="button" class="pill" onclick="convertListText('sql')">SQL IN ('A','B')</button>
+              <button type="button" class="pill" onclick="convertListText('vba')">VBA Array("A","B")</button>
+              <button type="button" class="pill" onclick="convertListText('dedup')">去重複 + 排序</button>
+            </div>
+            <div class="form-row" style="margin-bottom:0;">
+              <input type="text" id="list-conv-out" class="input" readonly placeholder="轉換結果…" style="flex:1; font-family:Consolas,monospace; background:#f8fafc;" />
+              <button type="button" class="btn btn-sm btn-primary" onclick="copyText(document.getElementById('list-conv-out').value, '已複製轉換結果！')">複製</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="card">
+            <div class="card-head"><h2>🎨 條件格式（Conditional Formatting）速成卡</h2></div>
+            <div id="cf-recipes-list" style="display:flex; flex-direction:column; gap:8px; font-size:12.5px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>⚡ 會計高頻 Excel 快捷鍵（Windows 必背 15 鍵）</h2></div>
+            <div id="excel-shortcuts-list" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:6px; font-size:12.5px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: Word Tools -->
+      <section class="tab-panel" id="tab-word-tools">
+        <input type="text" id="word-tools-search" class="input" style="max-width:340px; margin-bottom:16px;" placeholder="搜尋：日期、金額、表格、PDF…" />
+        <div class="overview-grid" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-head"><h2>🔣 功能變數代碼 (Field Codes)</h2></div>
+            <div class="editor-status word-help">貼入 Word → 選取代碼 → 撳 <code>Ctrl+F9</code> → 撳 <code>F9</code>。自己打大括號 { } 係冇效嘅。</div>
+            <div id="word-fields" class="word-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>🔍 尋找及取代公式</h2></div>
+            <div class="editor-status word-help"><code>Ctrl+H</code> → 更多 → 剔選「使用萬用字元」→ 貼上。<code>␣</code> 代表一個空格，複製時會自動變返空格。</div>
+            <div id="word-replaces" class="word-list"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head">
+            <h2>🧩 常用 VBA 函式</h2>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-word-module">開啟整個模組 (.bas)</button>
+          </div>
+          <div class="editor-status word-help">喺 Word 撳 <code>Alt+F11</code> → 插入 → 模組 → 貼上。巨集可以用 <code>Alt+F8</code> 執行；函式就由你自己嘅程式碼呼叫。執行前先儲存文件。</div>
+          <div id="word-functions" class="word-grid"></div>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head"><h2>🚀 現有 Word 工具</h2></div>
+          <div id="word-links-vba" class="tag-row" style="margin-bottom:12px;"></div>
+          <div id="word-links-py" class="tag-row"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>⚡ Word 快捷鍵 (Windows)</h2></div>
+          <div id="word-shortcuts" class="word-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB: PDF Tools -->
+      <section class="tab-panel" id="tab-pdf-tools">
+        <input type="text" id="pdf-tools-search" class="input" style="max-width:340px; margin-bottom:10px;" placeholder="搜尋：合併、密碼、浮水印、Excel…" />
+        <div class="editor-status word-help">撳「開啟 / 執行」→ 上傳 PDF → 執行。結果存去輸出夾，原檔唔會改動。掃描 PDF 冇文字，要先做 OCR 先可以轉 Excel 或比較文字。</div>
+        <div id="pdf-tools-groups"></div>
+      </section>
+
+      <!-- TAB: Settings -->
+      <section class="tab-panel" id="tab-settings">
+        <div class="card" style="max-width: 780px;">
+          <div class="card-head">
+            <h2>⚙️ 系統設定（即時生效並寫入 config.json）</h2>
+          </div>
+
+          <div class="form-group">
+            <label>📂 預設輸入資料夾 (<code>PYSTORE_DATA_IN</code>)</label>
+            <div class="form-row" style="margin-bottom:4px;">
+              <input type="text" id="set-data-in" class="input" placeholder="workspace/data_in" style="flex:1; font-family:Consolas,monospace;" />
+              <button type="button" class="btn btn-sm btn-primary" onclick="pickSettingsFolder('in')">📁 瀏覽本機</button>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="openFolder('data_in')">📂 打開</button>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="document.getElementById('set-data-in').value='workspace/data_in'">↩ 預設</button>
+            </div>
+            <div class="editor-status" id="set-in-resolved"></div>
+          </div>
+
+          <div class="form-group">
+            <label>📤 預設輸出資料夾 (<code>PYSTORE_DATA_OUT</code>)</label>
+            <div class="form-row" style="margin-bottom:4px;">
+              <input type="text" id="set-data-out" class="input" placeholder="workspace/data_out" style="flex:1; font-family:Consolas,monospace;" />
+              <button type="button" class="btn btn-sm btn-primary" onclick="pickSettingsFolder('out')">📁 瀏覽本機</button>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="openFolder('data_out')">📂 打開</button>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="document.getElementById('set-data-out').value='workspace/data_out'">↩ 預設</button>
+            </div>
+            <div class="editor-status" id="set-out-resolved"></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="form-row" style="align-items:center; gap:20px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>執行逾時上限（秒，10 - 600）</label>
+              <input type="number" id="set-timeout" class="input" min="10" max="600" style="width:140px;" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-top:18px;">
+                <input type="checkbox" id="set-auto-reload" />
+                <span>啟用自動重載 (<code>auto_reload</code>，重開 <code>start.bat</code> 後生效)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: 20px; justify-content:flex-end;">
+            <span class="run-meta" id="set-status" style="margin-right:auto;"></span>
+            <button type="button" class="btn btn-danger" onclick="clearDataOut()">🧹 清理 data_out 暫存檔</button>
+            <button type="button" class="btn btn-success" id="btn-save-settings">💾 儲存設定</button>
+          </div>
+        </div>
+
+        <div class="card" style="max-width: 780px; margin-top: 16px;">
+          <div class="card-head">
+            <h2>🔒 敏感資料匿名化（Data Masking — 安全問 AI 用）</h2>
+          </div>
+          <p class="tool-desc" style="margin-top:0;">將 `data_in/` 內 Excel/CSV 指定欄位嘅真實值轉成代號（如 `MASK_Vendor_001`），對照表只會留喺本地 `data_out/*_mapping_LOCAL_ONLY.xlsx`。</p>
+          <div class="form-row">
+            <input type="text" id="mask-filename" class="input" placeholder="輸入檔名（放於 data_in，例：ap_list.xlsx）" style="flex:1;" />
+            <input type="text" id="mask-columns" class="input" placeholder="要匿名化嘅欄位名（逗號分隔，例：Vendor, Contact）" style="flex:1;" />
+            <input type="text" id="mask-prefix" class="input" placeholder="前綴" value="MASK" style="max-width:110px;" />
+            <button type="button" class="btn btn-primary" onclick="runDataMask()">🔒 一鍵脫敏</button>
+          </div>
+          <div id="mask-result" class="new-outputs"></div>
+        </div>
+
+        <div class="card" style="max-width: 780px; margin-top: 16px;">
+          <div class="card-head">
+            <h2>💾 備份 / 還原工具庫</h2>
+          </div>
+          <p class="tool-desc" style="margin-top:0;">將 Python 工具、VBA、草稿、建議、Prompt 同收藏匯出做一個 ZIP，方便搬去另一部電腦。唔包 <code>data_in</code>、<code>data_out</code>、執行紀錄同本機設定。</p>
+          <div class="form-row" style="align-items:center;">
+            <a class="btn btn-primary" style="text-decoration:none;" href="/api/backup/export">⬇ 匯出備份 ZIP</a>
+            <input type="file" id="backup-file" class="input" accept=".zip" aria-label="選擇備份 ZIP" style="flex:1;" />
+            <button type="button" class="btn btn-ghost" onclick="restoreBackup()">↩ 還原備份</button>
+          </div>
+          <div class="editor-status" id="backup-result"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Run Store Tool -->
+  <div class="modal-backdrop hidden" id="modal-tool">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div>
+          <h2 id="mt-title">工具名稱</h2>
+          <div class="modal-sub" id="mt-path"></div>
+        </div>
+        <button class="btn-close" onclick="closeModal('modal-tool')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="mt-desc" class="tool-desc"></p>
+        <div id="mt-io-box" class="history-item" style="margin: 10px 0; flex-direction:column; align-items:flex-start; gap:4px; background:#eff6ff; border-color:#bfdbfe;"></div>
+        <details id="mt-doc-details" style="margin: 8px 0;">
+          <summary style="cursor:pointer; font-size:13px; font-weight:600; color:#1e40af;">📄 準備資料同輸出 / 範例指令（程式說明原文）</summary>
+          <pre id="mt-usage-doc" class="code-preview" style="margin-top:6px; max-height:200px; white-space:pre-wrap; background:#f8fafc; color:#1e293b; border:1px solid #cbd5e1;"></pre>
+        </details>
+        <div id="mt-pip-bar" class="tag-row" style="margin: 10px 0 14px; align-items:center;"></div>
+        <div id="mt-params" style="margin-top: 4px;"></div>
+        <div class="btn-row" style="margin: 12px 0;">
+          <button class="btn btn-success" id="mt-run-btn">▶ 執行工具</button>
+          <button class="btn btn-ghost" id="mt-doc-btn">📝 分析此腳本 (MD)</button>
+          <button class="btn btn-ghost" id="mt-edit-btn">✏️ 複製去 Workspace 編輯</button>
+          <button class="btn btn-ghost" id="mt-toggle-code-btn">👁 查看程式碼</button>
+          <button class="btn btn-danger" id="mt-delete-btn" style="margin-left:auto;">移除工具</button>
+        </div>
+        <pre class="code-preview hidden" id="mt-code"></pre>
+        <div class="console-card compact-console">
+          <div class="card-head">
+            <strong>執行結果</strong>
+            <div class="btn-row">
+              <span class="run-meta" id="mt-run-meta"></span>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="openConsolePopup('mt-console', '工具執行結果 — 完整輸出')">⤢ 彈窗放大</button>
+            </div>
+          </div>
+          <pre class="console-out" id="mt-console">撳「執行工具」開始…</pre>
+          <div id="mt-new-outputs" class="new-outputs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Promote Draft to Store -->
+  <div class="modal-backdrop hidden" id="modal-promote">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🚀 發佈草稿至 Store 工具庫</h2>
+        <button class="btn-close" onclick="closeModal('modal-promote')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="btn-row" style="margin-bottom: 10px;">
+          <button class="btn btn-sm btn-ghost" id="btn-pr-auto-fill">✨ 根據程式碼自動填寫名稱、分類與標籤</button>
+        </div>
+        <div class="form-group">
+          <label>工具名稱 *</label>
+          <input type="text" id="pr-title" class="input" placeholder="例如：每月銀行對數助手" />
+        </div>
+        <div class="form-group">
+          <label>分類</label>
+          <select id="pr-category" class="input">
+            {% for cat in categories %}
+            <option value="{{ cat.id }}">{{ cat.icon }} {{ cat.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>用途說明</label>
+          <textarea id="pr-desc" class="input textarea-sm" placeholder="簡短講下呢個腳本解決咩會計問題、輸入同輸出係咩。"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="flex:1;">
+            <label>標籤（用逗號分隔）</label>
+            <input type="text" id="pr-tags" class="input" placeholder="Excel, 對數, 月結" />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label>依賴套件</label>
+            <input type="text" id="pr-deps" class="input" placeholder="pandas, openpyxl" />
+          </div>
+        </div>
+        <div class="btn-row" style="justify-content:flex-end; margin-top: 12px;">
+          <button class="btn btn-ghost" onclick="closeModal('modal-promote')">取消</button>
+          <button class="btn btn-primary" id="btn-confirm-promote">確認發佈</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: VBA Module Detail -->
+  <div class="modal-backdrop hidden" id="modal-vba">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div>
+          <h2 id="mv-title">VBA 模組</h2>
+          <div class="modal-sub" id="mv-path"></div>
+        </div>
+        <button class="btn-close" onclick="closeModal('modal-vba')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="mv-summary" class="tool-desc"></p>
+        <div id="mv-meta-badges" class="tag-row" style="margin: 8px 0;"></div>
+        <div id="mv-io-box" class="history-item" style="margin: 10px 0; flex-direction:column; align-items:flex-start; gap:4px; background:#ecfdf5; border-color:#a7f3d0;"></div>
+        <details id="mv-const-details" class="hidden" style="margin: 8px 0;">
+          <summary style="cursor:pointer; font-size:13px; font-weight:600; color:#065f46;">⚙️ 可以改嘅設定（模組頂部 Private Const）</summary>
+          <pre id="mv-consts" class="code-preview" style="margin-top:6px; max-height:180px; white-space:pre-wrap;"></pre>
+        </details>
+        <details id="mv-doc-details" class="hidden" style="margin: 8px 0;">
+          <summary style="cursor:pointer; font-size:13px; font-weight:600; color:#1e40af;">📄 準備資料同輸出（註解原文）</summary>
+          <pre id="mv-comment-doc" class="code-preview" style="margin-top:6px; max-height:180px; white-space:pre-wrap; background:#f8fafc; color:#1e293b; border:1px solid #cbd5e1;"></pre>
+        </details>
+        <div id="mv-quality" class="tag-row" style="margin: 10px 0;"></div>
+        <div class="btn-row" style="margin: 10px 0;">
+          <button class="btn btn-sm btn-primary" id="mv-copy-btn">📋 複製 VBA 程式碼</button>
+          <a class="btn btn-sm btn-success" id="mv-download-btn" href="#" target="_blank">⬇ 下載 .bas</a>
+          <button class="btn btn-sm btn-ghost" id="mv-doc-btn">📝 查看中文說明 (.md)</button>
+          <button class="btn btn-sm btn-primary" id="mv-gen-doc-btn">⚡ 一鍵產生此 VBA .md</button>
+          <button class="btn btn-sm btn-danger" id="mv-delete-btn" style="margin-left:auto;">🗑 移除模組</button>
+        </div>
+        <pre class="code-preview" id="mv-code" style="max-height: 360px;"></pre>
+        <div class="editor-status">匯入 Excel 方法：按 <code>Alt + F11</code> → 右鍵左側 VBAProject → <code>Import File...</code> → 選擇呢個 <code>.bas</code> 檔。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Promote VBA Draft to VBA Store -->
+  <div class="modal-backdrop hidden" id="modal-vba-promote">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🚀 發佈草稿至 VBA 模組庫</h2>
+        <button class="btn-close" onclick="closeModal('modal-vba-promote')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>模組名稱 *</label>
+          <input type="text" id="vpr-title" class="input" placeholder="例如：每月 Bank Rec 核對助手" />
+        </div>
+        <div class="form-group">
+          <label>分類</label>
+          <select id="vpr-category" class="input">
+            {% for cat in vba_categories %}
+            <option value="{{ cat.id }}">{{ cat.icon }} {{ cat.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>用途說明 (@Summary)</label>
+          <textarea id="vpr-summary" class="input textarea-sm" placeholder="簡述呢個 VBA 模組嘅用途、輸入欄位同預期結果。"></textarea>
+        </div>
+        <div class="form-group">
+          <label>標籤（用逗號分隔）</label>
+          <input type="text" id="vpr-tags" class="input" placeholder="Bank Rec, 月結, 對賬" />
+        </div>
+        <div class="btn-row" style="justify-content:flex-end; margin-top: 12px;">
+          <button class="btn btn-ghost" onclick="closeModal('modal-vba-promote')">取消</button>
+          <button class="btn btn-primary" id="btn-confirm-vba-promote">確認發佈</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Markdown Doc Preview -->
+  <div class="modal-backdrop hidden" id="modal-doc">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div>
+          <h2 id="md-title">自動分析說明文件（中文 Markdown）</h2>
+          <div class="modal-sub" id="md-sub"></div>
+        </div>
+        <button class="btn-close" onclick="closeModal('modal-doc')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="btn-row" style="margin-bottom: 10px;">
+          <button class="btn btn-sm btn-primary" id="btn-copy-md">📋 複製 Markdown</button>
+          <a class="btn btn-sm btn-ghost hidden" id="btn-download-md" href="#" target="_blank">⬇ 下載 STORE_DOCS.md</a>
+        </div>
+        <textarea id="md-content" class="code-editor" style="min-height: 420px;" readonly></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Pip Package Installer -->
+  <div class="modal-backdrop hidden" id="modal-pip">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>📦 安裝 Python 套件 (pip)</h2>
+        <button class="btn-close" onclick="closeModal('modal-pip')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <input type="text" id="pip-pkg-input" class="input" placeholder="輸入套件名，例如：pypdf / pdfplumber" />
+          <button class="btn btn-primary" id="btn-pip-install">安裝</button>
+        </div>
+        <div class="tag-row" style="margin-bottom: 10px;">
+          <button class="pill" onclick="fillAndInstallPip('pypdf')">pypdf</button>
+          <button class="pill" onclick="fillAndInstallPip('pdfplumber')">pdfplumber</button>
+          <button class="pill" onclick="fillAndInstallPip('pymupdf')">pymupdf</button>
+          <button class="pill" onclick="fillAndInstallPip('matplotlib')">matplotlib</button>
+          <button class="pill" onclick="fillAndInstallPip('tabulate')">tabulate</button>
+        </div>
+        <div class="btn-row" style="margin-bottom: 10px;">
+          <button class="btn btn-sm btn-ghost" id="btn-scan-store-pip">🔍 掃描全 Store (66 工具) 缺少嘅套件</button>
+          <button class="btn btn-sm btn-success hidden" id="btn-install-all-missing-pip">📦 一鍵安裝全部缺少套件</button>
+        </div>
+        <div id="pip-scan-list" class="tag-row" style="margin-bottom: 10px;"></div>
+        <div class="editor-status" id="pip-status" style="margin-bottom: 6px;">輸入套件名稱後撳「安裝」（需要網絡連線）。</div>
+        <pre class="console-out" id="pip-console" style="max-height: 220px;">就緒…</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Batch Code Import (Markdown / .py / .bas) -->
+  <div class="modal-backdrop hidden" id="modal-batch">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div>
+          <h2>📥 批量匯入程式碼（Python + VBA）</h2>
+          <div class="modal-sub">直接貼上 Claude 嘅 Markdown 回覆，或者一次過上傳多個 .md / .txt / .py / .bas 檔</div>
+        </div>
+        <button class="btn-close" onclick="closeModal('modal-batch')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>方法一：選擇多個檔案（支援 .md / .txt / .py / .bas）</label>
+          <input type="file" id="batch-files" class="input" multiple accept=".md,.markdown,.txt,.py,.bas" />
+        </div>
+        <div class="form-group">
+          <label>方法二：直接貼上 Claude / AI 輸出嘅 Markdown 內容（會自動抽出入面所有 ```python / ```vba 區塊）</label>
+          <textarea id="batch-text" class="code-editor" style="min-height: 150px;" placeholder="例如直接將成段 Claude 回覆貼入呢度…"></textarea>
+        </div>
+        <div class="btn-row" style="margin-bottom: 12px;">
+          <button class="btn btn-primary" id="btn-batch-parse">🔍 自動解析程式碼區塊</button>
+          <button class="btn btn-ghost" id="btn-batch-clear">清空</button>
+          <span class="run-meta" id="batch-status" style="margin-left:auto;"></span>
+        </div>
+        <div id="batch-preview" style="display:flex; flex-direction:column; gap:10px; max-height: 300px; overflow-y:auto;"></div>
+        <div class="btn-row" style="justify-content:flex-end; margin-top: 12px;">
+          <button class="btn btn-ghost" onclick="closeModal('modal-batch')">關閉</button>
+          <button class="btn btn-success hidden" id="btn-batch-commit">💾 一鍵批量匯入已選項目</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Batch Export Suggestions -->
+  <div class="modal-backdrop hidden" id="modal-export-ideas">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <div>
+          <h2>📤 批量匯出建議（直接貼俾 Claude / Antigravity）</h2>
+          <div class="modal-sub">產生標準 Batch Prompt，叫 AI 寫完直接貼返入「📥 批量匯入」即可自動完成標記</div>
+        </div>
+        <button class="btn-close" onclick="closeModal('modal-export-ideas')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row" style="align-items:center;">
+          <select id="exp-kind" class="input select-sm">
+            <option value="both">Python + VBA 全部</option>
+            <option value="py">只匯出 Python</option>
+            <option value="vba">只匯出 VBA</option>
+          </select>
+          <select id="exp-status" class="input select-sm">
+            <option value="todo">只匯出未完成 (todo)</option>
+            <option value="all">全部建議（含已完成）</option>
+          </select>
+          <select id="exp-limit" class="input select-sm" style="min-width:130px;">
+            <option value="5">每類最多 5 項</option>
+            <option value="10" selected>每類最多 10 項</option>
+            <option value="20">每類最多 20 項</option>
+            <option value="0">不限數量（全部）</option>
+          </select>
+          <button class="btn btn-sm btn-primary" id="btn-exp-generate">🔄 產生內容</button>
+        </div>
+        <textarea id="exp-md-out" class="code-editor" style="min-height: 320px;" readonly placeholder="撳「產生內容」…"></textarea>
+        <div class="btn-row" style="margin-top: 10px; justify-content:flex-end;">
+          <span class="run-meta" id="exp-meta" style="margin-right:auto;"></span>
+          <button class="btn btn-sm btn-ghost" id="btn-exp-download">⬇ 下載 .md</button>
+          <button class="btn btn-sm btn-success" id="btn-exp-copy">📋 一鍵複製 Batch Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Full Console Output Popup -->
+  <div class="modal-backdrop hidden" id="modal-console-full" style="z-index: 150;">
+    <div class="modal" style="max-width: 92vw; width: 1120px; height: 88vh;">
+      <div class="modal-head">
+        <div>
+          <h2 id="mcf-title">完整執行結果</h2>
+          <div class="modal-sub" id="mcf-sub">支援自動換行切換與一鍵複製</div>
+        </div>
+        <button class="btn-close" onclick="closeModal('modal-console-full')">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm btn-primary" onclick="copyText(document.getElementById('mcf-content').textContent, '已複製完整執行輸出！')">📋 複製全部輸出</button>
+          <button type="button" class="btn btn-sm btn-ghost" onclick="toggleConsoleWrap()">⇄ 切換自動換行</button>
+        </div>
+        <pre id="mcf-content" class="console-out" style="flex:1; max-height:none; font-size:13px; line-height:1.6;"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Global Quick Search (Ctrl+K) -->
+  <div class="modal-backdrop hidden" id="modal-global-search" style="z-index: 180; align-items:flex-start; padding-top: 8vh;">
+    <div class="modal" style="max-width: 680px;">
+      <div class="modal-head" style="padding: 12px 16px;">
+        <input type="text" id="gs-input" class="input" placeholder="🔎 搜尋任何 Python 工具、VBA 模組、Excel 公式、AI Prompt…（Esc 關閉）" style="border:none; box-shadow:none; font-size:15px; padding:6px 4px;" />
+        <button class="btn-close" onclick="closeModal('modal-global-search')">✕</button>
+      </div>
+      <div class="modal-body" id="gs-results" style="max-height: 60vh; padding: 10px 14px; display:flex; flex-direction:column; gap:6px;">
+        <div class="empty-msg">輸入關鍵字即刻搜尋全部工具庫（↑↓ 選擇 · Enter 開啟）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Create Custom PY+VBA Workflow -->
+  <div class="modal-backdrop hidden" id="modal-new-workflow" style="z-index: 160;">
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <h2>⚡ 新增自訂 PY + VBA 批次流程</h2>
+        <button class="btn-close" onclick="closeModal('modal-new-workflow')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>流程名稱 *</label>
+          <input type="text" id="wf-new-title" class="input" placeholder="例如：每月公司 A 結帳流程" />
+        </div>
+        <div class="form-group">
+          <label>簡短說明</label>
+          <input type="text" id="wf-new-desc" class="input" placeholder="例如：清理 → 對數 → 排版 → VBA 列印" />
+        </div>
+        <div class="form-group">
+          <label>加入步驟（可混合 Python + VBA）</label>
+          <div class="form-row">
+            <select id="wf-pick-kind" class="input select-sm" style="min-width:110px;" onchange="refreshWorkflowToolPicker()">
+              <option value="py">🐍 Python</option>
+              <option value="vba">🧩 VBA</option>
+            </select>
+            <select id="wf-pick-tool" class="input" style="flex:1;"></select>
+            <button type="button" class="btn btn-sm btn-primary" onclick="addStepToNewWorkflow()">+ 加入</button>
+          </div>
+        </div>
+        <div id="wf-new-steps" style="display:flex; flex-direction:column; gap:6px; margin-bottom:14px;"></div>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('modal-new-workflow')">取消</button>
+          <button type="button" class="btn btn-success" onclick="saveNewWorkflow()">💾 儲存流程</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

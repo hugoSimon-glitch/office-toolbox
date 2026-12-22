@@ -1,0 +1,52 @@
+# Accounting data and tool outputs - never commit
+/workspace/data_in/
+/workspace/data_out/
+/workspace/backups/
+/workspace/run_history.json
+/workspace/param_presets.json
+/Output_PDFs/
+*.xlsx
+*.xlsm
+*.xls
+*.xlsb
+*.csv
+*.tsv
+*.parquet
+*.pdf
+*.doc
+*.docx
+*.msg
+*.eml
+*.pst
+*.ost
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+*.7z
+*.rar
+~$*
+*.tmp
+*.bak
+
+# This PC only
+/config.json
+.env
+.env.*
+*.pem
+*.key
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Not for the repo
+/.claude/
+/vba_store/index.html

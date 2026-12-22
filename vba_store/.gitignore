@@ -1,0 +1,41 @@
+# === 安全保護：擋住所有會計 / 客戶敏感檔案 ===
+*.xlsx
+*.xlsm
+*.xls
+*.xlsb
+*.csv
+*.tsv
+*.pdf
+*.msg
+*.eml
+*.pst
+*.ost
+*.zip
+*.7z
+*.rar
+
+# Office 暫存檔
+~$*
+*.tmp
+*.bak
+
+# 本機環境 / 密碼 / 金鑰
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+
+# Python 暫存 / 虛擬環境
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS / Editor 雜檔
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/

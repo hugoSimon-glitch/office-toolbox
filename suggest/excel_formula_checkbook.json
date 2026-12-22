@@ -1,0 +1,1478 @@
+[
+  {
+    "category": "Logical",
+    "name": "IF",
+    "zh_name": "條件判斷",
+    "syntax": "=IF(logical_test, value_if_true, value_if_false)",
+    "zh_desc": "如果條件成立回傳第一個值，否則回傳第二個值。",
+    "en_desc": "Returns one value if a condition is TRUE and another if FALSE.",
+    "example": "=IF(C2>0,\"正數\",\"非正數\")"
+  },
+  {
+    "category": "Logical",
+    "name": "IFS",
+    "zh_name": "多條件判斷",
+    "syntax": "=IFS(test1, val1, test2, val2, ...)",
+    "zh_desc": "依次檢查多個條件，回傳第一個成立嘅結果（替代多層 IF）。",
+    "en_desc": "Checks multiple conditions in order and returns the first TRUE result (Excel 2019+/365).",
+    "example": "=IFS(C2<=0,\"Current\",C2<=30,\"1-30\",TRUE,\"30+\")"
+  },
+  {
+    "category": "Logical",
+    "name": "SWITCH",
+    "zh_name": "多選項對照",
+    "syntax": "=SWITCH(expr, val1, res1, ..., [default])",
+    "zh_desc": "將單一表達式與固定值清單比對並回傳對應結果。",
+    "en_desc": "Matches an expression against a list of values and returns the matching result.",
+    "example": "=SWITCH(A2,\"HKD\",1,\"USD\",7.78,0)"
+  },
+  {
+    "category": "Logical",
+    "name": "AND",
+    "zh_name": "同時成立",
+    "syntax": "=AND(logical1, [logical2], ...)",
+    "zh_desc": "全部條件都成立先回傳 TRUE。",
+    "en_desc": "Returns TRUE only if all arguments evaluate to TRUE.",
+    "example": "=AND(A2>0,B2=\"Paid\")"
+  },
+  {
+    "category": "Logical",
+    "name": "OR",
+    "zh_name": "其中一項成立",
+    "syntax": "=OR(logical1, [logical2], ...)",
+    "zh_desc": "只要任何一個條件成立就回傳 TRUE。",
+    "en_desc": "Returns TRUE if any argument evaluates to TRUE.",
+    "example": "=OR(A2=\"\",B2=\"\")"
+  },
+  {
+    "category": "Logical",
+    "name": "NOT",
+    "zh_name": "邏輯反轉",
+    "syntax": "=NOT(logical)",
+    "zh_desc": "將 TRUE 變 FALSE，FALSE 變 TRUE。",
+    "en_desc": "Reverses the logical value of its argument.",
+    "example": "=NOT(ISBLANK(A2))"
+  },
+  {
+    "category": "Logical",
+    "name": "XOR",
+    "zh_name": "互斥或",
+    "syntax": "=XOR(logical1, [logical2], ...)",
+    "zh_desc": "奇數個條件成立時回傳 TRUE。",
+    "en_desc": "Returns TRUE when an odd number of arguments are TRUE.",
+    "example": "=XOR(A2=\"Y\",B2=\"Y\")"
+  },
+  {
+    "category": "Logical",
+    "name": "IFERROR",
+    "zh_name": "錯誤攔截",
+    "syntax": "=IFERROR(value, value_if_error)",
+    "zh_desc": "公式出任何錯誤時回傳預設值。",
+    "en_desc": "Returns a custom value if a formula evaluates to any error.",
+    "example": "=IFERROR(A2/B2,0)"
+  },
+  {
+    "category": "Logical",
+    "name": "IFNA",
+    "zh_name": "只攔截 #N/A",
+    "syntax": "=IFNA(value, value_if_na)",
+    "zh_desc": "只攔截 #N/A，保留 #REF!/#DIV/0! 等真正錯誤方便查錯。",
+    "en_desc": "Returns a custom value only for #N/A errors, keeping other errors visible.",
+    "example": "=IFNA(VLOOKUP(A2,B:C,2,FALSE),\"Missing\")"
+  },
+  {
+    "category": "Logical",
+    "name": "ISBLANK",
+    "zh_name": "是否空白",
+    "syntax": "=ISBLANK(value)",
+    "zh_desc": "檢查儲存格係咪完全空白。",
+    "en_desc": "Returns TRUE if the referenced cell is truly empty.",
+    "example": "=ISBLANK(A2)"
+  },
+  {
+    "category": "Logical",
+    "name": "ISNUMBER",
+    "zh_name": "是否數字",
+    "syntax": "=ISNUMBER(value)",
+    "zh_desc": "檢查係咪真正數值（常用嚟搵文字數字 bug）。",
+    "en_desc": "Returns TRUE if the value is a numeric value.",
+    "example": "=ISNUMBER(C2)"
+  },
+  {
+    "category": "Logical",
+    "name": "ISTEXT",
+    "zh_name": "是否文字",
+    "syntax": "=ISTEXT(value)",
+    "zh_desc": "檢查值係咪文字型態。",
+    "en_desc": "Returns TRUE if the value is text.",
+    "example": "=ISTEXT(A2)"
+  },
+  {
+    "category": "Logical",
+    "name": "ISERROR",
+    "zh_name": "是否任何錯誤",
+    "syntax": "=ISERROR(value)",
+    "zh_desc": "檢查公式結果係咪任何錯誤值。",
+    "en_desc": "Returns TRUE if the value is any error value.",
+    "example": "=ISERROR(A2)"
+  },
+  {
+    "category": "Logical",
+    "name": "LET",
+    "zh_name": "定義區域變數",
+    "syntax": "=LET(name, val, ..., calc)",
+    "zh_desc": "喺公式內幫計算步驟命名，提升可讀性同運算速度 (365)。",
+    "en_desc": "Assigns names to intermediate calculations inside a formula (Excel 365).",
+    "example": "=LET(r,A2-B2,IF(ABS(r)<0.01,\"OK\",r))"
+  },
+  {
+    "category": "Logical",
+    "name": "LAMBDA",
+    "zh_name": "自訂免 VBA 函數",
+    "syntax": "=LAMBDA(param, ..., calc)",
+    "zh_desc": "建立可重複使用嘅自訂函數（可存於 Name Manager）。",
+    "en_desc": "Creates reusable custom functions without VBA (Excel 365).",
+    "example": "=LAMBDA(x,ROUND(x*0.05,2))(30000)"
+  },
+  {
+    "category": "Lookup",
+    "name": "XLOOKUP",
+    "zh_name": "新版萬能查詢",
+    "syntax": "=XLOOKUP(lookup, lookup_arr, return_arr, [if_not_found], [match_mode], [search_mode])",
+    "zh_desc": "取代 VLOOKUP/HLOOKUP，支援向左查同自訂搵唔到嘅回傳值。",
+    "en_desc": "Modern replacement for VLOOKUP/HLOOKUP; supports left lookup and default not-found value.",
+    "example": "=XLOOKUP(A2,GL!A:A,GL!D:D,0)"
+  },
+  {
+    "category": "Lookup",
+    "name": "VLOOKUP",
+    "zh_name": "垂直查詢",
+    "syntax": "=VLOOKUP(lookup, table, col_idx, [range_lookup])",
+    "zh_desc": "喺最左欄搵值，回傳指定第 N 欄（記得加 FALSE 精確配對）。",
+    "en_desc": "Looks up a value in the leftmost column and returns a value in the same row.",
+    "example": "=VLOOKUP(A2,$F$2:$I$100,4,FALSE)"
+  },
+  {
+    "category": "Lookup",
+    "name": "HLOOKUP",
+    "zh_name": "水平查詢",
+    "syntax": "=HLOOKUP(lookup, table, row_idx, [range_lookup])",
+    "zh_desc": "喺最頂列搵值，回傳指定第 N 行。",
+    "en_desc": "Looks up a value in the top row and returns a value from a specified row.",
+    "example": "=HLOOKUP(\"Dec\",$A$1:$M$5,3,FALSE)"
+  },
+  {
+    "category": "Lookup",
+    "name": "INDEX",
+    "zh_name": "座標取值",
+    "syntax": "=INDEX(array, row_num, [col_num])",
+    "zh_desc": "按行號/列號回傳範圍內指定值，通常配 MATCH 用。",
+    "en_desc": "Returns the value at a given row and column position in a range.",
+    "example": "=INDEX($D$2:$D$100,MATCH(A2,$A$2:$A$100,0))"
+  },
+  {
+    "category": "Lookup",
+    "name": "MATCH",
+    "zh_name": "搵相對位置",
+    "syntax": "=MATCH(lookup, array, [match_type])",
+    "zh_desc": "搵出目標喺範圍排第幾（0=精確配對）。",
+    "en_desc": "Returns the relative position of a matching item in a range (0 = exact).",
+    "example": "=MATCH(A2,$F$2:$F$100,0)"
+  },
+  {
+    "category": "Lookup",
+    "name": "XMATCH",
+    "zh_name": "新版搵位置",
+    "syntax": "=XMATCH(lookup, array, [match_mode], [search_mode])",
+    "zh_desc": "MATCH 升級版，支援由尾向前搵同萬用字元。",
+    "en_desc": "Upgraded MATCH supporting reverse search and wildcard modes (Excel 365).",
+    "example": "=XMATCH(A2,F:F,0,-1)"
+  },
+  {
+    "category": "Lookup",
+    "name": "OFFSET",
+    "zh_name": "動態偏移範圍",
+    "syntax": "=OFFSET(ref, rows, cols, [height], [width])",
+    "zh_desc": "按位移傳回範圍（易失性函數，大表慎用）。",
+    "en_desc": "Returns a range shifted by rows/columns. Volatile—avoid heavy use on large sheets.",
+    "example": "=SUM(OFFSET(A1,1,0,12,1))"
+  },
+  {
+    "category": "Lookup",
+    "name": "INDIRECT",
+    "zh_name": "文字轉參照",
+    "syntax": "=INDIRECT(ref_text, [a1])",
+    "zh_desc": "將文字（如工作表名）轉成真實參照（易失性函數）。",
+    "en_desc": "Turns a text string into a live cell reference. Volatile—slows large workbooks.",
+    "example": "=INDIRECT(\"'\"&A1&\"'!D2\")"
+  },
+  {
+    "category": "Lookup",
+    "name": "CHOOSE",
+    "zh_name": "按序號揀值",
+    "syntax": "=CHOOSE(index_num, val1, val2, ...)",
+    "zh_desc": "按 1,2,3... 揀選對應數值或範圍。",
+    "en_desc": "Selects a value from a list based on a numeric index.",
+    "example": "=CHOOSE(B1,\"Q1\",\"Q2\",\"Q3\",\"Q4\")"
+  },
+  {
+    "category": "Lookup",
+    "name": "ROW",
+    "zh_name": "取得行號",
+    "syntax": "=ROW([reference])",
+    "zh_desc": "回傳儲存格嘅行號（常用於自動序號）。",
+    "en_desc": "Returns the row number of a reference.",
+    "example": "=ROW()-1"
+  },
+  {
+    "category": "Lookup",
+    "name": "COLUMN",
+    "zh_name": "取得欄號",
+    "syntax": "=COLUMN([reference])",
+    "zh_desc": "回傳儲存格嘅欄號。",
+    "en_desc": "Returns the column number of a reference.",
+    "example": "=COLUMN(D1)"
+  },
+  {
+    "category": "Lookup",
+    "name": "ROWS",
+    "zh_name": "計算總行數",
+    "syntax": "=ROWS(array)",
+    "zh_desc": "計算範圍入面有幾多行。",
+    "en_desc": "Returns the number of rows in a range.",
+    "example": "=ROWS(A2:A100)"
+  },
+  {
+    "category": "Lookup",
+    "name": "COLUMNS",
+    "zh_name": "計算總欄數",
+    "syntax": "=COLUMNS(array)",
+    "zh_desc": "計算範圍入面有幾多欄。",
+    "en_desc": "Returns the number of columns in a range.",
+    "example": "=COLUMNS(A1:M1)"
+  },
+  {
+    "category": "Lookup",
+    "name": "ADDRESS",
+    "zh_name": "組合成地址文字",
+    "syntax": "=ADDRESS(row, col, [abs_num])",
+    "zh_desc": "用行號列號砌出如 $D$10 嘅地址文字。",
+    "en_desc": "Creates a cell address string from row and column numbers.",
+    "example": "=ADDRESS(2,4,1)"
+  },
+  {
+    "category": "Lookup",
+    "name": "HYPERLINK",
+    "zh_name": "建立超連結",
+    "syntax": "=HYPERLINK(link_location, [friendly_name])",
+    "zh_desc": "動態產生可點擊跳轉去網址或工作表嘅連結。",
+    "en_desc": "Creates a clickable shortcut to a URL, file, or worksheet cell.",
+    "example": "=HYPERLINK(\"#GL!A1\",\"跳去 GL\")"
+  },
+  {
+    "category": "Math",
+    "name": "SUM",
+    "zh_name": "加總",
+    "syntax": "=SUM(number1, [number2], ...)",
+    "zh_desc": "將所有指定數值或範圍相加。",
+    "en_desc": "Adds all numbers in the specified cells or ranges.",
+    "example": "=SUM(D2:D100)"
+  },
+  {
+    "category": "Math",
+    "name": "SUMIF",
+    "zh_name": "單條件加總",
+    "syntax": "=SUMIF(range, criteria, [sum_range])",
+    "zh_desc": "按單一條件加總對應欄位數值。",
+    "en_desc": "Sums values in a range that meet a single condition.",
+    "example": "=SUMIF(B2:B100,\"Rent\",D2:D100)"
+  },
+  {
+    "category": "Math",
+    "name": "SUMIFS",
+    "zh_name": "多條件加總",
+    "syntax": "=SUMIFS(sum_range, crit_rng1, crit1, ...)",
+    "zh_desc": "按多個條件加總，月結 GL 匯總最常用。",
+    "en_desc": "Sums values that meet multiple criteria (core month-end function).",
+    "example": "=SUMIFS(D:D,A:A,\">=2026-12-01\",B:B,\"Rent\")"
+  },
+  {
+    "category": "Math",
+    "name": "SUMPRODUCT",
+    "zh_name": "乘積加總",
+    "syntax": "=SUMPRODUCT(array1, [array2], ...)",
+    "zh_desc": "將多欄逐行相乘後加總，適合加權平均或多條件核對。",
+    "en_desc": "Multiplies corresponding elements in arrays and returns the sum of products.",
+    "example": "=SUMPRODUCT(B2:B50,C2:C50)"
+  },
+  {
+    "category": "Math",
+    "name": "SUBTOTAL",
+    "zh_name": "篩選可見列小計",
+    "syntax": "=SUBTOTAL(function_num, ref1, ...)",
+    "zh_desc": "9=SUM、109=忽略手動隱藏列；只計 AutoFilter 篩選後結果。",
+    "en_desc": "Aggregates visible rows (9=SUM, 109=ignores manually hidden rows).",
+    "example": "=SUBTOTAL(9,D2:D5000)"
+  },
+  {
+    "category": "Math",
+    "name": "AGGREGATE",
+    "zh_name": "忽略錯誤進階彙總",
+    "syntax": "=AGGREGATE(function_num, options, ref)",
+    "zh_desc": "類似 SUBTOTAL，option=6 可同時忽略錯誤值 #N/A/#DIV/0!。",
+    "en_desc": "Like SUBTOTAL but can ignore errors and hidden rows (option 6 ignores errors).",
+    "example": "=AGGREGATE(9,6,D2:D5000)"
+  },
+  {
+    "category": "Math",
+    "name": "COUNT",
+    "zh_name": "計數（只計數字）",
+    "syntax": "=COUNT(value1, ...)",
+    "zh_desc": "只計算包含數字或日期嘅格數。",
+    "en_desc": "Counts cells containing numeric values or dates.",
+    "example": "=COUNT(D2:D100)"
+  },
+  {
+    "category": "Math",
+    "name": "COUNTA",
+    "zh_name": "計數（非空白）",
+    "syntax": "=COUNTA(value1, ...)",
+    "zh_desc": "計算所有非空白儲存格數（包括文字）。",
+    "en_desc": "Counts all non-empty cells (text, numbers, formulas).",
+    "example": "=COUNTA(A2:A100)"
+  },
+  {
+    "category": "Math",
+    "name": "COUNTBLANK",
+    "zh_name": "計算空白格數",
+    "syntax": "=COUNTBLANK(range)",
+    "zh_desc": "統計範圍內空白儲存格數目（檢查漏填好用）。",
+    "en_desc": "Counts empty cells in a range (useful for completeness checks).",
+    "example": "=COUNTBLANK(B2:B100)"
+  },
+  {
+    "category": "Math",
+    "name": "COUNTIF",
+    "zh_name": "單條件計數",
+    "syntax": "=COUNTIF(range, criteria)",
+    "zh_desc": "計算符合單一條件嘅筆數（查重複發票必備）。",
+    "en_desc": "Counts cells matching a single condition (great for duplicate checks).",
+    "example": "=COUNTIF($B$2:$B$1000,B2)"
+  },
+  {
+    "category": "Math",
+    "name": "COUNTIFS",
+    "zh_name": "多條件計數",
+    "syntax": "=COUNTIFS(crit_rng1, crit1, ...)",
+    "zh_desc": "計算同時符合多個條件嘅筆數。",
+    "en_desc": "Counts cells matching multiple criteria.",
+    "example": "=COUNTIFS(A:A,\"ABC\",D:D,\">1000\")"
+  },
+  {
+    "category": "Math",
+    "name": "AVERAGE",
+    "zh_name": "平均值",
+    "syntax": "=AVERAGE(number1, ...)",
+    "zh_desc": "計算數值嘅算術平均數。",
+    "en_desc": "Returns the arithmetic mean of its arguments.",
+    "example": "=AVERAGE(D2:D100)"
+  },
+  {
+    "category": "Math",
+    "name": "AVERAGEIF",
+    "zh_name": "條件平均",
+    "syntax": "=AVERAGEIF(range, criteria, [avg_range])",
+    "zh_desc": "只對符合條件嘅項目計平均。",
+    "en_desc": "Returns the average of cells meeting a single condition.",
+    "example": "=AVERAGEIF(B2:B100,\"Sales\",D2:D100)"
+  },
+  {
+    "category": "Math",
+    "name": "AVERAGEIFS",
+    "zh_name": "多條件平均",
+    "syntax": "=AVERAGEIFS(avg_range, crit_rng1, crit1, ...)",
+    "zh_desc": "按多個條件計算平均值。",
+    "en_desc": "Returns the average of cells meeting multiple conditions.",
+    "example": "=AVERAGEIFS(D:D,A:A,\"HK\",B:B,\"2026\")"
+  },
+  {
+    "category": "Math",
+    "name": "MAX",
+    "zh_name": "最大值",
+    "syntax": "=MAX(number1, ...)",
+    "zh_desc": "找出範圍內最大數值。",
+    "en_desc": "Returns the largest numeric value in a set.",
+    "example": "=MAX(D2:D100)"
+  },
+  {
+    "category": "Math",
+    "name": "MAXIFS",
+    "zh_name": "條件最大值",
+    "syntax": "=MAXIFS(max_range, crit_rng1, crit1, ...)",
+    "zh_desc": "找出符合條件嘅最大數值（如某客戶最後交易日）。",
+    "en_desc": "Returns the maximum value among cells meeting criteria.",
+    "example": "=MAXIFS(A:A,B:B,\"ABC Ltd\")"
+  },
+  {
+    "category": "Math",
+    "name": "MIN",
+    "zh_name": "最小值",
+    "syntax": "=MIN(number1, ...)",
+    "zh_desc": "找出範圍內最小數值。",
+    "en_desc": "Returns the smallest numeric value in a set.",
+    "example": "=MIN(D2:D100)"
+  },
+  {
+    "category": "Math",
+    "name": "MINIFS",
+    "zh_name": "條件最小值",
+    "syntax": "=MINIFS(min_range, crit_rng1, crit1, ...)",
+    "zh_desc": "找出符合條件嘅最小數值。",
+    "en_desc": "Returns the minimum value among cells meeting criteria.",
+    "example": "=MINIFS(A:A,B:B,\"ABC Ltd\")"
+  },
+  {
+    "category": "Math",
+    "name": "MEDIAN",
+    "zh_name": "中位數",
+    "syntax": "=MEDIAN(number1, ...)",
+    "zh_desc": "回傳數值中位數，唔易被極端異常值拉偏。",
+    "en_desc": "Returns the median (middle value), less sensitive to outliers.",
+    "example": "=MEDIAN(D2:D100)"
+  },
+  {
+    "category": "Math",
+    "name": "LARGE",
+    "zh_name": "第 K 大值",
+    "syntax": "=LARGE(array, k)",
+    "zh_desc": "搵出範圍內第 K 大嘅數值（如 Top 5 開支）。",
+    "en_desc": "Returns the k-th largest value in a data set.",
+    "example": "=LARGE(D2:D100,1)"
+  },
+  {
+    "category": "Math",
+    "name": "SMALL",
+    "zh_name": "第 K 小值",
+    "syntax": "=SMALL(array, k)",
+    "zh_desc": "搵出範圍內第 K 細嘅數值。",
+    "en_desc": "Returns the k-th smallest value in a data set.",
+    "example": "=SMALL(D2:D100,1)"
+  },
+  {
+    "category": "Math",
+    "name": "RANK.EQ",
+    "zh_name": "排名",
+    "syntax": "=RANK.EQ(number, ref, [order])",
+    "zh_desc": "計算數字喺清單入面排第幾（0=由大到小）。",
+    "en_desc": "Returns the rank of a number in a list (0 = descending).",
+    "example": "=RANK.EQ(D2,$D$2:$D$100,0)"
+  },
+  {
+    "category": "Math",
+    "name": "ROUND",
+    "zh_name": "四捨五入",
+    "syntax": "=ROUND(number, num_digits)",
+    "zh_desc": "財務必備：消除 0.0000001 浮點數誤差。",
+    "en_desc": "Rounds a number to a specified number of digits (essential for TB checks).",
+    "example": "=ROUND(C2-D2,2)"
+  },
+  {
+    "category": "Math",
+    "name": "ROUNDUP",
+    "zh_name": "無條件進位",
+    "syntax": "=ROUNDUP(number, num_digits)",
+    "zh_desc": "遠離 0 向上進位。",
+    "en_desc": "Rounds a number up, away from zero.",
+    "example": "=ROUNDUP(A2,2)"
+  },
+  {
+    "category": "Math",
+    "name": "ROUNDDOWN",
+    "zh_name": "無條件捨去",
+    "syntax": "=ROUNDDOWN(number, num_digits)",
+    "zh_desc": "趨向 0 向下捨去。",
+    "en_desc": "Rounds a number down, toward zero.",
+    "example": "=ROUNDDOWN(A2,2)"
+  },
+  {
+    "category": "Math",
+    "name": "MROUND",
+    "zh_name": "倍數四捨五入",
+    "syntax": "=MROUND(number, multiple)",
+    "zh_desc": "四捨五入至指定倍數（如最近 $0.50 或 $10）。",
+    "en_desc": "Rounds a number to the nearest specified multiple.",
+    "example": "=MROUND(A2,10)"
+  },
+  {
+    "category": "Math",
+    "name": "INT",
+    "zh_name": "向下取整數",
+    "syntax": "=INT(number)",
+    "zh_desc": "取小於或等於該數字嘅最大整數。",
+    "en_desc": "Rounds a number down to the nearest integer.",
+    "example": "=INT(A2)"
+  },
+  {
+    "category": "Math",
+    "name": "TRUNC",
+    "zh_name": "截斷小數",
+    "syntax": "=TRUNC(number, [num_digits])",
+    "zh_desc": "直接截走小數位（唔會四捨五入）。",
+    "en_desc": "Truncates a number to a specified number of digits without rounding.",
+    "example": "=TRUNC(A2,2)"
+  },
+  {
+    "category": "Math",
+    "name": "MOD",
+    "zh_name": "求餘數",
+    "syntax": "=MOD(number, divisor)",
+    "zh_desc": "計算除法餘數（常用於間行填色 MOD(ROW(),2)=0）。",
+    "en_desc": "Returns the remainder after division.",
+    "example": "=MOD(ROW(),2)=0"
+  },
+  {
+    "category": "Math",
+    "name": "ABS",
+    "zh_name": "絕對值",
+    "syntax": "=ABS(number)",
+    "zh_desc": "將負數變正數（比較差異大小、YoY 基期必備）。",
+    "en_desc": "Returns the absolute (non-negative) value of a number.",
+    "example": "=ABS(C2-D2)"
+  },
+  {
+    "category": "Math",
+    "name": "RAND",
+    "zh_name": "隨機小數",
+    "syntax": "=RAND()",
+    "zh_desc": "產生 0 至 1 之間嘅隨機數（易失性，抽樣後記住貼值）。",
+    "en_desc": "Returns a random number between 0 and 1 (volatile—paste values after sampling).",
+    "example": "=RAND()"
+  },
+  {
+    "category": "Math",
+    "name": "RANDBETWEEN",
+    "zh_name": "隨機整數",
+    "syntax": "=RANDBETWEEN(bottom, top)",
+    "zh_desc": "產生指定上下限間嘅隨機整數。",
+    "en_desc": "Returns a random integer between two specified bounds.",
+    "example": "=RANDBETWEEN(1,100)"
+  },
+  {
+    "category": "Financial",
+    "name": "PMT",
+    "zh_name": "每期定額還款",
+    "syntax": "=PMT(rate, nper, pv, [fv], [type])",
+    "zh_desc": "計算貸款/IFRS 16 租賃每期還款總額（本金+利息）。",
+    "en_desc": "Calculates periodic payment for a loan or lease based on constant payments and rate.",
+    "example": "=-PMT(5%/12,60,500000)"
+  },
+  {
+    "category": "Financial",
+    "name": "PPMT",
+    "zh_name": "每期償還本金",
+    "syntax": "=PPMT(rate, per, nper, pv)",
+    "zh_desc": "計算第 per 期供款當中佔幾多係本金。",
+    "en_desc": "Returns the principal portion of a payment for a given period.",
+    "example": "=-PPMT(5%/12,1,60,500000)"
+  },
+  {
+    "category": "Financial",
+    "name": "IPMT",
+    "zh_name": "每期利息支出",
+    "syntax": "=IPMT(rate, per, nper, pv)",
+    "zh_desc": "計算第 per 期供款當中佔幾多係利息。",
+    "en_desc": "Returns the interest portion of a payment for a given period.",
+    "example": "=-IPMT(5%/12,1,60,500000)"
+  },
+  {
+    "category": "Financial",
+    "name": "PV",
+    "zh_name": "現值 (Present Value)",
+    "syntax": "=PV(rate, nper, pmt, [fv], [type])",
+    "zh_desc": "將未來現金流折現回今日價值（IFRS 16 租賃負債初始確認）。",
+    "en_desc": "Calculates the present value of a series of future payments.",
+    "example": "=-PV(5%/12,36,20000)"
+  },
+  {
+    "category": "Financial",
+    "name": "FV",
+    "zh_name": "終值 (Future Value)",
+    "syntax": "=FV(rate, nper, pmt, [pv], [type])",
+    "zh_desc": "計算複利投資或定存到期總金額。",
+    "en_desc": "Calculates the future value of an investment based on constant rate.",
+    "example": "=-FV(4%/12,12,10000)"
+  },
+  {
+    "category": "Financial",
+    "name": "NPV",
+    "zh_name": "淨現值",
+    "syntax": "=NPV(rate, value1, [value2], ...)",
+    "zh_desc": "按折現率計算第 1 期起未來現金流現值（記住期初投入加喺外面）。",
+    "en_desc": "Net present value of future cash flows (add period 0 outflow outside NPV).",
+    "example": "=B1+NPV(8%,C2:C6)"
+  },
+  {
+    "category": "Financial",
+    "name": "XNPV",
+    "zh_name": "不規則日期淨現值",
+    "syntax": "=XNPV(rate, values, dates)",
+    "zh_desc": "按實際日期距離精準計算淨現值。",
+    "en_desc": "Calculates NPV for a schedule of irregular cash flow dates.",
+    "example": "=XNPV(8%,B2:B6,A2:A6)"
+  },
+  {
+    "category": "Financial",
+    "name": "IRR",
+    "zh_name": "內部報酬率",
+    "syntax": "=IRR(values, [guess])",
+    "zh_desc": "計算定期現金流嘅內部投資回報率。",
+    "en_desc": "Calculates the internal rate of return for periodic cash flows.",
+    "example": "=IRR(B1:B6)"
+  },
+  {
+    "category": "Financial",
+    "name": "XIRR",
+    "zh_name": "不規則日期 IRR",
+    "syntax": "=XIRR(values, dates, [guess])",
+    "zh_desc": "按實際日期精準計出年化回報率。",
+    "en_desc": "Calculates annualized IRR for irregular cash flow dates.",
+    "example": "=XIRR(B2:B6,A2:A6)"
+  },
+  {
+    "category": "Financial",
+    "name": "RATE",
+    "zh_name": "反推利率",
+    "syntax": "=RATE(nper, pmt, pv)",
+    "zh_desc": "由期數、每期供款同本金反推實際利率。",
+    "en_desc": "Calculates the interest rate per period of an annuity.",
+    "example": "=RATE(60,-9436,500000)*12"
+  },
+  {
+    "category": "Financial",
+    "name": "NPER",
+    "zh_name": "反推期數",
+    "syntax": "=NPER(rate, pmt, pv)",
+    "zh_desc": "計算還清貸款所需總期數。",
+    "en_desc": "Returns the number of periods required to pay off a loan.",
+    "example": "=NPER(5%/12,-10000,500000)"
+  },
+  {
+    "category": "Financial",
+    "name": "SLN",
+    "zh_name": "直線法折舊",
+    "syntax": "=SLN(cost, salvage, life)",
+    "zh_desc": "計算固定資產每期直線折舊額。",
+    "en_desc": "Returns straight-line depreciation for one period.",
+    "example": "=SLN(12000,2000,5)"
+  },
+  {
+    "category": "Financial",
+    "name": "DDB",
+    "zh_name": "雙倍餘額遞減折舊",
+    "syntax": "=DDB(cost, salvage, life, period, [factor])",
+    "zh_desc": "計算加速折舊（Double-Declining Balance）。",
+    "en_desc": "Returns depreciation using the double-declining balance method.",
+    "example": "=DDB(12000,2000,5,1)"
+  },
+  {
+    "category": "Financial",
+    "name": "DB",
+    "zh_name": "餘額遞減折舊",
+    "syntax": "=DB(cost, salvage, life, period, [month])",
+    "zh_desc": "按固定餘額遞減法計算每期折舊。",
+    "en_desc": "Returns depreciation using the fixed-declining balance method.",
+    "example": "=DB(12000,2000,5,1)"
+  },
+  {
+    "category": "Date",
+    "name": "TODAY",
+    "zh_name": "今日日期",
+    "syntax": "=TODAY()",
+    "zh_desc": "回傳當日日期（不含時間，易失性）。",
+    "en_desc": "Returns the current date (volatile, updates daily).",
+    "example": "=TODAY()"
+  },
+  {
+    "category": "Date",
+    "name": "NOW",
+    "zh_name": "現時日期時間",
+    "syntax": "=NOW()",
+    "zh_desc": "回傳當日日期連時間戳記。",
+    "en_desc": "Returns the current date and time (volatile).",
+    "example": "=NOW()"
+  },
+  {
+    "category": "Date",
+    "name": "DATE",
+    "zh_name": "組成日期",
+    "syntax": "=DATE(year, month, day)",
+    "zh_desc": "用年、月、日數字組成真正 Excel 日期（避開地區設定錯亂）。",
+    "en_desc": "Builds a true Excel date from year, month, and day numbers.",
+    "example": "=DATE(2026,12,31)"
+  },
+  {
+    "category": "Date",
+    "name": "YEAR",
+    "zh_name": "抽取年份",
+    "syntax": "=YEAR(serial_number)",
+    "zh_desc": "由日期抽取四位數年份。",
+    "en_desc": "Extracts the year from a date.",
+    "example": "=YEAR(A2)"
+  },
+  {
+    "category": "Date",
+    "name": "MONTH",
+    "zh_name": "抽取月份",
+    "syntax": "=MONTH(serial_number)",
+    "zh_desc": "由日期抽取 1-12 月份。",
+    "en_desc": "Extracts the month (1-12) from a date.",
+    "example": "=MONTH(A2)"
+  },
+  {
+    "category": "Date",
+    "name": "DAY",
+    "zh_name": "抽取日",
+    "syntax": "=DAY(serial_number)",
+    "zh_desc": "由日期抽取 1-31 日號。",
+    "en_desc": "Extracts the day of the month (1-31) from a date.",
+    "example": "=DAY(A2)"
+  },
+  {
+    "category": "Date",
+    "name": "WEEKDAY",
+    "zh_name": "星期幾",
+    "syntax": "=WEEKDAY(serial_number, [return_type])",
+    "zh_desc": "return_type=2 時：1=星期一 ... 6=六、7=日（Audit 抽查週末用）。",
+    "en_desc": "Returns day of week (type 2: Mon=1 ... Sat=6, Sun=7).",
+    "example": "=WEEKDAY(A2,2)>5"
+  },
+  {
+    "category": "Date",
+    "name": "WEEKNUM",
+    "zh_name": "第幾週",
+    "syntax": "=WEEKNUM(serial_number, [return_type])",
+    "zh_desc": "計算日期係全年嘅第幾週。",
+    "en_desc": "Returns the week number of the year for a given date.",
+    "example": "=WEEKNUM(A2,2)"
+  },
+  {
+    "category": "Date",
+    "name": "EOMONTH",
+    "zh_name": "月底日期",
+    "syntax": "=EOMONTH(start_date, months)",
+    "zh_desc": "0=本月月底，-1=上月月底，1=下月月底（月結超常用）。",
+    "en_desc": "Returns the last day of the month offset by N months.",
+    "example": "=EOMONTH(A2,0)"
+  },
+  {
+    "category": "Date",
+    "name": "EDATE",
+    "zh_name": "加減月份",
+    "syntax": "=EDATE(start_date, months)",
+    "zh_desc": "計算指定月份前後嘅同一日（合約續約日/到期日）。",
+    "en_desc": "Returns the date that is N months before or after start_date.",
+    "example": "=EDATE(A2,12)"
+  },
+  {
+    "category": "Date",
+    "name": "DATEDIF",
+    "zh_name": "日期間隔",
+    "syntax": "=DATEDIF(start_date, end_date, unit)",
+    "zh_desc": "unit 可填 \"d\"(日)、\"m\"(月)、\"y\"(年)。",
+    "en_desc": "Calculates difference between two dates in days (\"d\"), months (\"m\"), or years (\"y\").",
+    "example": "=DATEDIF(A2,B2,\"m\")+1"
+  },
+  {
+    "category": "Date",
+    "name": "NETWORKDAYS",
+    "zh_name": "工作日天數",
+    "syntax": "=NETWORKDAYS(start, end, [holidays])",
+    "zh_desc": "扣除週末同自訂公眾假期表，計實際工作天。",
+    "en_desc": "Counts working days between two dates excluding weekends and holidays.",
+    "example": "=NETWORKDAYS(A2,B2,$H$2:$H$20)"
+  },
+  {
+    "category": "Date",
+    "name": "NETWORKDAYS.INTL",
+    "zh_name": "自訂週末工作日",
+    "syntax": "=NETWORKDAYS.INTL(start, end, [weekend], [holidays])",
+    "zh_desc": "可自訂邊幾日係休息日。",
+    "en_desc": "Counts working days with customizable weekend days.",
+    "example": "=NETWORKDAYS.INTL(A2,B2,1,$H$2:$H$20)"
+  },
+  {
+    "category": "Date",
+    "name": "WORKDAY",
+    "zh_name": "推算工作日",
+    "syntax": "=WORKDAY(start_date, days, [holidays])",
+    "zh_desc": "從某日加 N 個工作天後嘅日期（計月結死線）。",
+    "en_desc": "Returns the date N working days after a start date.",
+    "example": "=WORKDAY(EOMONTH(A2,0),5)"
+  },
+  {
+    "category": "Date",
+    "name": "DATEVALUE",
+    "zh_name": "文字轉日期",
+    "syntax": "=DATEVALUE(date_text)",
+    "zh_desc": "將文字日期轉換成真正 Excel 日期序號。",
+    "en_desc": "Converts a date stored as text into an Excel date serial number.",
+    "example": "=DATEVALUE(\"2026-12-31\")"
+  },
+  {
+    "category": "Text",
+    "name": "TRIM",
+    "zh_name": "清除多餘空格",
+    "syntax": "=TRIM(text)",
+    "zh_desc": "移除前後同重複空格（ERP 匯出清理必備）。",
+    "en_desc": "Removes leading, trailing, and extra spaces between words.",
+    "example": "=TRIM(A2)"
+  },
+  {
+    "category": "Text",
+    "name": "CLEAN",
+    "zh_name": "清除不可見字元",
+    "syntax": "=CLEAN(text)",
+    "zh_desc": "移除換行符號等非列印控制字元。",
+    "en_desc": "Removes non-printable characters from text.",
+    "example": "=CLEAN(A2)"
+  },
+  {
+    "category": "Text",
+    "name": "LEFT",
+    "zh_name": "左邊截字",
+    "syntax": "=LEFT(text, [num_chars])",
+    "zh_desc": "由左邊抽取指定字數（如取科目頭 4 碼）。",
+    "en_desc": "Extracts characters from the start (left) of a text string.",
+    "example": "=LEFT(A2,4)"
+  },
+  {
+    "category": "Text",
+    "name": "RIGHT",
+    "zh_name": "右邊截字",
+    "syntax": "=RIGHT(text, [num_chars])",
+    "zh_desc": "由右邊抽取指定字數。",
+    "en_desc": "Extracts characters from the end (right) of a text string.",
+    "example": "=RIGHT(A2,4)"
+  },
+  {
+    "category": "Text",
+    "name": "MID",
+    "zh_name": "中間截字",
+    "syntax": "=MID(text, start_num, num_chars)",
+    "zh_desc": "由指定位置抽取指定長度嘅文字。",
+    "en_desc": "Extracts a substring from the middle of text.",
+    "example": "=MID(A2,5,6)"
+  },
+  {
+    "category": "Text",
+    "name": "LEN",
+    "zh_name": "計算字元長度",
+    "syntax": "=LEN(text)",
+    "zh_desc": "檢查有冇隱藏尾隨空格（長度唔對即係有空格）。",
+    "en_desc": "Returns the number of characters in a text string.",
+    "example": "=LEN(A2)"
+  },
+  {
+    "category": "Text",
+    "name": "FIND",
+    "zh_name": "搜尋位置（分大小寫）",
+    "syntax": "=FIND(find_text, within_text, [start])",
+    "zh_desc": "搵字元出現位置，區分大細寫。",
+    "en_desc": "Finds the position of a substring (case-sensitive).",
+    "example": "=FIND(\"-\",A2)"
+  },
+  {
+    "category": "Text",
+    "name": "SEARCH",
+    "zh_name": "搜尋位置（不分大小寫）",
+    "syntax": "=SEARCH(find_text, within_text, [start])",
+    "zh_desc": "搵字元出現位置，唔分大細寫且支援萬用字元。",
+    "en_desc": "Finds the position of a substring (case-insensitive, supports wildcards).",
+    "example": "=SEARCH(\"inv\",A2)"
+  },
+  {
+    "category": "Text",
+    "name": "SUBSTITUTE",
+    "zh_name": "替換指定文字",
+    "syntax": "=SUBSTITUTE(text, old, new, [instance])",
+    "zh_desc": "將文字內所有指定字串取代（常配合 CHAR(160) 清網頁空格）。",
+    "en_desc": "Replaces occurrences of specified text with new text.",
+    "example": "=SUBSTITUTE(A2,CHAR(160),\" \")"
+  },
+  {
+    "category": "Text",
+    "name": "REPLACE",
+    "zh_name": "按位置替換文字",
+    "syntax": "=REPLACE(old_text, start, num_chars, new)",
+    "zh_desc": "由指定位置起替換 N 個字元。",
+    "en_desc": "Replaces characters at a specific position with new text.",
+    "example": "=REPLACE(A2,1,3,\"INV\")"
+  },
+  {
+    "category": "Text",
+    "name": "UPPER",
+    "zh_name": "全部大寫",
+    "syntax": "=UPPER(text)",
+    "zh_desc": "統一轉成英文字母大寫。",
+    "en_desc": "Converts all letters in text to uppercase.",
+    "example": "=UPPER(A2)"
+  },
+  {
+    "category": "Text",
+    "name": "LOWER",
+    "zh_name": "全部小寫",
+    "syntax": "=LOWER(text)",
+    "zh_desc": "統一轉成英文字母小寫（如統一 Email）。",
+    "en_desc": "Converts all letters in text to lowercase.",
+    "example": "=LOWER(A2)"
+  },
+  {
+    "category": "Text",
+    "name": "PROPER",
+    "zh_name": "首字大寫",
+    "syntax": "=PROPER(text)",
+    "zh_desc": "每個英文字首字母轉大寫。",
+    "en_desc": "Capitalizes the first letter of each word.",
+    "example": "=PROPER(A2)"
+  },
+  {
+    "category": "Text",
+    "name": "TEXT",
+    "zh_name": "數字/日期格式化文字",
+    "syntax": "=TEXT(value, format_text)",
+    "zh_desc": "將數值或日期轉成指定格式文字（如 yyyy-mm）。",
+    "en_desc": "Formats a number or date as text using a format code.",
+    "example": "=TEXT(A2,\"yyyy-mm\")"
+  },
+  {
+    "category": "Text",
+    "name": "VALUE",
+    "zh_name": "文字轉數值",
+    "syntax": "=VALUE(text)",
+    "zh_desc": "將看似數字嘅文字轉成真正數值。",
+    "en_desc": "Converts a text string that represents a number to a number.",
+    "example": "=VALUE(A2)"
+  },
+  {
+    "category": "Text",
+    "name": "NUMBERVALUE",
+    "zh_name": "跨地區文字轉數字",
+    "syntax": "=NUMBERVALUE(text, [dec_sep], [group_sep])",
+    "zh_desc": "安全轉換歐美小數點/千分位格式文字。",
+    "en_desc": "Converts text to number in a locale-independent way.",
+    "example": "=NUMBERVALUE(\"1,234.56\",\".\",\",\")"
+  },
+  {
+    "category": "Text",
+    "name": "CONCAT",
+    "zh_name": "合併文字",
+    "syntax": "=CONCAT(text1, ...)",
+    "zh_desc": "將多個文字或儲存格合併成一句。",
+    "en_desc": "Combines text from multiple ranges or strings.",
+    "example": "=CONCAT(A2,\"-\",B2)"
+  },
+  {
+    "category": "Text",
+    "name": "TEXTJOIN",
+    "zh_name": "分隔符連接文字",
+    "syntax": "=TEXTJOIN(delim, ignore_empty, text1, ...)",
+    "zh_desc": "用逗號等分隔符連接多格並自動跳過空白格。",
+    "en_desc": "Joins text strings with a delimiter, optionally skipping blanks.",
+    "example": "=TEXTJOIN(\", \",TRUE,A2:A10)"
+  },
+  {
+    "category": "Text",
+    "name": "TEXTSPLIT",
+    "zh_name": "按分隔符拆格",
+    "syntax": "=TEXTSPLIT(text, col_delim, [row_delim])",
+    "zh_desc": "Excel 365：一條公式將文字拆分落隔鄰多格。",
+    "en_desc": "Splits text into multiple cells by delimiter (Excel 365).",
+    "example": "=TEXTSPLIT(A2,\",\")"
+  },
+  {
+    "category": "Text",
+    "name": "CHAR",
+    "zh_name": "數字轉字元",
+    "syntax": "=CHAR(number)",
+    "zh_desc": "CHAR(160) 即網頁複製常見嘅不間斷空格。",
+    "en_desc": "Returns the character specified by code number (e.g., CHAR(160)).",
+    "example": "=CHAR(160)"
+  },
+  {
+    "category": "Text",
+    "name": "CODE",
+    "zh_name": "字元轉數字碼",
+    "syntax": "=CODE(text)",
+    "zh_desc": "查出隱藏怪字元係幾號編碼。",
+    "en_desc": "Returns the numeric ASCII/ANSI code for the first character.",
+    "example": "=CODE(RIGHT(A2,1))"
+  },
+  {
+    "category": "Text",
+    "name": "REPT",
+    "zh_name": "重複文字",
+    "syntax": "=REPT(text, number_times)",
+    "zh_desc": "重複字元指定次數（可做迷你橫條圖或補零）。",
+    "en_desc": "Repeats text a given number of times.",
+    "example": "=REPT(\"█\",INT(D2/1000))"
+  },
+  {
+    "category": "Array365",
+    "name": "UNIQUE",
+    "zh_name": "動態去重清單",
+    "syntax": "=UNIQUE(array, [by_col], [exactly_once])",
+    "zh_desc": "自動列出範圍內唯一值（供應商/客戶名單超好用）。",
+    "en_desc": "Returns a list of unique values from a range (Excel 365).",
+    "example": "=UNIQUE(A2:A1000)"
+  },
+  {
+    "category": "Array365",
+    "name": "FILTER",
+    "zh_name": "動態篩選",
+    "syntax": "=FILTER(array, include, [if_empty])",
+    "zh_desc": "按條件動態抽出符合嘅所有資料列。",
+    "en_desc": "Filters a range based on criteria you define (Excel 365).",
+    "example": "=FILTER(A2:D1000,D2:D1000>10000,\"無\")"
+  },
+  {
+    "category": "Array365",
+    "name": "SORT",
+    "zh_name": "動態排序",
+    "syntax": "=SORT(array, [sort_idx], [sort_order])",
+    "zh_desc": "將結果自動按升序(1)或降序(-1)排序。",
+    "en_desc": "Sorts the contents of a range or array (Excel 365).",
+    "example": "=SORT(A2:D100,4,-1)"
+  },
+  {
+    "category": "Array365",
+    "name": "SORTBY",
+    "zh_name": "按另一欄動態排序",
+    "syntax": "=SORTBY(array, by_array, [order])",
+    "zh_desc": "根據另一個欄位數值排序輸出結果。",
+    "en_desc": "Sorts a range based on values in another range (Excel 365).",
+    "example": "=SORTBY(A2:B100,D2:D100,-1)"
+  },
+  {
+    "category": "Array365",
+    "name": "SEQUENCE",
+    "zh_name": "產生數字序列",
+    "syntax": "=SEQUENCE(rows, [cols], [start], [step])",
+    "zh_desc": "自動產生 1, 2, 3... 或連續月份序列。",
+    "en_desc": "Generates a sequence of sequential numbers (Excel 365).",
+    "example": "=SEQUENCE(12,1,1,1)"
+  },
+  {
+    "category": "Array365",
+    "name": "VSTACK",
+    "zh_name": "垂直堆疊多表",
+    "syntax": "=VSTACK(array1, [array2], ...)",
+    "zh_desc": "唔開 VBA 直接將幾張相同欄位工作表疊成一張總表。",
+    "en_desc": "Vertically appends multiple ranges into one array (Excel 365).",
+    "example": "=VSTACK(Jan!A2:D50,Feb!A2:D50)"
+  },
+  {
+    "category": "Array365",
+    "name": "HSTACK",
+    "zh_name": "水平並排多表",
+    "syntax": "=HSTACK(array1, [array2], ...)",
+    "zh_desc": "將多個欄位區域左右並排組合。",
+    "en_desc": "Horizontally combines multiple ranges side by side (Excel 365).",
+    "example": "=HSTACK(A2:A50,D2:D50)"
+  },
+  {
+    "category": "Array365",
+    "name": "TAKE",
+    "zh_name": "取頭/尾 N 行",
+    "syntax": "=TAKE(array, rows, [cols])",
+    "zh_desc": "快速取出前 10 行或最後 5 行。",
+    "en_desc": "Returns a specified number of rows or columns from start/end (365).",
+    "example": "=TAKE(SORT(A2:D100,4,-1),10)"
+  },
+  {
+    "category": "Array365",
+    "name": "DROP",
+    "zh_name": "跳過頭/尾 N 行",
+    "syntax": "=DROP(array, rows, [cols])",
+    "zh_desc": "自動去掉標題列或合計列。",
+    "en_desc": "Excludes a specified number of rows or columns (365).",
+    "example": "=DROP(A1:D100,1)"
+  },
+  {
+    "category": "Array365",
+    "name": "WRAPROWS",
+    "zh_name": "單行折成多行",
+    "syntax": "=WRAPROWS(vector, wrap_count, [pad])",
+    "zh_desc": "將長直列按每 N 格換行排成表格。",
+    "en_desc": "Wraps a 1D range into rows of fixed width (365).",
+    "example": "=WRAPROWS(A1:A12,3)"
+  },
+  {
+    "category": "Array365",
+    "name": "TOCOL",
+    "zh_name": "多欄攤平成單欄",
+    "syntax": "=TOCOL(array, [ignore])",
+    "zh_desc": "將成個二維表格壓平變成一欄清單。",
+    "en_desc": "Flattens a 2D array into a single column (365).",
+    "example": "=TOCOL(A1:C10,1)"
+  },
+  {
+    "category": "Errors",
+    "name": "#N/A",
+    "zh_name": "找不到值",
+    "syntax": "VLOOKUP / XLOOKUP / MATCH",
+    "zh_desc": "查詢值唔存在，或有前後空格/文字數字型態唔同。",
+    "en_desc": "Value not found. Often caused by trailing spaces or text vs number mismatch.",
+    "example": "用 TRIM()/CLEAN() 同 VALUE() 檢查，或包 IFNA()"
+  },
+  {
+    "category": "Errors",
+    "name": "#REF!",
+    "zh_name": "參照失效",
+    "syntax": "刪除咗被引用嘅行/列/工作表",
+    "zh_desc": "原本公式引用嘅格已經被刪走，必須修復參照。",
+    "en_desc": "Invalid cell reference—usually caused by deleting referenced rows/sheets.",
+    "example": "用 store/excel/scan_formula_errors.py 批量搵出"
+  },
+  {
+    "category": "Errors",
+    "name": "#DIV/0!",
+    "zh_name": "除以零",
+    "syntax": "=A2/B2 (B2=0 或空白)",
+    "zh_desc": "分母係 0 或者空白格，常見於毛利率/YoY 百分比。",
+    "en_desc": "Division by zero or blank cell (common in margin/% formulas).",
+    "example": "=IFERROR((B2-C2)/B2,0)"
+  },
+  {
+    "category": "Errors",
+    "name": "#VALUE!",
+    "zh_name": "型態錯誤",
+    "syntax": "文字同數字做加減乘除",
+    "zh_desc": "某格睇落係數字但其實係文字（或有空格）。",
+    "en_desc": "Wrong data type in operation (e.g., adding text to a number).",
+    "example": "用 ISNUMBER() 檢查或 VALUE() 轉換"
+  },
+  {
+    "category": "Errors",
+    "name": "#NAME?",
+    "zh_name": "函數名拼錯",
+    "syntax": "打錯公式名或舊版唔支援 365 函數",
+    "zh_desc": "例如舊版 Excel 開到 XLOOKUP / TEXTJOIN / IFS。",
+    "en_desc": "Unrecognized function name or missing quotes around text.",
+    "example": "改用 INDEX/MATCH 或檢查引號"
+  },
+  {
+    "category": "Errors",
+    "name": "#NUM!",
+    "zh_name": "數值無效",
+    "syntax": "IRR 唔收斂 / 負數開方",
+    "zh_desc": "計算結果超出 Excel 數值範圍或財務公式無解。",
+    "en_desc": "Invalid numeric value (e.g., IRR cannot converge or square root of negative).",
+    "example": "幫 IRR 加上 guess 參數或檢查正負號"
+  },
+  {
+    "category": "Errors",
+    "name": "#SPILL!",
+    "zh_name": "動態溢出受阻",
+    "syntax": "Excel 365 陣列結果範圍有阻擋",
+    "zh_desc": "UNIQUE / FILTER 輸出格下面已經有舊資料擋住。",
+    "en_desc": "Dynamic array output blocked by existing data in spill range.",
+    "example": "清走公式下方/右方嘅舊資料"
+  },
+  {
+    "category": "Errors",
+    "name": "#CALC!",
+    "zh_name": "陣列計算錯誤",
+    "syntax": "FILTER 找不到任何符合資料",
+    "zh_desc": "動態陣列公式產生咗空陣列。",
+    "en_desc": "Calculation error in dynamic array (e.g., empty FILTER result).",
+    "example": "加上第三參數 if_empty：=FILTER(...,\"無\")"
+  },
+  {
+    "category": "Text",
+    "name": "TEXTBEFORE",
+    "zh_name": "分隔符之前文字",
+    "syntax": "=TEXTBEFORE(text, delimiter, [instance_num])",
+    "zh_desc": "Excel 2024：抽出分隔符（如 `-` / 空格）前面嘅文字。",
+    "en_desc": "Returns text occurring before a given delimiter (Excel 2024/365).",
+    "example": "=TEXTBEFORE(A2,\"-\")"
+  },
+  {
+    "category": "Text",
+    "name": "TEXTAFTER",
+    "zh_name": "分隔符之後文字",
+    "syntax": "=TEXTAFTER(text, delimiter, [instance_num])",
+    "zh_desc": "Excel 2024：抽出分隔符後面嘅文字（如單據編號後綴）。",
+    "en_desc": "Returns text occurring after a given delimiter (Excel 2024/365).",
+    "example": "=TEXTAFTER(A2,\"-\")"
+  },
+  {
+    "category": "Text",
+    "name": "VALUETOTEXT",
+    "zh_name": "數值轉文字顯示",
+    "syntax": "=VALUETOTEXT(value, [format])",
+    "zh_desc": "Excel 2024：將數值/邏輯/錯誤轉成文字（format=1 保留引號）。",
+    "en_desc": "Converts any value into text representation (Excel 2024/365).",
+    "example": "=VALUETOTEXT(A2,0)"
+  },
+  {
+    "category": "Text",
+    "name": "ARRAYTOTEXT",
+    "zh_name": "陣列轉文字清單",
+    "syntax": "=ARRAYTOTEXT(array, [format])",
+    "zh_desc": "Excel 2024：將成個範圍轉成逗號分隔文字。",
+    "en_desc": "Converts an array/range into a delimited text string (Excel 2024/365).",
+    "example": "=ARRAYTOTEXT(A2:A5,0)"
+  },
+  {
+    "category": "Text",
+    "name": "REGEXTEST",
+    "zh_name": "正則匹配檢查",
+    "syntax": "=REGEXTEST(text, pattern, [case_sensitivity])",
+    "zh_desc": "Excel 365/新版：檢查文字有冇符合 Regex 格式（如電郵/發票號）。",
+    "en_desc": "Tests whether text matches a regular expression pattern.",
+    "example": "=REGEXTEST(A2,\"^INV-\\d{4}$\")"
+  },
+  {
+    "category": "Text",
+    "name": "REGEXEXTRACT",
+    "zh_name": "正則提取文字",
+    "syntax": "=REGEXEXTRACT(text, pattern, [return_mode])",
+    "zh_desc": "Excel 365/新版：用 Regex 直接從混亂摘要抽出發票號或金額。",
+    "en_desc": "Extracts substrings matching a regex pattern.",
+    "example": "=REGEXEXTRACT(A2,\"INV-\\d+\")"
+  },
+  {
+    "category": "Text",
+    "name": "REGEXREPLACE",
+    "zh_name": "正則取代文字",
+    "syntax": "=REGEXREPLACE(text, pattern, replacement)",
+    "zh_desc": "Excel 365/新版：用 Regex 批量清理怪字元或格式。",
+    "en_desc": "Replaces substrings matching a regex pattern.",
+    "example": "=REGEXREPLACE(A2,\"[^0-9.]\",\"\")"
+  },
+  {
+    "category": "Array365",
+    "name": "GROUPBY",
+    "zh_name": "公式版樞紐分組",
+    "syntax": "=GROUPBY(row_fields, values, function, [headers], [total_depth])",
+    "zh_desc": "Excel 365/新版：唔開 PivotTable 直接用公式做分組加總同總計。",
+    "en_desc": "Groups and aggregates data by row fields like a dynamic PivotTable.",
+    "example": "=GROUPBY(B2:B100,D2:D100,SUM,3,1)"
+  },
+  {
+    "category": "Array365",
+    "name": "PIVOTBY",
+    "zh_name": "公式版交叉樞紐表",
+    "syntax": "=PIVOTBY(row_fields, col_fields, values, function)",
+    "zh_desc": "Excel 365/新版：一條公式直接出「部門 x 月份」交叉樞紐表。",
+    "en_desc": "Creates a live 2D cross-tab summary using a single formula.",
+    "example": "=PIVOTBY(B2:B100,A2:A100,D2:D100,SUM)"
+  },
+  {
+    "category": "Array365",
+    "name": "PERCENTOF",
+    "zh_name": "佔總額百分比",
+    "syntax": "=PERCENTOF(data_subset, data_all)",
+    "zh_desc": "Excel 365/新版：快速計出子集佔全體總額百分比。",
+    "en_desc": "Calculates the percentage a subset represents of a total.",
+    "example": "=PERCENTOF(D2:D10,D2:D100)"
+  },
+  {
+    "category": "Array365",
+    "name": "EXPAND",
+    "zh_name": "擴展陣列大小",
+    "syntax": "=EXPAND(array, rows, [cols], [pad_with])",
+    "zh_desc": "Excel 2024：將陣列補齊至指定行列數。",
+    "en_desc": "Expands an array to specified rows/columns with optional padding (2024).",
+    "example": "=EXPAND(A1:B3,5,2,\"\")"
+  },
+  {
+    "category": "Array365",
+    "name": "CHOOSEROWS",
+    "zh_name": "挑選指定幾行",
+    "syntax": "=CHOOSEROWS(array, row_num1, ...)",
+    "zh_desc": "Excel 2024：只抽出第 1, 3, -1（最後）行。",
+    "en_desc": "Extracts specified rows from an array (negative = from end, 2024).",
+    "example": "=CHOOSEROWS(A1:D20,1,-1)"
+  },
+  {
+    "category": "Array365",
+    "name": "CHOOSECOLS",
+    "zh_name": "挑選指定幾欄",
+    "syntax": "=CHOOSECOLS(array, col_num1, ...)",
+    "zh_desc": "Excel 2024：只抽出需要嘅幾欄並自由重排順序。",
+    "en_desc": "Extracts and reorders specified columns from an array (2024).",
+    "example": "=CHOOSECOLS(A1:F100,1,4,2)"
+  },
+  {
+    "category": "Array365",
+    "name": "WRAPCOLS",
+    "zh_name": "單欄折成多欄",
+    "syntax": "=WRAPCOLS(vector, wrap_count, [pad])",
+    "zh_desc": "Excel 2024：將長清單按每 N 格換成下一欄。",
+    "en_desc": "Wraps a 1D range into columns of fixed height (2024).",
+    "example": "=WRAPCOLS(A1:A12,4)"
+  },
+  {
+    "category": "Array365",
+    "name": "TOROW",
+    "zh_name": "多行攤平成單行",
+    "syntax": "=TOROW(array, [ignore])",
+    "zh_desc": "Excel 2024：將成個範圍壓平變成橫向一行（ignore=1 略過空格）。",
+    "en_desc": "Flattens an array into a single horizontal row (2024).",
+    "example": "=TOROW(A1:C5,1)"
+  },
+  {
+    "category": "Array365",
+    "name": "RANDARRAY",
+    "zh_name": "隨機數字陣列",
+    "syntax": "=RANDARRAY([rows], [cols], [min], [max], [whole])",
+    "zh_desc": "Excel 2024：一次過產生指定大小嘅隨機樣本表。",
+    "en_desc": "Generates an array of random numbers or integers (2024).",
+    "example": "=RANDARRAY(10,1,1,100,TRUE)"
+  },
+  {
+    "category": "Logical",
+    "name": "ISOMITTED",
+    "zh_name": "檢查省略參數",
+    "syntax": "=ISOMITTED(argument)",
+    "zh_desc": "Excel 2024：配合 LAMBDA 檢查可選參數有冇填寫。",
+    "en_desc": "Checks whether an optional LAMBDA argument was omitted (2024).",
+    "example": "=ISOMITTED(x)"
+  },
+  {
+    "category": "Logical",
+    "name": "MAP",
+    "zh_name": "逐格套用函數",
+    "syntax": "=MAP(array, lambda)",
+    "zh_desc": "Excel 2024：對範圍每一格套用自訂 LAMBDA 計算。",
+    "en_desc": "Applies a LAMBDA function to each value in an array (2024).",
+    "example": "=MAP(A2:A10,LAMBDA(x,ROUND(x*1.05,2)))"
+  },
+  {
+    "category": "Logical",
+    "name": "BYROW",
+    "zh_name": "逐行套用函數",
+    "syntax": "=BYROW(array, lambda)",
+    "zh_desc": "Excel 2024：對每一橫行做獨立匯總計算（如每行最大值）。",
+    "en_desc": "Applies a LAMBDA function to each row of an array (2024).",
+    "example": "=BYROW(B2:E10,LAMBDA(r,SUM(r)))"
+  },
+  {
+    "category": "Logical",
+    "name": "BYCOL",
+    "zh_name": "逐欄套用函數",
+    "syntax": "=BYCOL(array, lambda)",
+    "zh_desc": "Excel 2024：對每一直欄做獨立計算。",
+    "en_desc": "Applies a LAMBDA function to each column of an array (2024).",
+    "example": "=BYCOL(B2:E10,LAMBDA(c,SUM(c)))"
+  },
+  {
+    "category": "Logical",
+    "name": "REDUCE",
+    "zh_name": "累加摺疊計算",
+    "syntax": "=REDUCE(initial, array, lambda)",
+    "zh_desc": "Excel 2024：將陣列逐項累積運算得出單一結果。",
+    "en_desc": "Reduces an array to a single accumulated value (2024).",
+    "example": "=REDUCE(0,A2:A10,LAMBDA(a,b,a+b))"
+  },
+  {
+    "category": "Logical",
+    "name": "SCAN",
+    "zh_name": "滾動累計陣列",
+    "syntax": "=SCAN(initial, array, lambda)",
+    "zh_desc": "Excel 2024：一次過出整欄滾動餘額 (Running Total)！",
+    "en_desc": "Returns running intermediate values across an array (2024).",
+    "example": "=SCAN(0,D2:D50,LAMBDA(a,b,a+b))"
+  },
+  {
+    "category": "Logical",
+    "name": "MAKEARRAY",
+    "zh_name": "動態產生陣列",
+    "syntax": "=MAKEARRAY(rows, cols, lambda)",
+    "zh_desc": "Excel 2024：按公式自動生成指定行列數嘅表格。",
+    "en_desc": "Creates a calculated array of specified dimensions (2024).",
+    "example": "=MAKEARRAY(3,4,LAMBDA(r,c,r*c))"
+  },
+  {
+    "category": "Logical",
+    "name": "ISFORMULA",
+    "zh_name": "是否含公式",
+    "syntax": "=ISFORMULA(reference)",
+    "zh_desc": "檢查儲存格係公式定人手硬寫數字（Audit 覆核必備！）。",
+    "en_desc": "Returns TRUE if the cell contains a formula (great for audit checks).",
+    "example": "=ISFORMULA(D2)"
+  },
+  {
+    "category": "Lookup",
+    "name": "FORMULATEXT",
+    "zh_name": "顯示公式文字",
+    "syntax": "=FORMULATEXT(reference)",
+    "zh_desc": "直接將隔鄰儲存格嘅公式以文字顯示出來，做文件超方便。",
+    "en_desc": "Displays a cell's formula as text string.",
+    "example": "=FORMULATEXT(D2)"
+  },
+  {
+    "category": "Lookup",
+    "name": "SHEET",
+    "zh_name": "取得工作表編號",
+    "syntax": "=SHEET([value])",
+    "zh_desc": "回傳工作表順序編號（第幾張表）。",
+    "en_desc": "Returns the sheet number of a reference.",
+    "example": "=SHEET()"
+  },
+  {
+    "category": "Lookup",
+    "name": "SHEETS",
+    "zh_name": "統計工作表總數",
+    "syntax": "=SHEETS([reference])",
+    "zh_desc": "回傳活頁簿內總共有幾多張工作表（含隱藏）。",
+    "en_desc": "Returns total number of sheets in a workbook.",
+    "example": "=SHEETS()"
+  },
+  {
+    "category": "Lookup",
+    "name": "IMAGE",
+    "zh_name": "儲存格內嵌圖片",
+    "syntax": "=IMAGE(source, [alt_text], [sizing])",
+    "zh_desc": "Excel 2024：透過圖片 URL 直接將圖片嵌入儲存格（如公司 Logo）。",
+    "en_desc": "Inserts an image from a URL directly into a cell (Excel 2024/365).",
+    "example": "=IMAGE(\"https://example.com/logo.png\")"
+  },
+  {
+    "category": "Financial",
+    "name": "STOCKHISTORY",
+    "zh_name": "歷史股價抓取",
+    "syntax": "=STOCKHISTORY(stock, start, [end], [interval])",
+    "zh_desc": "Excel 365：內建直接拉取公開歷史收市價。",
+    "en_desc": "Retrieves historical stock prices into Excel (Microsoft 365).",
+    "example": "=STOCKHISTORY(\"0005.HK\",\"2026-01-01\",\"2026-12-31\")"
+  },
+  {
+    "category": "Math",
+    "name": "STDEV.S",
+    "zh_name": "樣本標準差",
+    "syntax": "=STDEV.S(number1, ...)",
+    "zh_desc": "評估金額或銷售波動程度。",
+    "en_desc": "Calculates sample standard deviation to measure spread/volatility.",
+    "example": "=STDEV.S(D2:D100)"
+  },
+  {
+    "category": "Math",
+    "name": "CORREL",
+    "zh_name": "相關係數",
+    "syntax": "=CORREL(array1, array2)",
+    "zh_desc": "檢查兩組指標（如廣告費 vs 營收）嘅關聯強度（-1 至 +1）。",
+    "en_desc": "Returns the correlation coefficient between two data sets.",
+    "example": "=CORREL(B2:B24,C2:C24)"
+  },
+  {
+    "category": "Math",
+    "name": "PERCENTILE.INC",
+    "zh_name": "百分位數",
+    "syntax": "=PERCENTILE.INC(array, k)",
+    "zh_desc": "找出前 90%/95% 異常大額交易門檻。",
+    "en_desc": "Returns the k-th percentile value in a range.",
+    "example": "=PERCENTILE.INC(D2:D1000,0.95)"
+  }
+]
