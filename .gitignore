@@ -50,3 +50,8 @@ Desktop.ini
 # Not for the repo
 /.claude/
 /vba_store/index.html
+
+# Python chosen in start.bat (this PC only)
+/python_choice.txt
+/.direct_python.txt
+/.direct_requirements.installed

@@ -2,6 +2,8 @@
 
 > 每次由 Antigravity 或 Claude 完成重要改動，於最頂加 1-2 行，方便下一個 AI 快速接手。
 
+- **2026-12-22** [Claude] `start.bat` 加「揀 Python」選單：上次用、搵已安裝、搜尋 Portable（本資料夾 / 上一層 / Desktop / Documents / 各磁碟兩層）、輸入或拖入 `python.exe`；記錄於 `python_choice.txt`。換 Python 會重建 `.venv`；建唔到 venv（例如 embeddable）就直接用嗰個 Python 裝套件（`.direct_python.txt`）。`app.py` 經 `runpy` 啟動。`--setup-only` 唔會顯示選單。
+- **2026-12-22** [Claude] 專案已上傳至 GitHub repo（已轉為 Public） `hugoSimon-glitch/office-toolbox`（branch `main`），俾公司電腦下載 ZIP。新增 `.gitattributes`（`.bat` / `.bas` 保持 CRLF）；`.gitignore` 排除 `/.claude/`、`/vba_store/index.html`。更新：`git add -A`、`git commit`、`git push`。
 - **2026-12-21** [Antigravity] 完成 4 項升級：1) 🔎 全域快捷搜尋（`Ctrl+K` Spotlight，`GET /api/global-search`，一次搜 PY/VBA/公式/Prompt）；2) 📊 常用度自動排序（`workspace/usage_stats.json` + Python/VBA/合併庫支援 `預設 / 最常用 / 最近用過` + 自動紀錄執行/複製/下載次數）；3) 🔗 新增 **「PY + VBA 組合」** 分頁（`GET /api/combined` 統一瀏覽全部 237 工具）；4) ⚡ **月結 / 審計批次工作流**（`workspace/workflows.json`，預載 3 套 PY+VBA 流程，支援串聯執行 Python 步驟及自訂新增/刪除流程）。
 - **2026-12-20** [Claude] 新增 `build_offline.py`：產生單一 HTML 離線版（Python / PDF 工具可下載 `.py` 同複製執行指令，另有 VBA、Excel 公式 / 小工具、Word、Prompt）。公式分析規則有 JavaScript 版，改 `formula_analyzer.py` 時要同步。
 - **2026-12-20** [Claude] 執行工具 / 草稿時即時顯示輸出（`run_python_file` 改用 `Popen`，`GET /api/runs/<run_id>`），並列出實際指令、資料夾、時間（密碼遮住）；逾時會保留已有輸出；「彈窗放大」會同步更新。
