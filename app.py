@@ -861,6 +861,47 @@ def api_files_download(bucket, filename):
     return send_from_directory(base, target.relative_to(base.resolve()).as_posix(), as_attachment=True)
 
 
+@app.route("/api/pdf-files", methods=["POST"])
+def api_pdf_files():
+    """PDF 閱讀器清單：輸入夾、輸出夾（連子資料夾），或者用戶揀嘅資料夾。"""
+    folder = str((request.get_json(silent=True) or {}).get("dir") or "").strip()
+    if folder:
+        if not Path(folder).is_dir():
+            return jsonify({"ok": False, "error": "資料夾唔存在"}), 400
+        roots = [("custom", Path(folder))]
+    else:
+        roots = [("data_in", DATA_IN_DIR), ("data_out", DATA_OUT_DIR)]
+    files = []
+    for bucket, root in roots:
+        paths = root.glob("*.pdf") if bucket == "custom" else root.rglob("*.pdf")
+        for p in paths:
+            if p.is_file():
+                st = p.stat()
+                files.append({"bucket": bucket, "name": p.relative_to(root).as_posix(), "size": st.st_size, "mtime": st.st_mtime})
+    files.sort(key=lambda f: -f["mtime"])
+    return jsonify({"ok": True, "files": files[:300], "total": len(files)})
+
+
+@app.route("/api/files/preview/<bucket>/<path:filename>", methods=["GET"])
+def api_files_preview(bucket, filename):
+    """喺瀏覽器內開 PDF（唔會下載）。bucket=custom 時用 ?dir= 指定資料夾。"""
+    folder = request.args.get("dir", "").strip()
+    base = {"data_in": DATA_IN_DIR, "data_out": DATA_OUT_DIR, "custom": Path(folder) if folder else None}.get(bucket)
+    if base is None or not base.is_dir():
+        return jsonify({"error": "無效目錄"}), 400
+    try:
+        target = safe_resolve(base, filename)
+    except ValueError:
+        return jsonify({"error": "無效路徑"}), 400
+    if target.suffix.lower() != ".pdf":
+        return jsonify({"error": "只可以預覽 PDF"}), 400
+    if not target.is_file():
+        return jsonify({"error": "檔案唔存在"}), 404
+    resp = send_from_directory(target.parent, target.name, mimetype="application/pdf", as_attachment=False)
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    return resp
+
+
 @app.route("/api/files/<bucket>/<path:filename>", methods=["DELETE"])
 def api_files_delete(bucket, filename):
     base = DATA_IN_DIR if bucket == "data_in" else DATA_OUT_DIR if bucket == "data_out" else None

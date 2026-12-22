@@ -747,6 +747,19 @@
       <section class="tab-panel" id="tab-pdf-tools">
         <input type="text" id="pdf-tools-search" class="input" style="max-width:340px; margin-bottom:10px;" placeholder="搜尋：合併、密碼、浮水印、Excel…" />
         <div class="editor-status word-help">撳「開啟 / 執行」→ 上傳 PDF → 執行。結果存去輸出夾，原檔唔會改動。掃描 PDF 冇文字，要先做 OCR 先可以轉 Excel 或比較文字。</div>
+        <div class="card" id="pdf-reader">
+          <div class="card-head">
+            <h2>👁 PDF 閱讀器</h2>
+            <div class="btn-row">
+              <label class="btn btn-sm btn-primary upload-label" style="margin:0;">📤 上傳並預覽<input type="file" accept="application/pdf,.pdf" multiple hidden onchange="uploadPdfToRead(this.files); this.value='';" /></label>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="pickPdfFolder()">📁 揀資料夾</button>
+              <button type="button" class="btn btn-sm btn-ghost hidden" id="pdf-reader-reset" onclick="_pdfDir=''; loadPdfFiles();">↩ 返回預設</button>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="loadPdfFiles()">🔄 重新整理</button>
+            </div>
+          </div>
+          <div class="pdf-row-meta">來源：<span id="pdf-reader-dir">輸入夾 + 輸出夾</span></div>
+          <div id="pdf-reader-list" class="pdf-list"></div>
+        </div>
         <div id="pdf-tools-groups"></div>
       </section>
 
@@ -1129,6 +1142,25 @@
         </div>
         <pre id="mcf-content" class="console-out" style="flex:1; max-height:none; font-size:13px; line-height:1.6;"></pre>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal: PDF 預覽 -->
+  <div class="modal-backdrop hidden" id="modal-pdf" style="z-index: 160;">
+    <div class="modal" style="max-width: 94vw; width: 1200px; height: 92vh;">
+      <div class="modal-head">
+        <div style="min-width:0;">
+          <h2 id="mp-title" style="overflow-wrap:anywhere;">PDF</h2>
+          <div class="modal-sub" id="mp-sub"></div>
+        </div>
+        <div class="btn-row" style="flex-shrink:0;">
+          <button type="button" class="btn btn-sm btn-ghost" id="mp-prev" onclick="stepPdf(-1)">◀ 上一份</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="mp-next" onclick="stepPdf(1)">下一份 ▶</button>
+          <a class="btn btn-sm btn-ghost" id="mp-open" target="_blank" rel="noopener">↗ 新分頁開啟</a>
+          <button class="btn-close" onclick="closePdf()" aria-label="關閉">✕</button>
+        </div>
+      </div>
+      <div id="mp-frame" class="pdf-frame"></div>
     </div>
   </div>
 

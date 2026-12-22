@@ -537,3 +537,13 @@ body {
 .spec-table td:nth-child(2) { white-space: nowrap; }
 .spec-note { font-size: 13px; color: #475569; overflow-wrap: anywhere; }
 .spec-card { font-size: 12px; color: #475569; background: #f8fafc; padding: 4px 8px; border-radius: 6px; border: 1px solid #e2e8f0; overflow-wrap: anywhere; }
+
+/* PDF 閱讀器 */
+.pdf-list { display: flex; flex-direction: column; gap: 4px; max-height: 300px; overflow-y: auto; margin-top: 8px; }
+.pdf-row { display: flex; justify-content: space-between; gap: 12px; text-align: left; padding: 7px 10px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; cursor: pointer; font: inherit; font-size: 13px; }
+.pdf-row:hover, .pdf-row:focus-visible { border-color: var(--primary); background: #eef2ff; }
+.pdf-row-name { overflow-wrap: anywhere; }
+.pdf-row-meta { font-size: 12px; color: #64748b; white-space: nowrap; }
+.pdf-frame { flex: 1; min-height: 0; background: #e2e8f0; }
+.pdf-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+#modal-pdf .btn:disabled { opacity: .4; cursor: default; }

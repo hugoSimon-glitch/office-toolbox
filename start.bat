@@ -78,8 +78,6 @@ if not exist "%BPY%" (
     echo [ERROR] Could not unpack Python. Unzip it by hand into portable\python311 and try again.
     goto bad_choice
 )
-rem Without the ._pth file it behaves like a normal Python: packages and UTF-8 settings work
-if exist "%BDIR%\python311._pth" del "%BDIR%\python311._pth"
 if exist ".direct_python.txt" del ".direct_python.txt"
 goto use_python
 
@@ -118,6 +116,7 @@ goto use_python
 
 :use_python
 for %%p in ("!PY!") do set "PY=%%~fp"
+if not exist "!PY!" if /i "!PY!"=="%BPY%" if exist "%BZIP%" goto bundled
 if not exist "!PY!" (
     echo [ERROR] File not found: !PY!
     goto bad_choice
@@ -134,6 +133,8 @@ if "!PYDIR:~-1!"=="\" set "PYDIR=!PYDIR:~0,-1!"
 
 rem ---- The bundled Python never needs a .venv (an existing one is left alone)
 if /i "!PY!"=="%BPY%" goto direct
+if exist "!PYDIR!\python311._pth" goto direct
+if exist "!PYDIR!\python311._pth.off" goto direct
 
 rem ---- Already set up to use this Python directly
 set "DONE_PY="
@@ -170,14 +171,24 @@ goto ready
 
 rem ---- Python that cannot make a .venv (e.g. embeddable): install into it directly
 :direct
+rem An unzipped embeddable Python ignores packages until its ._pth file is switched off
+if exist "!PYDIR!\python311._pth" (
+    move /y "!PYDIR!\python311._pth" "!PYDIR!\python311._pth.off" >nul 2>nul
+    if exist "!PYDIR!\python311._pth" (
+        echo [ERROR] Cannot change !PYDIR!\python311._pth. Copy Python to a folder you can write to.
+        goto bad_choice
+    )
+)
 if /i not "!PY!"=="%BPY%" echo This Python cannot make its own environment. Using it directly.
 set "VPY=!PY!"
 set "DONE_PY="
 if exist ".direct_python.txt" set /p DONE_PY=<".direct_python.txt"
 if /i "!DONE_PY!"=="!PY!" (
-    fc /b requirements.txt ".direct_requirements.installed" >nul 2>nul && goto ready
+    fc /b requirements.txt ".direct_requirements.installed" >nul 2>nul && "!PY!" -c "import flask" >nul 2>nul && goto ready
 )
-if /i "!PY!"=="%BPY%" if exist "%WHEELS%" (
+set "USE_WHEELS="
+if exist "%WHEELS%" "!PY!" -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 11) and sys.maxsize > 2**32 else 1)" >nul 2>nul && set "USE_WHEELS=1"
+if defined USE_WHEELS (
     echo Installing packages from portable\wheels. This can take a minute...
     for %%w in ("%WHEELS%\pip-*.whl") do set "PYTHONPATH=%%~fw"
     "!PY!" -m pip install --disable-pip-version-check --quiet --no-warn-script-location --no-index --find-links "%WHEELS%" pip -r requirements.txt && goto direct_done

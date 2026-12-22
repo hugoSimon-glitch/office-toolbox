@@ -552,7 +552,8 @@ async function refreshDataInChoices() {
           .slice(0, 20)
           .map(
             (n) =>
-              `<button type="button" class="pill" style="padding:2px 9px;font-size:11.5px;" onclick="pickDataInFile('${escapeHtml(n)}')">${escapeHtml(n)}</button>`
+              `<button type="button" class="pill" style="padding:2px 9px;font-size:11.5px;" onclick="pickDataInFile(this.textContent)">${escapeHtml(n)}</button>` +
+              pdfPreviewBtn(_customDataInDir ? "custom" : "data_in", n, _customDataInDir)
           )
           .join("");
     } else {
@@ -796,7 +797,7 @@ function renderRunResult(r, consoleEl, metaEl, outEl) {
     parts.push(
       ...r.new_outputs.map(
         (f) =>
-          `<a class="out-chip" href="/api/files/download/data_out/${encodeURIComponent(f)}" target="_blank">⬇ ${escapeHtml(f)}</a>`
+          `<a class="out-chip" href="/api/files/download/data_out/${encodeURIComponent(f)}" target="_blank">⬇ ${escapeHtml(f)}</a>` + pdfPreviewBtn("data_out", f)
       )
     );
   }
@@ -1188,8 +1189,9 @@ function renderFileBucket(elId, items, bucket) {
       <div class="file-item">
         <span class="file-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
         <span class="file-act">
+          ${pdfPreviewBtn(bucket, f.name)}
           <a class="icon-btn" href="/api/files/download/${bucket}/${encodeURIComponent(f.name)}" title="下載">⬇</a>
-          <button class="icon-btn" onclick="deleteFile('${bucket}', '${escapeHtml(f.name)}')" title="刪除">✕</button>
+          <button class="icon-btn" data-name="${escapeHtml(f.name)}" onclick="deleteFile('${bucket}', this.dataset.name)" title="刪除">✕</button>
         </span>
       </div>`
     )
@@ -2669,7 +2671,99 @@ const PDF_GROUPS = [
 ];
 let pdfTools = [];
 
+// ---------- PDF 預覽（用瀏覽器內置閱讀器） ----------
+
+let _pdfFiles = [];
+let _pdfDir = "";
+let _pdfIdx = -1;
+
+function pdfPreviewBtn(bucket, name, dir = "") {
+  if (!/\.pdf$/i.test(name)) return "";
+  return `<button type="button" class="icon-btn js-pdf-preview" data-bucket="${bucket}" data-name="${escapeHtml(name)}" data-dir="${escapeHtml(dir)}" title="預覽 PDF" aria-label="預覽 ${escapeHtml(name)}">👁</button>`;
+}
+
+const pdfUrl = (f, dir) =>
+  `/api/files/preview/${f.bucket}/${f.name.split("/").map(encodeURIComponent).join("/")}${f.bucket === "custom" ? `?dir=${encodeURIComponent(dir)}` : ""}`;
+
+function showPdf(f, dir = "") {
+  _pdfIdx = _pdfFiles.findIndex((x) => x.bucket === f.bucket && x.name === f.name && dir === _pdfDir);
+  const url = pdfUrl(f, dir);
+  document.getElementById("mp-title").textContent = f.name;
+  document.getElementById("mp-sub").textContent =
+    { data_in: "輸入夾", data_out: "輸出夾" }[f.bucket] || dir;
+  document.getElementById("mp-open").href = url;
+  document.getElementById("mp-prev").disabled = _pdfIdx <= 0;
+  document.getElementById("mp-next").disabled = _pdfIdx < 0 || _pdfIdx >= _pdfFiles.length - 1;
+  // 換走成個 iframe，唔會將每份 PDF 加入瀏覽器「上一頁」紀錄
+  const frame = document.createElement("iframe");
+  frame.title = f.name;
+  frame.src = url;
+  document.getElementById("mp-frame").replaceChildren(frame);
+  document.getElementById("modal-pdf").classList.remove("hidden");
+}
+
+function stepPdf(d) {
+  const f = _pdfFiles[_pdfIdx + d];
+  if (f) showPdf(f, _pdfDir);
+}
+
+function closePdf() {
+  document.getElementById("mp-frame").replaceChildren(); // 放開檔案，方便之後覆寫或刪除
+  closeModal("modal-pdf");
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".js-pdf-preview");
+  if (b) showPdf({ bucket: b.dataset.bucket, name: b.dataset.name }, b.dataset.dir);
+});
+
+async function loadPdfFiles() {
+  const el = document.getElementById("pdf-reader-list");
+  const res = await fetch("/api/pdf-files", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ dir: _pdfDir }),
+  });
+  const data = await res.json();
+  _pdfFiles = data.files || [];
+  document.getElementById("pdf-reader-dir").textContent = _pdfDir || "輸入夾 + 輸出夾";
+  document.getElementById("pdf-reader-reset").classList.toggle("hidden", !_pdfDir);
+  el.innerHTML = _pdfFiles.length
+    ? _pdfFiles
+        .map(
+          (f) =>
+            `<button type="button" class="pdf-row js-pdf-preview" data-bucket="${f.bucket}" data-name="${escapeHtml(f.name)}" data-dir="${escapeHtml(_pdfDir)}">` +
+            `<span class="pdf-row-name">📄 ${escapeHtml(f.name)}</span>` +
+            `<span class="pdf-row-meta">${{ data_in: "輸入夾 · ", data_out: "輸出夾 · " }[f.bucket] || ""}${fmtSize(f.size)}</span></button>`
+        )
+        .join("") + (data.total > _pdfFiles.length ? `<div class="empty-msg">只顯示最新 ${_pdfFiles.length} 份，共 ${data.total} 份。</div>` : "")
+    : `<div class="empty-msg">${escapeHtml(data.error || "呢度未有 PDF。可以上傳，或者揀另一個資料夾。")}</div>`;
+}
+
+async function uploadPdfToRead(fileList) {
+  const picked = [...fileList].filter((f) => /\.pdf$/i.test(f.name));
+  if (!picked.length) return toast("請揀 PDF 檔");
+  const fd = new FormData();
+  picked.forEach((f) => fd.append("files", f));
+  const res = await fetch("/api/files/upload", { method: "POST", body: fd });
+  const data = await res.json().catch(() => ({ error: "上傳失敗（上限 50 MB）" }));
+  if (!data.ok) return toast(data.error || "上傳失敗");
+  _pdfDir = "";
+  await loadPdfFiles();
+  showPdf({ bucket: "data_in", name: data.saved[0] });
+}
+
+async function pickPdfFolder() {
+  toast("正在開啟資料夾選擇視窗（請留意工具列）…");
+  const data = await (await fetch("/api/pick-folder", { method: "POST" })).json();
+  if (data.cancelled) return;
+  if (!data.ok) return toast(data.error || "無法選擇資料夾");
+  _pdfDir = data.path;
+  loadPdfFiles();
+}
+
 async function loadPdfTools() {
+  loadPdfFiles();
   const data = await fetch("/api/store?category=all&q=pdf").then((r) => r.json());
   pdfTools = data.tools || [];
   renderPdfTools();
