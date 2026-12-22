@@ -1205,14 +1205,37 @@ function statusSelectHtml(kind, i) {
   return `<select class="status-select" aria-label="狀態" onchange="updateIdeaStatus('${kind}', '${escapeHtml(i.id)}', this.value)">${options}</select>`;
 }
 
-function setIdeaFilter(kind, status) {
-  ideaFilter[kind] = status;
+function refreshIdeas(kind) {
   if (kind === "py") renderIdeas();
   else renderVbaIdeas();
 }
 
+function setIdeaFilter(kind, status) {
+  ideaFilter[kind] = status;
+  refreshIdeas(kind);
+}
+
+// 主題：指定主題，或者 "UAT" 代表所有 UAT 主題
+function applyTopicAndSearch(kind, items) {
+  const select = document.getElementById(`${kind}-topic-filter`);
+  const chosen = select.value;
+  const topics = [...new Set(items.map((i) => i.topic).filter(Boolean))];
+  const count = (t) => items.filter((i) => (i.topic || "").startsWith(t)).length;
+  const options = [["", `全部主題 (${items.length})`]];
+  if (count("UAT")) options.push(["UAT", `🧪 所有 UAT (${count("UAT")})`]);
+  topics.forEach((t) => options.push([t, `${t} (${count(t)})`]));
+  select.innerHTML = options.map(([v, label]) => `<option value="${escapeHtml(v)}">${escapeHtml(label)}</option>`).join("");
+  select.value = options.some(([v]) => v === chosen) ? chosen : "";
+  const words = document.getElementById(`${kind}-idea-search`).value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return items.filter((i) => {
+    const hay = [i.id, i.title, i.description, i.topic, i.dependencies, i.app].join(" ").toLowerCase();
+    return (i.topic || "").startsWith(select.value) && words.every((w) => hay.includes(w));
+  });
+}
+
 // 畫篩選掣（連數量），並回傳符合目前篩選嘅建議
-function applyIdeaFilter(kind, items) {
+function applyIdeaFilter(kind, allItems) {
+  const items = applyTopicAndSearch(kind, allItems);
   const active = ideaFilter[kind];
   document.getElementById(`${kind}-status-filter`).innerHTML = [["all", "全部"], ...IDEA_STATUS]
     .map(([id, label]) => {
@@ -1223,7 +1246,7 @@ function applyIdeaFilter(kind, items) {
   return active === "all" ? items : items.filter((i) => ideaStatus(i) === active);
 }
 
-const NO_IDEAS_HTML = `<div class="empty-msg" style="grid-column:1/-1;">呢個狀態暫時冇建議。</div>`;
+const NO_IDEAS_HTML = `<div class="empty-msg" style="grid-column:1/-1;">冇符合條件嘅建議，試下清除搜尋或者揀「全部」。</div>`;
 
 async function loadIdeas() {
   const res = await fetch("/api/suggest/ideas");
@@ -1242,7 +1265,7 @@ function renderIdeas() {
           <h3 class="idea-title">${escapeHtml(i.title)}</h3>
           ${statusSelectHtml("py", i)}
         </div>
-        <div class="idea-meta">${CAT_LABELS[i.category] || escapeHtml(i.category)} · 難度：${escapeHtml(i.difficulty || "中")} · 預計慳時：${escapeHtml(i.time_saved || "-")}</div>
+        <div class="idea-meta">${i.topic ? `<strong>${escapeHtml(i.topic)}</strong> · ` : ""}${CAT_LABELS[i.category] || escapeHtml(i.category)} · 難度：${escapeHtml(i.difficulty || "中")}${i.time_saved ? ` · 預計慳時：${escapeHtml(i.time_saved)}` : ""}</div>
         <p class="tool-desc">${escapeHtml(i.description)}</p>
         <div class="tag-row"><span class="tag">套件：${escapeHtml(i.dependencies || "標準庫")}</span></div>
         <div class="tool-actions">
@@ -1591,7 +1614,7 @@ function renderVbaIdeas() {
           <h3 class="idea-title">${escapeHtml(i.title)}</h3>
           ${statusSelectHtml("vba", i)}
         </div>
-        <div class="idea-meta">${escapeHtml(i.category_label)} · 用喺：${escapeHtml(i.app || "Excel")} · 難度：${escapeHtml(i.difficulty)} · 預計慳時：${escapeHtml(i.time_saved || "-")}</div>
+        <div class="idea-meta">${i.topic ? `<strong>${escapeHtml(i.topic)}</strong> · ` : ""}${escapeHtml(i.category_label)} · 用喺：${escapeHtml(i.app || "Excel")} · 難度：${escapeHtml(i.difficulty)}${i.time_saved ? ` · 預計慳時：${escapeHtml(i.time_saved)}` : ""}</div>
         <p class="tool-desc">${escapeHtml(i.description)}</p>
         ${i.linked_path ? `<div class="history-sub">已對應：<code>${escapeHtml(i.linked_path)}</code></div>` : ""}
         <div class="tool-actions">

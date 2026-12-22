@@ -244,12 +244,16 @@ OUTPUT_FLAGS = {
 
 def resolve_input_arg(flag: str, value: str, in_dir: Path, code: str) -> str:
     """將輸入檔名 / 資料夾轉成完整路徑：先搵輸入夾，再搵 data_out，最後搵專案根目錄。"""
-    if flag in OUTPUT_FLAGS:
+    # --log / --history 喺部分工具係必填嘅輸入檔，唔係輸出
+    needed_input = flag in ("--log", "--history") and re.search(
+        rf"""["']{flag}["'][^\n]*(?:required=True|必填)""", code
+    )
+    if flag in OUTPUT_FLAGS and not needed_input:
         return str(DATA_OUT_DIR) if value == "data_out" else value
     # --csv 喺部分工具係輸入（必填），喺其他工具係輸出
     if flag == "--csv" and not re.search(r"""["']--csv["'],\s*required=True""", code):
         return value
-    is_folder = flag == "--folder"
+    is_folder = flag == "--folder" or bool(needed_input)
     if is_folder and value in (".", "data_in"):
         return str(in_dir)
     try:

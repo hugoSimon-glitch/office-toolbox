@@ -1,6 +1,6 @@
 # Office Toolbox — 工具庫自動說明文件（中文版）
 
-> 自動產生時間：`2026-12-20 16:43` · 共掃描 **126** 個 Python 工具 · 語法正常 **126/126** · 檢查提示 **28** 項
+> 自動產生時間：`2026-12-22 12:53` · 共掃描 **275** 個 Python 工具 · 語法正常 **275/275** · 檢查提示 **30** 項
 
 ## 工具總覽表
 
@@ -8,7 +8,33 @@
 | --- | --- | --- | ---: | --- | --- |
 | ⚙️ 自動歸檔 / 提醒 | 檔案自動按月份 / 類型歸檔 | `store/automation/auto_archive_files.py` | 45 | 標準庫 | ✅ 正常 |
 | ⚙️ 自動歸檔 / 提醒 | 自動檢查 Python 用途並產生中文 MD | `store/automation/auto_doc_generator.py` | 33 | doc_analyzer | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 設定值環境比較 (UAT 對 PROD) | `store/automation/config_env_compare.py` | 215 | openpyxl, pandas | ✅ 正常 |
 | ⚙️ 自動歸檔 / 提醒 | 稅期 / 月結死線提醒清單產生器 | `store/automation/deadline_reminder.py` | 119 | 標準庫 | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | EML 附件批量抽取與分類 | `store/automation/eml_extract_attachments.py` | 163 | openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 電郵 EML 檔批量整理成清單 | `store/automation/eml_index.py` | 163 | openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 資料夾重複檔案搜尋報告 | `store/automation/find_duplicate_files.py` | 151 | openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 資料夾結構前後快照比較 | `store/automation/folder_snapshot.py` | 209 | openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | CSV 介面檔規格驗證器 | `store/automation/iface_csv_check.py` | 280 | openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 介面重複傳送防護測試分析 | `store/automation/iface_duplicate_post.py` | 245 | openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 介面檔固定長度格式驗證器 | `store/automation/iface_fixed_width.py` | 270 | openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 介面傳送與接收數量核對 | `store/automation/iface_send_receive.py` | 223 | openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | XML 介面檔 XSD 驗證與摘要 | `store/automation/iface_xml_xsd.py` | 160 | lxml, openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 長路徑與非法檔名檢查 | `store/automation/path_name_check.py` | 128 | openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | QR Code 批量產生標籤檔 | `store/automation/qr_label_sheet.py` | 310 | PIL, openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 報表產生時間基準比較 | `store/automation/report_timing.py` | 238 | openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 測試資料敏感內容掃描 | `store/automation/sensitive_scan.py` | 181 | docx, openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 簽收文件齊備檢查 | `store/automation/signoff_docs_check.py` | 235 | docx, openpyxl, pandas, pypdf | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | UAT 文件版本齊全與命名檢查 | `store/automation/uat_doc_naming.py` | 220 | docx, openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 按測試編號自動建立證據資料夾 | `store/automation/uat_evidence_folders.py` | 134 | pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 證據缺漏檢查報告 | `store/automation/uat_evidence_gaps.py` | 217 | openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 證據檔案雜湊值清單（防改動） | `store/automation/uat_evidence_hash.py` | 208 | openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 證據包按模組壓縮與目錄產生 | `store/automation/uat_evidence_zip.py` | 145 | openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 修改前後畫面截圖差異標示 | `store/automation/uat_image_diff.py` | 106 | PIL, numpy | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 截圖敏感區域批量遮蓋 | `store/automation/uat_redact_screenshots.py` | 197 | PIL, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 截圖檔按個案步驟自動改名 | `store/automation/uat_rename_screenshots.py` | 236 | openpyxl, pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | 測試資料重設包產生器 | `store/automation/uat_reset_pack.py` | 193 | pandas | ✅ 正常 |
+| ⚙️ 自動歸檔 / 提醒 | ZIP 檔內容清單與批量搜尋 | `store/automation/zip_content_search.py` | 175 | openpyxl, pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 審計紀錄欄位完整度檢查 | `store/database/audit_trail_check.py` | 220 | openpyxl, pandas | ✅ 正常 |
 | 🗄️ 資料庫 / SQL | 大型 CSV 分批轉入 SQLite 防爆記憶體 | `store/database/big_csv_to_sqlite.py` | 80 | pandas | ✅ 正常 |
 | 🗄️ 資料庫 / SQL | CSV 欄位型態與空值品質稽核 | `store/database/data_quality_audit.py` | 111 | pandas | ✅ 正常 |
 | 🗄️ 資料庫 / SQL | ERP 匯出檔差異同步 (Upsert) | `store/database/erp_upsert_sync.py` | 145 | pandas | ✅ 正常 |
@@ -16,7 +42,18 @@
 | 🗄️ 資料庫 / SQL | 自動產生假測試數據填入 SQLite | `store/database/fake_test_data.py` | 133 | 標準庫 | ✅ 正常 |
 | 🗄️ 資料庫 / SQL | Excel 欄位對照規則匯入 DB 自動清洗 | `store/database/mapping_rules_import.py` | 146 | pandas | ✅ 正常 |
 | 🗄️ 資料庫 / SQL | 客戶主檔 (Vendor/Customer Master) 模糊去重 | `store/database/master_fuzzy_dedupe.py` | 161 | openpyxl, pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 遷移前後控制總數核對 | `store/database/mig_control_totals.py` | 183 | openpyxl, pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 遷移日期格式日月倒轉偵測 | `store/database/mig_date_swap.py` | 277 | openpyxl, pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 切換日 Delta 資料核對 | `store/database/mig_delta_check.py` | 290 | openpyxl, pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 主從單據完整性核對 | `store/database/mig_header_lines.py` | 257 | openpyxl, pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 主檔遷移逐欄核對報告 | `store/database/mig_master_compare.py` | 279 | openpyxl, pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 遷移程式拒絕檔原因彙總 | `store/database/mig_reject_summary.py` | 208 | openpyxl, pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 多輪試遷移結果比較表 | `store/database/mig_round_compare.py` | 217 | openpyxl, pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 遷移抽樣核對表產生器 | `store/database/mig_sample_sheet.py` | 297 | openpyxl, pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 遷移後文字截斷偵測 | `store/database/mig_truncation.py` | 283 | openpyxl, pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 舊新編號對照表品質檢查 | `store/database/mig_xref_quality.py` | 219 | openpyxl, pandas | ✅ 正常 |
 | 🗄️ 資料庫 / SQL | 資料庫重複主鍵 / 孤兒紀錄檢查 | `store/database/orphan_check.py` | 96 | pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 參數表改動前後追蹤 | `store/database/param_change_track.py` | 293 | openpyxl, pandas | ✅ 正常 |
 | 🗄️ 資料庫 / SQL | 資料庫結構 (Schema) 自動產生中文 MD | `store/database/schema_to_markdown.py` | 93 | 標準庫 | ✅ 正常 |
 | 🗄️ 資料庫 / SQL | 資料庫歷史快照自動滾動清理 | `store/database/snapshot_rotation.py` | 93 | 標準庫 | ✅ 正常 |
 | 🗄️ 資料庫 / SQL | SQL 語句批次執行器（讀 `.sql` 檔） | `store/database/sql_batch_runner.py` | 96 | 標準庫 | ✅ 正常 |
@@ -25,16 +62,41 @@
 | 🗄️ 資料庫 / SQL | 兩份 SQLite 資料庫差異比較工具 | `store/database/sqlite_db_compare.py` | 142 | openpyxl, pandas | ✅ 正常 |
 | 🗄️ 資料庫 / SQL | SQLite 轉存 JSON / SQL Dump 匯出器 | `store/database/sqlite_export_json_sql.py` | 75 | 標準庫 | ✅ 正常 |
 | 🗄️ 資料庫 / SQL | SQLite 查詢結果一鍵匯出多表 Excel | `store/database/sqlite_query_to_excel.py` | 123 | openpyxl, pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 測試資料用量登記與防重用工具 | `store/database/uat_data_registry.py` | 151 | openpyxl, pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 正式資料抽樣並保留關聯關係 | `store/database/uat_sample_with_links.py` | 173 | openpyxl, pandas | ✅ 正常 |
+| 🗄️ 資料庫 / SQL | 大量交易壓力測試檔產生器 | `store/database/uat_volume_csv.py` | 84 | 標準庫 | ✅ 正常 |
 | 📊 Excel / 對數 | 動態下拉選單 (Data Validation) 批量加入 | `store/excel/add_dropdowns.py` | 112 | openpyxl | ✅ 正常 |
 | 📊 Excel / 對數 | 金額大寫英文 / 繁體中文自動轉換欄 | `store/excel/amount_in_words.py` | 206 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 審批流程歷史核對 | `store/excel/approval_history_check.py` | 267 | openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | 銀行存款餘額調節表 (Bank Rec Template) | `store/excel/bank_reconciliation.py` | 169 | openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | 批量清理空格、全形字元與文字數字 | `store/excel/clean_text_numbers.py` | 107 | openpyxl | ✅ 正常 |
 | 📊 Excel / 對數 | 兩份 Excel 欄位結構與數值差異比較 | `store/excel/compare_workbooks.py` | 135 | openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | 跨月份歷史交易 SQL 快速對數 | `store/excel/cross_month_recon.py` | 122 | pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 上線切換清單關鍵路徑計算 | `store/excel/cutover_critical_path.py` | 258 | openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | 敏感資料匿名化工具 (Data Masking) | `store/excel/data_masking.py` | 172 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 缺陷帳齡與 SLA 逾期報告 | `store/excel/defect_aging_sla.py` | 224 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 缺陷預計關閉日期推算 | `store/excel/defect_close_forecast.py` | 210 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 每日缺陷趨勢與未關閉曲線 | `store/excel/defect_daily_trend.py` | 217 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 重複缺陷偵測 | `store/excel/defect_duplicates.py` | 195 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 缺陷熱點矩陣報告 | `store/excel/defect_heatmap.py` | 211 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 失敗個案未開缺陷檢查 | `store/excel/defect_missing_for_fails.py` | 202 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 缺陷描述完整度評分 | `store/excel/defect_quality_score.py` | 183 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 缺陷重開率分析 | `store/excel/defect_reopen_rate.py` | 225 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 缺陷重測清單按版本產生 | `store/excel/defect_retest_list.py` | 213 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 缺陷根本原因分類建議 | `store/excel/defect_root_cause.py` | 196 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 缺陷清單匯出檔標準化 | `store/excel/defect_standardize.py` | 216 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 缺陷狀態跳步檢查 | `store/excel/defect_status_jumps.py` | 219 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 供應商缺陷回覆檔對照更新 | `store/excel/defect_vendor_reply.py` | 203 | openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | Excel 批量加上/更新自動欄寬與凍結標題 | `store/excel/excel_autofit_freeze.py` | 136 | openpyxl | ✅ 正常 |
+| 📊 Excel / 對數 | Excel 批次填表機（一列資料一份表） | `store/excel/excel_batch_fill.py` | 202 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 多份 Excel 指定範圍快照存檔 | `store/excel/excel_cell_snapshot.py` | 233 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | Excel 問卷回收彙總與漏填檢查 | `store/excel/excel_form_collect.py` | 236 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | Excel 同列公式一致性檢查 | `store/excel/excel_formula_consistency.py` | 170 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | Excel 硬編碼數字公式檢查 | `store/excel/excel_hardcoded_numbers.py` | 156 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | Excel 隱藏工作表與隱藏資料稽核 | `store/excel/excel_hidden_audit.py` | 167 | openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | 批量合併 Excel / CSV | `store/excel/excel_merger.py` | 49 | pandas | ✅ 正常 |
 | 📊 Excel / 對數 | Excel / CSV 雙表對數 (Reconciliation) | `store/excel/excel_reconcile.py` | 86 | pandas | ✅ 正常 |
+| 📊 Excel / 對數 | Excel 檔案密碼保護與巨集清單 | `store/excel/excel_security_list.py` | 149 | lxml, openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | 單一 Excel 檔案瘦身與格式垃圾清理 | `store/excel/excel_slim_cleanup.py` | 122 | openpyxl | ✅ 正常 |
 | 📊 Excel / 對數 | Excel 大型檔案轉輕量 Parquet/CSV | `store/excel/excel_to_csv_parquet.py` | 100 | pandas | ✅ 正常 |
 | 📊 Excel / 對數 | Excel 日期時間序列補齊 (填補缺失月份) | `store/excel/fill_missing_months.py` | 134 | openpyxl, pandas | ✅ 正常 |
@@ -42,19 +104,62 @@
 | 📊 Excel / 對數 | 自動套用會計專業排版與條件格式 | `store/excel/format_accounting.py` | 106 | openpyxl | ✅ 正常 |
 | 📊 Excel / 對數 | Excel 跨工作表公式依賴關係清單 | `store/excel/formula_dependency_map.py` | 168 | lxml, openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | 智能模糊比對 (Fuzzy Match 供應商名) | `store/excel/fuzzy_match_names.py` | 103 | pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 上線後首日核對清單產生器 | `store/excel/golive_day1_checklist.py` | 205 | openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | Intercompany 集團往來對帳表 | `store/excel/ic_recon.py` | 119 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 已離職與停用用戶權限覆核 | `store/excel/leaver_access_review.py` | 250 | openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | Excel 多工作表一鍵合併成單一總表 | `store/excel/merge_sheets.py` | 104 | openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | 自動產生月度趨勢圖並嵌入 Excel | `store/excel/monthly_trend_chart.py` | 114 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 角色權限矩陣與系統匯出比較 | `store/excel/perm_matrix_compare.py` | 197 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 正面與負面權限個案自動產生 | `store/excel/perm_test_cases.py` | 197 | openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | 多維度樞紐匯總 (Pivot Summary Generator) | `store/excel/pivot_summary.py` | 110 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 新舊報表數值自動比對 | `store/excel/report_diff.py` | 270 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 報表權限過濾結果核對 | `store/excel/report_role_filter.py` | 227 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 報表欄位規格符合度檢查 | `store/excel/report_spec_check.py` | 254 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 報表總數回溯交易明細核對 | `store/excel/report_total_trace.py` | 243 | openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | Excel 內含公式錯誤 (#REF/#DIV/0/#N/A) 掃描 | `store/excel/scan_formula_errors.py` | 99 | openpyxl | ✅ 正常 |
 | 📊 Excel / 對數 | Excel 工作表批量轉獨立 CSV (UTF-8 BOM) | `store/excel/sheets_to_csv.py` | 75 | openpyxl | ✅ 正常 |
+| 📊 Excel / 對數 | 職責分離 (SoD) 衝突檢查 | `store/excel/sod_conflicts.py` | 201 | openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | 總表按部門 / 客戶自動分拆成多份獨立 Excel | `store/excel/split_by_column.py` | 100 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 臨時權限到期與回收檢查 | `store/excel/temp_access_expiry.py` | 223 | openpyxl, pandas | ✅ 正常 |
 | 📊 Excel / 對數 | 三方對數 (PO vs GRN vs Invoice) | `store/excel/three_way_match.py` | 134 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 培訓出席與測試資格核對 | `store/excel/training_check.py` | 205 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | UAT 測試帳戶準備狀況檢查 | `store/excel/uat_account_ready.py` | 227 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 按測試員能力與時間自動分派個案 | `store/excel/uat_assign_testers.py` | 209 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 故意錯誤資料包產生器（負面測試） | `store/excel/uat_bad_data_pack.py` | 247 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 邊界值個案自動產生器 | `store/excel/uat_boundary_cases.py` | 229 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 測試進度 Burndown 與預計完成日 | `store/excel/uat_burndown.py` | 232 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 測試個案品質檢查 (Lint) | `store/excel/uat_case_lint.py` | 195 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 需求清單自動展開成 UAT 測試個案骨架 | `store/excel/uat_case_skeleton.py` | 184 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 兩版測試個案差異報告 | `store/excel/uat_case_version_diff.py` | 209 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 變更請求影響範圍分析 | `store/excel/uat_change_impact.py` | 247 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 測試資料完整性預檢 | `store/excel/uat_data_precheck.py` | 209 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 月尾年尾日期邊界資料集 | `store/excel/uat_date_boundaries.py` | 127 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 決策表轉測試個案 | `store/excel/uat_decision_table.py` | 248 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | UAT 開始準則 (Entry Criteria) 檢查 | `store/excel/uat_entry_criteria.py` | 214 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | UAT 完成準則 (Exit Criteria) 評估 | `store/excel/uat_exit_criteria.py` | 247 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | UAT 供應商主檔假資料產生器 | `store/excel/uat_fake_vendors.py` | 114 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 個案反覆結果 (Flaky) 偵測 | `store/excel/uat_flaky_cases.py` | 210 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 多幣別測試交易與預期本位幣金額 | `store/excel/uat_fx_expected.py` | 195 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 測試結果與系統操作紀錄時間配對 | `store/excel/uat_match_system_log.py` | 211 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 測試執行紀錄由 CSV 匯入主表 | `store/excel/uat_merge_results.py` | 211 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | Pairwise 組合測試個案產生器 | `store/excel/uat_pairwise_cases.py` | 200 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 風險為本測試優先次序計算 | `store/excel/uat_risk_priority.py` | 209 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | UAT 風險與問題登記分析 | `store/excel/uat_risk_register.py` | 231 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 多輪 UAT 結果比較報告 | `store/excel/uat_rounds_compare.py` | 211 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 由欄位規格表自動產生合規測試列 | `store/excel/uat_rows_from_spec.py` | 246 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 需求追蹤矩陣 (RTM) 覆蓋率檢查 | `store/excel/uat_rtm_coverage.py` | 196 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | UAT 排程依賴次序計算 | `store/excel/uat_schedule_order.py` | 216 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 相似測試個案偵測與合併建議 | `store/excel/uat_similar_cases.py` | 193 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 特殊字元與中英混合文字測試包 | `store/excel/uat_special_text.py` | 113 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 狀態流程轉換個案產生器 | `store/excel/uat_state_cases.py` | 201 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 用戶回饋問卷結果分析 | `store/excel/uat_survey_analysis.py` | 219 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | 執行時間超出估時分析 | `store/excel/uat_time_overrun.py` | 207 | openpyxl, pandas | ✅ 正常 |
+| 📊 Excel / 對數 | UAT 銷售與採購交易鏈資料產生器 | `store/excel/uat_transaction_chain.py` | 128 | openpyxl, pandas | ✅ 正常 |
 | 🧾 發票 / PDF | 銀行月結單 PDF 自動提取交易轉 Excel | `store/invoice_pdf/bank_statement_pdf_to_excel.py` | 180 | openpyxl, pandas, pdfplumber | ✅ 正常 |
-| 🧾 發票 / PDF | 個人/公司信用卡帳單分類與核對 | `store/invoice_pdf/credit_card_categorise.py` | 107 | openpyxl, pandas | ✅ 正常 |
 | 🧾 發票 / PDF | 重複發票 / 重複報銷自動偵測 | `store/invoice_pdf/duplicate_invoices.py` | 128 | openpyxl, pandas | ✅ 正常 |
 | 🧾 發票 / PDF | 圖片 / 單據相轉 PDF | `store/invoice_pdf/images_to_pdf.py` | 106 | PIL, pypdf | ✅ 正常 |
 | 🧾 發票 / PDF | 發票 / 開支明細彙總報表 | `store/invoice_pdf/invoice_csv_summary.py` | 74 | pandas | ✅ 正常 |
+| 🧾 發票 / PDF | 發票 PDF 輸出內容核對 | `store/invoice_pdf/invoice_pdf_verify.py` | 256 | openpyxl, pandas, pypdf | ✅ 正常 |
 | 🧾 發票 / PDF | 批量產生標準發票 / 收據 Word 檔 | `store/invoice_pdf/invoice_receipt_generator.py` | 187 | docx, pandas | ✅ 正常 |
 | 🧾 發票 / PDF | 兩份 PDF 文字差異比較 | `store/invoice_pdf/pdf_compare.py` | 112 | openpyxl, pdfplumber, pypdf | ✅ 正常 |
 | 🧾 發票 / PDF | PDF 壓縮瘦身 | `store/invoice_pdf/pdf_compress.py` | 101 | PIL, pypdf | ✅ 正常 |
@@ -72,14 +177,26 @@
 | 💰 稅務 / 財務 | 應計費用 (Accrual) 月底沖銷追蹤 | `store/tax_finance/accrual_reversal_tracker.py` | 101 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 應收 / 應付帳齡分析（AR / AP，可自訂欄位） | `store/tax_finance/aging_report.py` | 127 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 資料表異常數值偵測 (Z-Score / IQR) | `store/tax_finance/amount_anomaly_detect.py` | 131 | numpy, openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 審批額度邊界測試矩陣 | `store/tax_finance/approval_limit_cases.py` | 220 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 應收帳齡分析（AR 簡易版，自動讀 data_in） | `store/tax_finance/ar_aging_report.py` | 105 | pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 隨機抽樣工具 (Audit Sampling Generator) | `store/tax_finance/audit_sampling.py` | 177 | numpy, openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 銀行付款檔測試驗證器 | `store/tax_finance/bank_file_check.py` | 291 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | Benford 首位數分布審計檢查 | `store/tax_finance/benford_check.py` | 231 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 損益兩平點 (Break-even) 敏感度分析 | `store/tax_finance/breakeven_sensitivity.py` | 116 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | Budget vs Actual 預算差異分析表 | `store/tax_finance/budget_vs_actual.py` | 104 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 現金流預測準確度回顧 | `store/tax_finance/cash_forecast_review.py` | 223 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 期間關閉後入帳測試分析 | `store/tax_finance/closed_period_test.py` | 215 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 會計科目表 (COA) 健康檢查 | `store/tax_finance/coa_health_check.py` | 270 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 員工佣金 / 花紅階梯式計算器 | `store/tax_finance/commission_tiers.py` | 127 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 集團合併抵銷分錄試算 | `store/tax_finance/consolidation_elim.py` | 246 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 共用成本分攤計算器 | `store/tax_finance/cost_allocation.py` | 242 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 客戶付款行為評分表 | `store/tax_finance/customer_payment_score.py` | 231 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 遞延收入確認時間表 | `store/tax_finance/deferred_revenue.py` | 270 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 固定資產折舊計算表 (直線法 / 餘額遞減) | `store/tax_finance/depreciation_calc.py` | 57 | pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 單據編號連續性與重複測試 | `store/tax_finance/doc_number_check.py` | 231 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 壞帳撥備矩陣 (ECL 預期信用損失) | `store/tax_finance/ecl_provision_matrix.py` | 161 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 員工報銷單據合規檢查 | `store/tax_finance/expense_claim_check.py` | 144 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 期間費用異常變動解釋清單 | `store/tax_finance/expense_flux_review.py` | 230 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 常用財務比率快速計算器 | `store/tax_finance/financial_ratios.py` | 43 | 標準庫 | ✅ 正常 |
 | 💰 稅務 / 財務 | 外幣餘額月底匯率重估 (FX Revaluation) | `store/tax_finance/fx_revaluation.py` | 111 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 香港利得稅（兩級制 8.25% / 16.5%）試算表 | `store/tax_finance/hk_profits_tax.py` | 113 | 標準庫 | ✅ 正常 |
@@ -89,13 +206,27 @@
 | 💰 稅務 / 財務 | Journal Entry (JE) 借貸平衡檢查 | `store/tax_finance/je_balance_check.py` | 103 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 應計薪金與年假撥備計算 (Leave Provision) | `store/tax_finance/leave_provision.py` | 118 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 簡易記帳 SQLite CLI / CSV 雙向同步 | `store/tax_finance/ledger_cli.py` | 180 | 標準庫 | ✅ 正常 |
+| 💰 稅務 / 財務 | 貸款還款表與提早還款比較 | `store/tax_finance/loan_schedule.py` | 143 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 固定資產遷移核對工具 | `store/tax_finance/mig_fixed_assets.py` | 248 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 庫存數量與成本遷移核對 | `store/tax_finance/mig_inventory.py` | 244 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 未清 AR / AP 項目遷移核對 | `store/tax_finance/mig_open_items.py` | 291 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 期初餘額遷移核對 (GL Opening Balance) | `store/tax_finance/mig_opening_balance.py` | 246 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 香港薪資與強積金 (MPF) 供款自動核對 | `store/tax_finance/mpf_check.py` | 140 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 並行運行每日結果比較 (Parallel Run) | `store/tax_finance/parallel_run_compare.py` | 258 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 付款分拆避開審批上限偵測 | `store/tax_finance/payment_split_detect.py` | 235 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | Word 薪資單 (Payslip) 批量個人化生成 | `store/tax_finance/payslip_generator.py` | 157 | docx, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 損益表同比 / 環比變動分析 (YoY / MoM) | `store/tax_finance/pl_yoy_mom.py` | 130 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | 預付費用 (Prepayment) 攤銷時間表 | `store/tax_finance/prepayment_schedule.py` | 131 | openpyxl, pandas | ✅ 正常 |
 | 💰 稅務 / 財務 | Trial Balance 一鍵映射至 P&L / BS | `store/tax_finance/tb_to_financials.py` | 142 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 信貸額度測試情景資料產生器 | `store/tax_finance/uat_credit_limit_cases.py` | 113 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 付款條款到期日預期結果計算表 | `store/tax_finance/uat_due_date_expected.py` | 213 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 折扣與稅額捨入測試資料矩陣 | `store/tax_finance/uat_rounding_matrix.py` | 138 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 供應商付款習慣與集中度分析 | `store/tax_finance/vendor_payment_profile.py` | 224 | openpyxl, pandas | ✅ 正常 |
+| 💰 稅務 / 財務 | 營運資金天數 (DSO DPO DIO) 趨勢 | `store/tax_finance/working_capital_days.py` | 224 | openpyxl, pandas | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | 上市公司公告 / 財報 PDF 連結收集 | `store/web/announcement_pdf_links.py` | 107 | bs4, pandas, requests | ✅ 正常 |
+| 🌐 網頁 / 爬蟲 | JSON API 回應結構比較 | `store/web/api_json_compare.py` | 167 | openpyxl, pandas | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | 公開 API JSON 數據定期抓取消化 | `store/web/api_json_to_table.py` | 129 | pandas, requests | ✅ 正常 |
+| 🌐 網頁 / 爬蟲 | API UAT 個案批量執行器 | `store/web/api_uat_runner.py` | 241 | openpyxl, pandas, requests | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | 網站連結死鏈 (404 Broken Link) 檢查 | `store/web/broken_link_checker.py` | 138 | bs4, pandas, requests | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | 公開銀行定期存款利率比較表 | `store/web/deposit_rate_compare.py` | 206 | bs4, openpyxl, pandas, requests | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | 每日外幣匯率自動抓取存 Excel | `store/web/fx_rates_scraper.py` | 129 | bs4, pandas, requests | ✅ 正常 |
@@ -104,6 +235,7 @@
 | 🌐 網頁 / 爬蟲 | 公開網頁 HTML 表格一鍵轉 Excel | `store/web/html_table_to_excel.py` | 91 | pandas, requests | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | 網頁圖片批量下載與自動分類 | `store/web/image_downloader.py` | 177 | bs4, requests | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | 招聘網站會計/財務職位薪酬市場抓取 | `store/web/job_salary_scraper.py` | 210 | bs4, openpyxl, pandas, requests | ✅ 正常 |
+| 🌐 網頁 / 爬蟲 | 登入紀錄異常測試報告 | `store/web/login_log_check.py` | 244 | openpyxl, pandas | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | 競爭對手服務/定價頁面變更通知 | `store/web/page_change_monitor.py` | 160 | requests | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | PDF 公開報告目錄與關鍵字快速檢索 | `store/web/pdf_report_search.py` | 193 | openpyxl, pandas, pypdf, requests | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | 電商 / 供應商商品價格變動追蹤 | `store/web/price_change_tracker.py` | 115 | bs4, pandas, requests | ✅ 正常 |
@@ -111,27 +243,44 @@
 | 🌐 網頁 / 爬蟲 | RSS 新聞摘要自動收集器 | `store/web/rss_digest.py` | 150 | lxml, requests | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | Sitemap.xml 網站全頁清單匯出 | `store/web/sitemap_export.py` | 186 | lxml, openpyxl, pandas, requests | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | 股票收市價與股息歷史抓取 | `store/web/stock_price_history.py` | 139 | pandas, requests | ✅ 正常 |
+| 🌐 網頁 / 爬蟲 | 測試環境開工前健康檢查 | `store/web/uat_env_health.py` | 202 | openpyxl, pandas, requests | ✅ 正常 |
+| 🌐 網頁 / 爬蟲 | 瀏覽器 HAR 檔慢請求與錯誤分析 | `store/web/uat_har_analyzer.py` | 127 | openpyxl, pandas | ✅ 正常 |
+| 🌐 網頁 / 爬蟲 | 應用程式日誌錯誤摘要 | `store/web/uat_log_errors.py` | 161 | openpyxl, pandas | ✅ 正常 |
+| 🌐 網頁 / 爬蟲 | 多語言畫面文字匯出檔檢查 | `store/web/ui_translation_check.py` | 216 | openpyxl, pandas | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | 多網頁 Batch 狀態碼與載入時間檢測 | `store/web/url_health_check.py` | 164 | openpyxl, pandas, requests | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | 網頁 PDF / Excel 附件批量下載器 | `store/web/web_attachment_downloader.py` | 134 | bs4, pandas, requests | ✅ 正常 |
 | 🌐 網頁 / 爬蟲 | 網頁文字轉乾淨 Markdown 存檔 | `store/web/web_to_markdown.py` | 183 | bs4, requests | ✅ 正常 |
 | 📝 Word / 文件 | 審計詢證函 (Confirmation) 批量生成 | `store/word/audit_confirmations.py` | 175 | docx, pandas | ✅ 正常 |
 | 📝 Word / 文件 | 雙語 (中/英) 合約段落並排對照表 | `store/word/bilingual_side_by_side.py` | 143 | docx | ✅ 正常 |
+| 📝 Word / 文件 | 合約到期與續約通知日曆檔 | `store/word/contract_calendar.py` | 247 | openpyxl, pandas | ✅ 正常 |
 | 📝 Word / 文件 | Word 合同關鍵條款/日期/金額抽取 | `store/word/contract_terms_extractor.py` | 108 | docx, pandas | ✅ 正常 |
+| 📝 Word / 文件 | 已知問題清單自動產生 | `store/word/defect_known_issues.py` | 165 | docx, pandas | ✅ 正常 |
+| 📝 Word / 文件 | 版本說明與缺陷清單交叉核對 | `store/word/defect_release_note_check.py` | 201 | docx, openpyxl, pandas | ✅ 正常 |
 | 📝 Word / 文件 | Word 註解 (Comments) 抽取出 Excel 追蹤表 | `store/word/docx_comments_extract.py` | 165 | lxml, openpyxl, pandas | ✅ 正常 |
 | 📝 Word / 文件 | 兩份 Word 文件文字差異比對報告 | `store/word/docx_compare_report.py` | 121 | docx | ✅ 正常 |
 | 📝 Word / 文件 | Word 文件圖片批量抽取另存資料夾 | `store/word/docx_extract_images.py` | 75 | 標準庫 | ✅ 正常 |
 | 📝 Word / 文件 | Word 內所有超連結抽出並驗證有效性 | `store/word/docx_link_checker.py` | 154 | lxml, openpyxl, pandas, requests | ✅ 正常 |
 | 📝 Word / 文件 | Word 文件批量轉純文字 / Markdown | `store/word/docx_to_markdown.py` | 124 | docx | ✅ 正常 |
 | 📝 Word / 文件 | Word 批量加上機密浮水印 / 頁尾免責聲明 | `store/word/docx_watermark_footer.py` | 107 | docx | ✅ 正常 |
+| 📝 Word / 文件 | Go / No-Go 決策資料包 | `store/word/go_nogo_pack.py` | 224 | docx, pandas | ✅ 正常 |
 | 📝 Word / 文件 | Excel 名單批量套印 Word 信件/通知書 | `store/word/mail_merge_letters.py` | 146 | docx, pandas | ✅ 正常 |
 | 📝 Word / 文件 | 會議紀錄 Word 自動產生 Action Items 表 | `store/word/meeting_action_items.py` | 134 | docx, pandas | ✅ 正常 |
 | 📝 Word / 文件 | 多份 Word 文件自動合併成一本 | `store/word/merge_word_docs.py` | 81 | docx | ✅ 正常 |
 | 📝 Word / 文件 | 自動產生月度工作報告 Word 封面與目錄 | `store/word/monthly_report_cover.py` | 160 | docx, pandas | ✅ 正常 |
 | 📝 Word / 文件 | 財務摘要自動填入 Word 月結報告 | `store/word/monthly_report_filler.py` | 160 | docx, pandas | ✅ 正常 |
+| 📝 Word / 文件 | UAT 簽收 Word 批量填寫 | `store/word/signoff_word_fill.py` | 214 | docx, pandas | ✅ 正常 |
 | 📝 Word / 文件 | 報表 FAQ / SOP 手冊自動由 JSON 生成 Word | `store/word/sop_from_json.py` | 167 | docx | ✅ 正常 |
+| 📝 Word / 文件 | 會議紀錄抽取驗收條件清單 | `store/word/uat_acceptance_from_minutes.py` | 138 | docx, openpyxl, pandas | ✅ 正常 |
+| 📝 Word / 文件 | UAT 每日狀態報告產生器 | `store/word/uat_daily_report.py` | 239 | docx, pandas | ✅ 正常 |
+| 📝 Word / 文件 | 截圖證據自動編成 Word 報告 | `store/word/uat_evidence_report.py` | 191 | PIL, docx, pandas | ✅ 正常 |
+| 📝 Word / 文件 | UAT 經驗總結報告初稿 | `store/word/uat_lessons_report.py` | 236 | docx, pandas | ✅ 正常 |
+| 📝 Word / 文件 | 用戶故事轉 Given-When-Then 格式 | `store/word/uat_story_to_gwt.py` | 148 | docx, pandas | ✅ 正常 |
 | 📝 Word / 文件 | Word 批量文字取代 (合約年度/公司名) | `store/word/word_batch_replace.py` | 153 | docx, openpyxl | ✅ 正常 |
 | 📝 Word / 文件 | Word 文件字數、標題結構與圖片統計 | `store/word/word_doc_stats.py` | 110 | docx, pandas | ✅ 正常 |
+| 📝 Word / 文件 | Word 文件樣式一致性檢查 | `store/word/word_style_check.py` | 171 | docx, openpyxl, pandas | ✅ 正常 |
 | 📝 Word / 文件 | Word 內所有表格批量提取轉 Excel | `store/word/word_tables_to_excel.py` | 124 | docx, openpyxl, pandas | ✅ 正常 |
+| 📝 Word / 文件 | Word 範本變數檢查器 | `store/word/word_template_vars.py` | 208 | docx, openpyxl, pandas | ✅ 正常 |
+| 📝 Word / 文件 | Word 詞彙與公司名稱用字檢查 | `store/word/word_terms_check.py` | 224 | docx, openpyxl, pandas | ✅ 正常 |
 
 ---
 
@@ -217,6 +366,81 @@ python store/automation/auto_doc_generator.py
 
 ---
 
+## 設定值環境比較 (UAT 對 PROD)
+
+- **檔案路徑**：`store/automation/config_env_compare.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：215 行 · 10744 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較兩個環境匯出設定，分開預期不同同未批准差異，並遮住含密碼字眼嘅值。
+
+> **程式碼內註解（Docstring）**：
+> 設定值環境比較 (UAT 對 PROD) (covers n300_py_102)
+> 
+> 比較兩個環境匯出設定，分開預期不同同未批准差異，並遮住含密碼字眼嘅值。
+> 
+> Input :
+>     --uat        UAT 設定匯出表，欄位：Key、Value（必填）
+>     --prod       PROD 設定匯出表，欄位：Key、Value（必填）
+>     --approved   已批准差異表，欄位：Key，可加 Reason（Key 可以用 *）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Config_Compare.xlsx，工作表：Differences、Summary；含密碼字眼嘅值會遮住
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python config_env_compare.py --uat uat.xlsx --prod prod.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `fnmatch`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--uat` | `-` | UAT 設定匯出表，欄位：Key、Value（必填） |
+| `--prod` | `-` | PROD 設定匯出表，欄位：Key、Value（必填） |
+| `--approved` | `-` | 已批准差異表，欄位：Key，可加 Reason（Key 可以用 *） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def out_path(out, src, name)`（第 101 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 113 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def show(v)`（第 153 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 158 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 172 行）
+- 函式 `def main()`（第 197 行）
+
+## 執行方式
+```powershell
+python store/automation/config_env_compare.py --uat <值> --prod <值>
+```
+
+---
+
 ## 稅期 / 月結死線提醒清單產生器
 
 - **檔案路徑**：`store/automation/deadline_reminder.py`
@@ -280,6 +504,1845 @@ python store/automation/auto_doc_generator.py
 ## 執行方式
 ```powershell
 python store/automation/deadline_reminder.py --file <值> --days <值>
+```
+
+---
+
+## EML 附件批量抽取與分類
+
+- **檔案路徑**：`store/automation/eml_extract_attachments.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：163 行 · 7377 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由 EML 檔抽出附件，按月份同檔案類型另存，遇同名檔會自動加編號。
+
+> **程式碼內註解（Docstring）**：
+> EML 附件批量抽取與分類 (covers n300_py_126)
+> 
+> 由 EML 檔抽出附件，按月份同檔案類型另存，遇同名檔會自動加編號。
+> 
+> Input :
+>     --folder     EML 檔資料夾（必填）
+>     --types      只抽取呢啲類型，用 ; 分隔，例如 pdf;xlsx（留空全部抽取）
+>     --inline     連內文圖片一齊抽取
+> Output:
+>     Email_Attachments 資料夾：年月 / 檔案類型，另有 Index.xlsx；危險檔案類型會略過
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python eml_extract_attachments.py --folder folder
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `open()` 讀取檔案
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- `q.write_bytes()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `email`, `hashlib`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | EML 檔資料夾（必填） |
+| `--types` | `-` | 只抽取呢啲類型，用 ; 分隔，例如 pdf;xlsx（留空全部抽取） |
+| `--inline` | `-` | 連內文圖片一齊抽取 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def txt(v)`（第 33 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def many(v)`（第 42 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def files(folder)`（第 47 行）
+- 函式 `def out_path(out, src, name)`（第 58 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 70 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 110 行）
+- 函式 `def main()`（第 147 行）
+
+## 執行方式
+```powershell
+python store/automation/eml_extract_attachments.py --folder <值> --types <值>
+```
+
+---
+
+## 電郵 EML 檔批量整理成清單
+
+- **檔案路徑**：`store/automation/eml_index.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：163 行 · 7151 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+讀取另存嘅 EML 檔，抽取日期、寄件人、主旨同附件名，方便整理審計證據。
+
+> **程式碼內註解（Docstring）**：
+> 電郵 EML 檔批量整理成清單 (covers n300_py_125)
+> 
+> 讀取另存嘅 EML 檔，抽取日期、寄件人、主旨同附件名，方便整理審計證據。
+> 
+> Input :
+>     --folder     EML 檔資料夾（必填）
+>     --word       主旨或內文關鍵字，多個用 ; 分隔（只列出符合嘅電郵）
+> Output:
+>     Email_Index.xlsx，有日期、寄件人、收件人、主旨、附件名同內文開頭
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python eml_index.py --folder folder
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `open()` 讀取檔案
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `email`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | EML 檔資料夾（必填） |
+| `--word` | `-` | 主旨或內文關鍵字，多個用 ; 分隔（只列出符合嘅電郵） |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 26 行）
+- 函式 `def txt(v)`（第 31 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def many(v)`（第 40 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def files(folder)`（第 45 行）
+- 函式 `def out_path(out, src, name)`（第 56 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 68 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 108 行）
+- 函式 `def main()`（第 148 行）
+
+## 執行方式
+```powershell
+python store/automation/eml_index.py --folder <值> --word <值>
+```
+
+---
+
+## 資料夾重複檔案搜尋報告
+
+- **檔案路徑**：`store/automation/find_duplicate_files.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：151 行 · 6462 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按大小同雜湊值搵出內容相同檔案，只列報告同可節省空間，唔會自動刪除。
+
+> **程式碼內註解（Docstring）**：
+> 資料夾重複檔案搜尋報告 (covers n300_py_121)
+> 
+> 按大小同雜湊值搵出內容相同檔案，只列報告同可節省空間，唔會自動刪除。
+> 
+> Input :
+>     --folder     要搜尋嘅資料夾（必填）
+>     --min-kb     細過幾多 KB 就唔理（預設 1）
+> Output:
+>     Duplicate_Files.xlsx，每組相同內容檔案同可節省空間；唔會刪除任何檔案
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python find_duplicate_files.py --folder folder
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `open()` 讀取檔案
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `hashlib`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | 要搜尋嘅資料夾（必填） |
+| `--min-kb` | `1` | 細過幾多 KB 就唔理 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def files(folder)`（第 33 行）
+- 函式 `def out_path(out, src, name)`（第 44 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 56 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 96 行）
+- 函式 `def main()`（第 136 行）
+
+## 執行方式
+```powershell
+python store/automation/find_duplicate_files.py --folder <值> --min-kb <值>
+```
+
+---
+
+## 資料夾結構前後快照比較
+
+- **檔案路徑**：`store/automation/folder_snapshot.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：209 行 · 10031 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+記錄資料夾清單，下次執行列出新增、刪除、搬動同修改檔案。
+
+> **程式碼內註解（Docstring）**：
+> 資料夾結構前後快照比較 (covers n300_py_123)
+> 
+> 記錄資料夾清單，下次執行列出新增、刪除、搬動同修改檔案。
+> 
+> Input :
+>     --folder     要記錄嘅資料夾（必填）
+>     --old        上次產生嘅快照檔
+>     --hash       用內容判斷有冇改動（準確但較慢）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Folder_Snapshot.xlsx，工作表：Snapshot、Changes（有 --old 先會比較）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python folder_snapshot.py --folder folder
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `hashlib`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | 要記錄嘅資料夾（必填） |
+| `--old` | `-` | 上次產生嘅快照檔 |
+| `--hash` | `-` | 用內容判斷有冇改動（準確但較慢） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def files(folder)`（第 102 行）
+- 函式 `def out_path(out, src, name)`（第 113 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 125 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 165 行）
+- 函式 `def main()`（第 191 行）
+
+## 執行方式
+```powershell
+python store/automation/folder_snapshot.py --folder <值> --old <值>
+```
+
+---
+
+## CSV 介面檔規格驗證器
+
+- **檔案路徑**：`store/automation/iface_csv_check.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：280 行 · 13564 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+檢查編碼、分隔符、欄數、必填、日期、可選值同結尾控制列，並輸出錯誤明細。
+
+> **程式碼內註解（Docstring）**：
+> CSV 介面檔規格驗證器 (covers n300_py_080)
+> 
+> 檢查編碼、分隔符、欄數、必填、日期、可選值同結尾控制列，並輸出錯誤明細。
+> 
+> Input :
+>     --file       CSV 介面檔（必填）
+>     --spec       規格表，欄位：Field、Type（text / number / date），可加 Required、MaxLen、Values、Format、Unique（必填）
+>     --delimiter  分隔符（Tab 請填 tab）（預設 ,）
+>     --encoding   預期編碼（預設 utf-8）
+>     --trailer    結尾控制列開頭文字，例如 TRL；格式：TRL,列數,總額
+>     --total-col  用嚟核對控制總額嘅欄名
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     CSV_Interface_Check.xlsx，工作表：Errors、Summary
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python iface_csv_check.py --file file.xlsx --spec spec.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `csv`, `datetime`, `decimal`, `io`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--file` | `-` | CSV 介面檔（必填） |
+| `--spec` | `-` | 規格表，欄位：Field、Type（text / number / date），可加 Required、MaxLen、Values、Format、Unique（必填） |
+| `--delimiter` | `,` | 分隔符（Tab 請填 tab） |
+| `--encoding` | `utf-8` | 預期編碼 |
+| `--trailer` | `-` | 結尾控制列開頭文字，例如 TRL；格式：TRL,列數,總額 |
+| `--total-col` | `-` | 用嚟核對控制總額嘅欄名 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 49 行）
+- 函式 `def txt(v)`（第 54 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 63 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 106 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def many(v)`（第 121 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 126 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 138 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 178 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def run(a)`（第 184 行）
+- 函式 `def main()`（第 259 行）
+
+## 執行方式
+```powershell
+python store/automation/iface_csv_check.py --file <值> --spec <值>
+```
+
+---
+
+## 介面重複傳送防護測試分析
+
+- **檔案路徑**：`store/automation/iface_duplicate_post.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：245 行 · 11836 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+分析同一檔案重送後嘅目標交易，確認冇重複入帳並列出疑似重複編號。
+
+> **程式碼內註解（Docstring）**：
+> 介面重複傳送防護測試分析 (covers n300_py_085)
+> 
+> 分析同一檔案重送後嘅目標交易，確認冇重複入帳並列出疑似重複編號。
+> 
+> Input :
+>     --txns       重送後目標系統交易表，欄位：Document、Reference、Amount，可加 Party、Date、Created（必填）
+>     --source     來源檔，欄位：Reference、Amount（用嚟確認冇漏）
+>     --tol        容忍差額（預設 0.01）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Duplicate_Post_Check.xlsx，工作表：Duplicates、Suspected、Source Check
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python iface_duplicate_post.py --txns txns.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--txns` | `-` | 重送後目標系統交易表，欄位：Document、Reference、Amount，可加 Party、Date、Created（必填） |
+| `--source` | `-` | 來源檔，欄位：Reference、Amount（用嚟確認冇漏） |
+| `--tol` | `0.01` | 容忍差額 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def num(series)`（第 104 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 119 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 132 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 144 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def sums(d, cols, amount)`（第 184 行） — 按欄位組合加總，回傳 {(鍵…): 金額}；金額唔係數字就停低。
+- 函式 `def run(a)`（第 197 行）
+- 函式 `def main()`（第 227 行）
+
+## 執行方式
+```powershell
+python store/automation/iface_duplicate_post.py --txns <值> --source <值>
+```
+
+---
+
+## 介面檔固定長度格式驗證器
+
+- **檔案路徑**：`store/automation/iface_fixed_width.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：270 行 · 12457 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按欄位起點、長度同類型規格檢查固定長度文字檔，列出列號、欄位同錯誤原因。
+
+> **程式碼內註解（Docstring）**：
+> 介面檔固定長度格式驗證器 (covers n300_py_079)
+> 
+> 按欄位起點、長度同類型規格檢查固定長度文字檔，列出列號、欄位同錯誤原因。
+> 
+> Input :
+>     --file       固定長度文字檔（必填）
+>     --spec       規格表，欄位：Field、Start、Length、Type（text / number / date），可加 Required、Format（例如 yyyymmdd）、Values（必填）
+>     --length     每列總長度（留空就用規格最尾位置）
+>     --prefix     只檢查以呢啲字開頭嘅列，例如 D
+>     --encoding   檔案編碼，例如 utf-8、big5、cp950（預設 utf-8）
+>     --bytes      按 byte 計位置（主機或銀行檔常用）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Fixed_Width_Check.xlsx，工作表：Errors、Summary
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python iface_fixed_width.py --file file.xlsx --spec spec.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--file` | `-` | 固定長度文字檔（必填） |
+| `--spec` | `-` | 規格表，欄位：Field、Start、Length、Type（text / number / date），可加 Required、Format（例如 yyyymmdd）、Values（必填） |
+| `--length` | `-` | 每列總長度（留空就用規格最尾位置） |
+| `--prefix` | `-` | 只檢查以呢啲字開頭嘅列，例如 D |
+| `--encoding` | `utf-8` | 檔案編碼，例如 utf-8、big5、cp950 |
+| `--bytes` | `-` | 按 byte 計位置（主機或銀行檔常用） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 47 行）
+- 函式 `def txt(v)`（第 52 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 61 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 104 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def many(v)`（第 119 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 124 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 136 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 176 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def run(a)`（第 182 行）
+- 函式 `def main()`（第 249 行）
+
+## 執行方式
+```powershell
+python store/automation/iface_fixed_width.py --file <值> --spec <值>
+```
+
+---
+
+## 介面傳送與接收數量核對
+
+- **檔案路徑**：`store/automation/iface_send_receive.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：223 行 · 11294 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+將來源傳送紀錄同目標接收紀錄按訊息編號配對，列出遺失、重複同延遲訊息。
+
+> **程式碼內註解（Docstring）**：
+> 介面傳送與接收數量核對 (covers n300_py_084)
+> 
+> 將來源傳送紀錄同目標接收紀錄按訊息編號配對，列出遺失、重複同延遲訊息。
+> 
+> Input :
+>     --sent       來源傳送紀錄，欄位：Message ID、Time，可加 Type（必填）
+>     --received   目標接收紀錄，欄位：Message ID、Time，可加 Status（必填）
+>     --max-minutes 超過幾多分鐘當作延遲（預設 15）
+>     --errors     視為失敗嘅接收狀態（預設 Error;Failed;Rejected;失敗）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Interface_Match.xlsx，工作表：Issues、All、By Type
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python iface_send_receive.py --sent sent --received received
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--sent` | `-` | 來源傳送紀錄，欄位：Message ID、Time，可加 Type（必填） |
+| `--received` | `-` | 目標接收紀錄，欄位：Message ID、Time，可加 Status（必填） |
+| `--max-minutes` | `15` | 超過幾多分鐘當作延遲 |
+| `--errors` | `Error;Failed;Rejected;失敗` | 視為失敗嘅接收狀態 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 101 行）
+- 函式 `def day(series)`（第 105 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 118 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 123 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 135 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 175 行）
+- 函式 `def main()`（第 204 行）
+
+## 執行方式
+```powershell
+python store/automation/iface_send_receive.py --sent <值> --received <值>
+```
+
+---
+
+## XML 介面檔 XSD 驗證與摘要
+
+- **檔案路徑**：`store/automation/iface_xml_xsd.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：160 行 · 6879 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+用 XSD 規格批量驗證 XML 檔，列出錯誤行號同重要交易欄位摘要。
+
+> **程式碼內註解（Docstring）**：
+> XML 介面檔 XSD 驗證與摘要 (covers n300_py_081)
+> 
+> 用 XSD 規格批量驗證 XML 檔，列出錯誤行號同重要交易欄位摘要。
+> 
+> Input :
+>     --folder     XML 檔案資料夾（必填）
+>     --xsd        XSD 規格檔（必填）
+>     --fields     要抽取嘅欄位名稱，用 ; 分隔，例如 InvoiceNo;Amount
+> Output:
+>     XML_Check.xlsx，工作表：Files、Errors、Fields
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python iface_xml_xsd.py --folder folder --xsd xsd.xlsx
+> 
+> Dependencies: pandas, openpyxl, lxml
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `lxml` — 第三方功能套件
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | XML 檔案資料夾（必填） |
+| `--xsd` | `-` | XSD 規格檔（必填） |
+| `--fields` | `-` | 要抽取嘅欄位名稱，用 ; 分隔，例如 InvoiceNo;Amount |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def txt(v)`（第 33 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def many(v)`（第 42 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def files(folder)`（第 47 行）
+- 函式 `def out_path(out, src, name)`（第 58 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 70 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 110 行）
+- 函式 `def main()`（第 144 行）
+
+## 執行方式
+```powershell
+python store/automation/iface_xml_xsd.py --folder <值> --xsd <值>
+```
+
+---
+
+## 長路徑與非法檔名檢查
+
+- **檔案路徑**：`store/automation/path_name_check.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：128 行 · 6677 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+掃描資料夾，列出路徑過長、保留字、尾端空格同搬去 SharePoint 可能失敗嘅檔名。
+
+> **程式碼內註解（Docstring）**：
+> 長路徑與非法檔名檢查 (covers n300_py_122)
+> 
+> 掃描資料夾，列出路徑過長、保留字、尾端空格同搬去 SharePoint 可能失敗嘅檔名。
+> 
+> Input :
+>     --folder     要檢查嘅資料夾（必填）
+>     --target     將來目的地路徑，例如 SharePoint 文件庫網址（用嚟估計搬去之後嘅長度）
+>     --max        SharePoint 路徑長度上限（預設 400）
+> Output:
+>     Path_Check.xlsx，列出過長、保留字、特殊字元、尾端空格同大小寫重複；唔會改名
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python path_name_check.py --folder folder
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | 要檢查嘅資料夾（必填） |
+| `--target` | `-` | 將來目的地路徑，例如 SharePoint 文件庫網址（用嚟估計搬去之後嘅長度） |
+| `--max` | `400` | SharePoint 路徑長度上限 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def out_path(out, src, name)`（第 33 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 45 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 85 行）
+- 函式 `def main()`（第 112 行）
+
+## 執行方式
+```powershell
+python store/automation/path_name_check.py --folder <值> --target <值>
+```
+
+---
+
+## QR Code 批量產生標籤檔
+
+- **檔案路徑**：`store/automation/qr_label_sheet.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：310 行 · 13099 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由資產或文件編號批量產生 QR Code，並排入可列印 Excel 標籤表。
+
+> **程式碼內註解（Docstring）**：
+> QR Code 批量產生標籤檔 (covers n300_py_138)
+> 
+> 由資產或文件編號批量產生 QR Code，並排入可列印 Excel 標籤表。
+> 
+> Input :
+>     --data       清單，欄位：Code，可加 Label（必填）
+>     --cols       每行幾多個標籤（預設 3）
+>     --size       QR Code 大細（像素）（預設 110）
+>     --prefix     加喺編號前面嘅文字，例如 https://example.com/asset/
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     QR_Labels.xlsx，A4 可列印標籤表；唔使安裝額外套件，每個內容最多約 210 個英文字
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python qr_label_sheet.py --data data.xlsx
+> 
+> Dependencies: pandas, openpyxl, Pillow
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `PIL` — 第三方功能套件
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `io`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--data` | `-` | 清單，欄位：Code，可加 Label（必填） |
+| `--cols` | `3` | 每行幾多個標籤 |
+| `--size` | `110` | QR Code 大細（像素） |
+| `--prefix` | `-` | 加喺編號前面嘅文字，例如 https://example.com/asset/ |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 46 行）
+- 函式 `def txt(v)`（第 51 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 60 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 103 行）
+- 函式 `def out_path(out, src, name)`（第 107 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def gf_mul(x, y)`（第 122 行）
+- 函式 `def ecc_bytes(data, n)`（第 130 行） — Reed-Solomon 糾錯碼。
+- 函式 `def raw_bits(v)`（第 144 行）
+- 函式 `def qr_matrix(text)`（第 152 行） — 文字轉 QR Code 黑白格（True 係黑），UTF-8 byte mode。
+- 函式 `def run(a)`（第 251 行）
+- 函式 `def main()`（第 291 行）
+
+## 執行方式
+```powershell
+python store/automation/qr_label_sheet.py --data <值> --cols <值>
+```
+
+---
+
+## 報表產生時間基準比較
+
+- **檔案路徑**：`store/automation/report_timing.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：238 行 · 11136 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+匯入各輪報表執行秒數，比較平均、最慢同目標時間，標示變慢項目。
+
+> **程式碼內註解（Docstring）**：
+> 報表產生時間基準比較 (covers n300_py_090)
+> 
+> 匯入各輪報表執行秒數，比較平均、最慢同目標時間，標示變慢項目。
+> 
+> Input :
+>     --log        執行時間表，欄位：Report、Round、Seconds（必填）
+>     --targets    目標表，欄位：Report、Target（秒）
+>     --slower     比上一輪慢幾多百分比先標示（預設 20）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Report_Timing.xlsx，工作表：Compare、Averages、Details
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python report_timing.py --log log.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--log` | `-` | 執行時間表，欄位：Report、Round、Seconds（必填） |
+| `--targets` | `-` | 目標表，欄位：Report、Target（秒） |
+| `--slower` | `20` | 比上一輪慢幾多百分比先標示 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def num(series)`（第 104 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 119 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 131 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 171 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def show(v)`（第 177 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 182 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 196 行）
+- 函式 `def main()`（第 220 行）
+
+## 執行方式
+```powershell
+python store/automation/report_timing.py --log <值> --targets <值>
+```
+
+---
+
+## 測試資料敏感內容掃描
+
+- **檔案路徑**：`store/automation/sensitive_scan.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：181 行 · 8871 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+掃描測試檔入面似電話、電郵、身份證或者戶口號碼嘅內容，只輸出位置同遮蓋值。
+
+> **程式碼內註解（Docstring）**：
+> 測試資料敏感內容掃描 (covers n300_py_101)
+> 
+> 掃描測試檔入面似電話、電郵、身份證或者戶口號碼嘅內容，只輸出位置同遮蓋值。
+> 
+> Input :
+>     --folder     要掃描嘅資料夾（xlsx、csv、txt、docx、json、xml、log）（必填）
+>     --allow      視為測試用嘅電郵網域（預設 example.com;example.org;test.com）
+> Output:
+>     Sensitive_Scan.xlsx，只列位置同遮蓋後嘅值，唔會寫出原文
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python sensitive_scan.py --folder folder
+> 
+> Dependencies: pandas, openpyxl, python-docx
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `load_workbook()` 讀取資料檔
+- `open()` 讀取檔案
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `docx` — 讀寫 Word (.docx) 報表
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | 要掃描嘅資料夾（xlsx、csv、txt、docx、json、xml、log）（必填） |
+| `--allow` | `example.com;example.org;test.com` | 視為測試用嘅電郵網域 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 30 行）
+- 函式 `def txt(v)`（第 35 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def many(v)`（第 44 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def files(folder)`（第 49 行）
+- 函式 `def out_path(out, src, name)`（第 60 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 72 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 112 行）
+- 函式 `def main()`（第 166 行）
+
+## 執行方式
+```powershell
+python store/automation/sensitive_scan.py --folder <值> --allow <值>
+```
+
+---
+
+## 簽收文件齊備檢查
+
+- **檔案路徑**：`store/automation/signoff_docs_check.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：235 行 · 11646 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按模組檢查簽收檔、版本、日期同簽署人欄位，列出仍欠文件嘅部門。
+
+> **程式碼內註解（Docstring）**：
+> 簽收文件齊備檢查 (covers n300_py_111)
+> 
+> 按模組檢查簽收檔、版本、日期同簽署人欄位，列出仍欠文件嘅部門。
+> 
+> Input :
+>     --modules    模組表，欄位：Module，可加 Department、Version（預期版本）（必填）
+>     --folder     簽收文件資料夾（docx / pdf），檔名要包括模組名稱（必填）
+>     --signer     簽署人欄位名稱（預設 簽署人;簽名;Signed-by;Signature）
+>     --date       日期欄位名稱（預設 日期;Date）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Signoff_Check.xlsx，列出欠文件、版本唔啱同未簽部分；掃描 PDF 只能檢查檔名
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python signoff_docs_check.py --modules modules.xlsx --folder folder
+> 
+> Dependencies: pandas, openpyxl, python-docx, pypdf
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+- 處理 PDF 單據或月結單
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `docx` — 讀寫 Word (.docx) 報表
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- `pypdf` — 讀取、合併或分拆 PDF 檔案
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--modules` | `-` | 模組表，欄位：Module，可加 Department、Version（預期版本）（必填） |
+| `--folder` | `-` | 簽收文件資料夾（docx / pdf），檔名要包括模組名稱（必填） |
+| `--signer` | `簽署人;簽名;Signed-by;Signature` | 簽署人欄位名稱 |
+| `--date` | `日期;Date` | 日期欄位名稱 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def many(v)`（第 102 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def files(folder)`（第 107 行）
+- 函式 `def out_path(out, src, name)`（第 118 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 130 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 170 行）
+- 函式 `def main()`（第 216 行）
+
+## 執行方式
+```powershell
+python store/automation/signoff_docs_check.py --modules <值> --folder <值>
+```
+
+---
+
+## UAT 文件版本齊全與命名檢查
+
+- **檔案路徑**：`store/automation/uat_doc_naming.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：220 行 · 10963 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按命名規則檢查計劃、個案、報告同簽收檔，列出錯名、舊版本同缺少文件。
+
+> **程式碼內註解（Docstring）**：
+> UAT 文件版本齊全與命名檢查 (covers n300_py_120)
+> 
+> 按命名規則檢查計劃、個案、報告同簽收檔，列出錯名、舊版本同缺少文件。
+> 
+> Input :
+>     --folder     UAT 文件資料夾（必填）
+>     --pattern    命名規則，可用 {type}、{module}、{version}、{date}（預設 {type}_{module}_v{version}）
+>     --required   必備文件表，欄位：Type、Module
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Doc_Check.xlsx，工作表：Files（錯名同舊版本）、Missing；唔會改名或刪除
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_doc_naming.py --folder folder
+> 
+> Dependencies: pandas, openpyxl, python-docx
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `docx` — 讀寫 Word (.docx) 報表
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | UAT 文件資料夾（必填） |
+| `--pattern` | `{type}_{module}_v{version}` | 命名規則，可用 {type}、{module}、{version}、{date} |
+| `--required` | `-` | 必備文件表，欄位：Type、Module |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def files(folder)`（第 102 行）
+- 函式 `def out_path(out, src, name)`（第 113 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 125 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 165 行）
+- 函式 `def main()`（第 202 行）
+
+## 執行方式
+```powershell
+python store/automation/uat_doc_naming.py --folder <值> --pattern <值>
+```
+
+---
+
+## 按測試編號自動建立證據資料夾
+
+- **檔案路徑**：`store/automation/uat_evidence_folders.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：134 行 · 6003 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+讀取個案表，為每個模組、個案同輪次建立資料夾，並放入空白證據說明檔。
+
+> **程式碼內註解（Docstring）**：
+> 按測試編號自動建立證據資料夾 (covers n300_py_031)
+> 
+> 讀取個案表，為每個模組、個案同輪次建立資料夾，並放入空白證據說明檔。
+> 
+> Input :
+>     --cases      個案表，欄位：Case ID，可加 Module、Title（必填）
+>     --round      輪次（預設 R1）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Evidence 資料夾：輪次 / 模組 / 個案編號，每個有一份證據說明.txt；重複執行只會補建
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_evidence_folders.py --cases cases.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `note.write_text()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cases` | `-` | 個案表，欄位：Case ID，可加 Module、Title（必填） |
+| `--round` | `R1` | 輪次 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 41 行）
+- 函式 `def txt(v)`（第 46 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 55 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def run(a)`（第 98 行）
+- 函式 `def main()`（第 117 行）
+
+## 執行方式
+```powershell
+python store/automation/uat_evidence_folders.py --cases <值> --round <值>
+```
+
+---
+
+## 證據缺漏檢查報告
+
+- **檔案路徑**：`store/automation/uat_evidence_gaps.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：217 行 · 10383 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比對已通過個案同證據資料夾，列出冇證據、空檔案或者證據日期早過執行日期嘅個案。
+
+> **程式碼內註解（Docstring）**：
+> 證據缺漏檢查報告 (covers n300_py_034)
+> 
+> 比對已通過個案同證據資料夾，列出冇證據、空檔案或者證據日期早過執行日期嘅個案。
+> 
+> Input :
+>     --cases      個案表，欄位：Case ID、Result，可加 Date（執行日期）、Tester（必填）
+>     --folder     證據資料夾，每個個案一個子資料夾（必填）
+>     --done       要有證據嘅結果（預設 Pass;Passed;Fail;Failed;通過;失敗）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Evidence_Gaps.xlsx，列出冇證據、空檔案、早過執行日期同唔認識嘅資料夾
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_evidence_gaps.py --cases cases.xlsx --folder folder
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cases` | `-` | 個案表，欄位：Case ID、Result，可加 Date（執行日期）、Tester（必填） |
+| `--folder` | `-` | 證據資料夾，每個個案一個子資料夾（必填） |
+| `--done` | `Pass;Passed;Fail;Failed;通過;失敗` | 要有證據嘅結果 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def day(series)`（第 100 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 113 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 118 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 130 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 170 行）
+- 函式 `def main()`（第 199 行）
+
+## 執行方式
+```powershell
+python store/automation/uat_evidence_gaps.py --cases <值> --folder <值>
+```
+
+---
+
+## 證據檔案雜湊值清單（防改動）
+
+- **檔案路徑**：`store/automation/uat_evidence_hash.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：208 行 · 9719 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+為所有證據檔計算 SHA-256、大小同時間，下次執行可列出被改、被刪同新增檔案。
+
+> **程式碼內註解（Docstring）**：
+> 證據檔案雜湊值清單（防改動） (covers n300_py_035)
+> 
+> 為所有證據檔計算 SHA-256、大小同時間，下次執行可列出被改、被刪同新增檔案。
+> 
+> Input :
+>     --folder     證據資料夾（必填）
+>     --old        上次產生嘅清單檔，用嚟比較
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Evidence_Hash.xlsx，工作表：Files、Changes（有 --old 先會比較）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_evidence_hash.py --folder folder
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `open()` 讀取檔案
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `hashlib`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | 證據資料夾（必填） |
+| `--old` | `-` | 上次產生嘅清單檔，用嚟比較 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def files(folder)`（第 104 行）
+- 函式 `def out_path(out, src, name)`（第 115 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 127 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 167 行）
+- 函式 `def main()`（第 191 行）
+
+## 執行方式
+```powershell
+python store/automation/uat_evidence_hash.py --folder <值> --old <值>
+```
+
+---
+
+## 證據包按模組壓縮與目錄產生
+
+- **檔案路徑**：`store/automation/uat_evidence_zip.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：145 行 · 6158 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+將證據按模組及輪次壓縮，附目錄清單同檔案數，超出指定大小自動分包。
+
+> **程式碼內註解（Docstring）**：
+> 證據包按模組壓縮與目錄產生 (covers n300_py_045)
+> 
+> 將證據按模組及輪次壓縮，附目錄清單同檔案數，超出指定大小自動分包。
+> 
+> Input :
+>     --folder     證據資料夾，第一層子資料夾當作模組（必填）
+>     --max-mb     每個 ZIP 最多幾多 MB（以原檔大小計）（預設 20）
+>     --round      輪次（預設 R1）
+> Output:
+>     UAT_Evidence_Zip 資料夾，每個模組一個或多個 ZIP，另有 Index.xlsx
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_evidence_zip.py --folder folder
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`, `zipfile`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | 證據資料夾，第一層子資料夾當作模組（必填） |
+| `--max-mb` | `20` | 每個 ZIP 最多幾多 MB（以原檔大小計） |
+| `--round` | `R1` | 輪次 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def files(folder)`（第 33 行）
+- 函式 `def out_path(out, src, name)`（第 44 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 56 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 96 行）
+- 函式 `def main()`（第 129 行）
+
+## 執行方式
+```powershell
+python store/automation/uat_evidence_zip.py --folder <值> --max-mb <值>
+```
+
+---
+
+## 修改前後畫面截圖差異標示
+
+- **檔案路徑**：`store/automation/uat_image_diff.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：106 行 · 4056 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較同一畫面兩張截圖，圈出有改動位置並計算差異比例，可忽略指定時間區域。
+
+> **程式碼內註解（Docstring）**：
+> 修改前後畫面截圖差異標示 (covers n300_py_037)
+> 
+> 比較同一畫面兩張截圖，圈出有改動位置並計算差異比例，可忽略指定時間區域。
+> 
+> Input :
+>     --before     修改前截圖檔（必填）
+>     --after      修改後截圖檔（必填）
+>     --ignore     忽略區域 左,上,闊,高（多個用 ; 分隔），例如時間位置
+>     --tolerance  顏色差幾多先當有改動（0 至 255）（預設 20）
+> Output:
+>     UAT_Image_Diff.png，左邊係舊圖，右邊係新圖並圈出改動
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_image_diff.py --before before.xlsx --after after.xlsx
+> 
+> Dependencies: openpyxl, Pillow, numpy
+
+**自動推斷主要動作**：
+- 執行本地計算或邏輯處理並輸出文字結果
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `PIL` — 第三方功能套件
+- `numpy` — 數值運算與陣列計算
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--before` | `-` | 修改前截圖檔（必填） |
+| `--after` | `-` | 修改後截圖檔（必填） |
+| `--ignore` | `-` | 忽略區域 左,上,闊,高（多個用 ; 分隔），例如時間位置 |
+| `--tolerance` | `20` | 顏色差幾多先當有改動（0 至 255） |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def out_path(out, src, name)`（第 33 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def run(a)`（第 45 行）
+- 函式 `def main()`（第 89 行）
+
+## 執行方式
+```powershell
+python store/automation/uat_image_diff.py --before <值> --after <值>
+```
+
+---
+
+## 截圖敏感區域批量遮蓋
+
+- **檔案路徑**：`store/automation/uat_redact_screenshots.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：197 行 · 8617 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按設定座標為截圖加實色遮罩，保留原檔並輸出遮蓋版本，方便交俾外部供應商。
+
+> **程式碼內註解（Docstring）**：
+> 截圖敏感區域批量遮蓋 (covers n300_py_036)
+> 
+> 按設定座標為截圖加實色遮罩，保留原檔並輸出遮蓋版本，方便交俾外部供應商。
+> 
+> Input :
+>     --folder     截圖資料夾（必填）
+>     --boxes      遮蓋區域表，欄位：Left、Top、Width、Height，可加 File（留空代表全部圖片，可用 *）（必填）
+>     --color      遮蓋顏色（預設 black）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Redacted 資料夾，輸出全新 PNG，唔保留原圖拍攝資料；原圖冇改動
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_redact_screenshots.py --folder folder --boxes boxes.xlsx
+> 
+> Dependencies: pandas, openpyxl, Pillow
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `PIL` — 第三方功能套件
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `fnmatch`, `os`, `pathlib`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | 截圖資料夾（必填） |
+| `--boxes` | `-` | 遮蓋區域表，欄位：Left、Top、Width、Height，可加 File（留空代表全部圖片，可用 *）（必填） |
+| `--color` | `black` | 遮蓋顏色 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 99 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def files(folder)`（第 114 行）
+- 函式 `def out_path(out, src, name)`（第 125 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def run(a)`（第 137 行）
+- 函式 `def main()`（第 179 行）
+
+## 執行方式
+```powershell
+python store/automation/uat_redact_screenshots.py --folder <值> --boxes <值>
+```
+
+---
+
+## 截圖檔按個案步驟自動改名
+
+- **檔案路徑**：`store/automation/uat_rename_screenshots.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：236 行 · 11384 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按拍攝時間將截圖對應到執行紀錄，改名為個案、步驟同時間格式，改名前先預覽。
+
+> **程式碼內註解（Docstring）**：
+> 截圖檔按個案步驟自動改名 (covers n300_py_032)
+> 
+> 按拍攝時間將截圖對應到執行紀錄，改名為個案、步驟同時間格式，改名前先預覽。
+> 
+> Input :
+>     --folder     截圖資料夾（必填）
+>     --log        執行紀錄表，欄位：Case ID、Start，可加 End、Step（必填）
+>     --gap        冇填 End 時，最多當幾多分鐘內屬於該個案（預設 10）
+>     --apply      真正改名（唔填就只預覽）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Screenshot_Plan.xlsx；加 --apply 先會改名，未配對嘅圖片唔會郁
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_rename_screenshots.py --folder folder --log log.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | 截圖資料夾（必填） |
+| `--log` | `-` | 執行紀錄表，欄位：Case ID、Start，可加 End、Step（必填） |
+| `--gap` | `10` | 冇填 End 時，最多當幾多分鐘內屬於該個案 |
+| `--apply` | `-` | 真正改名（唔填就只預覽） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def day(series)`（第 102 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def files(folder)`（第 115 行）
+- 函式 `def out_path(out, src, name)`（第 126 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 138 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 178 行）
+- 函式 `def main()`（第 217 行）
+
+## 執行方式
+```powershell
+python store/automation/uat_rename_screenshots.py --folder <值> --log <值>
+```
+
+---
+
+## 測試資料重設包產生器
+
+- **檔案路徑**：`store/automation/uat_reset_pack.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：193 行 · 8430 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+將每輪開始前要用嘅匯入檔、列數、控制總數同檔案雜湊值打包，確保每輪用同一批資料。
+
+> **程式碼內註解（Docstring）**：
+> 測試資料重設包產生器 (covers n300_py_030)
+> 
+> 將每輪開始前要用嘅匯入檔、列數、控制總數同檔案雜湊值打包，確保每輪用同一批資料。
+> 
+> Input :
+>     --folder     放晒匯入檔嘅資料夾（必填）
+>     --name       今輪名稱（預設 Round1）
+>     --amount-col 要計控制總數嘅欄名（預設 Amount）
+>     --check      之前產生嘅 ZIP，用嚟核對資料夾有冇改過
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Reset_名稱.zip，入面有全部檔案同 manifest.json；用 --check 就只核對
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_reset_pack.py --folder folder
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `hashlib`, `json`, `os`, `pathlib`, `re`, `sys`, `zipfile`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | 放晒匯入檔嘅資料夾（必填） |
+| `--name` | `Round1` | 今輪名稱 |
+| `--amount-col` | `Amount` | 要計控制總數嘅欄名 |
+| `--check` | `-` | 之前產生嘅 ZIP，用嚟核對資料夾有冇改過 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 47 行）
+- 函式 `def txt(v)`（第 52 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 61 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 104 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def files(folder)`（第 119 行）
+- 函式 `def out_path(out, src, name)`（第 130 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def run(a)`（第 142 行）
+- 函式 `def main()`（第 174 行）
+
+## 執行方式
+```powershell
+python store/automation/uat_reset_pack.py --folder <值> --name <值>
+```
+
+---
+
+## ZIP 檔內容清單與批量搜尋
+
+- **檔案路徑**：`store/automation/zip_content_search.py`
+- **分類**：⚙️ 自動歸檔 / 提醒
+- **規模**：175 行 · 7601 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+唔解壓就列出多個 ZIP 入面嘅檔名、大小同日期，並可按關鍵字搜尋。
+
+> **程式碼內註解（Docstring）**：
+> ZIP 檔內容清單與批量搜尋 (covers n300_py_124)
+> 
+> 唔解壓就列出多個 ZIP 入面嘅檔名、大小同日期，並可按關鍵字搜尋。
+> 
+> Input :
+>     --folder     ZIP 檔資料夾（必填）
+>     --word       檔名關鍵字，多個用 ; 分隔，可以用 *
+>     --content    內容關鍵字（只搜尋文字檔，例如 csv、txt、xml）
+> Output:
+>     ZIP_Contents.xlsx，唔會解壓到硬碟
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python zip_content_search.py --folder folder
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `fnmatch`, `os`, `pathlib`, `re`, `sys`, `zipfile`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | ZIP 檔資料夾（必填） |
+| `--word` | `-` | 檔名關鍵字，多個用 ; 分隔，可以用 * |
+| `--content` | `-` | 內容關鍵字（只搜尋文字檔，例如 csv、txt、xml） |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def txt(v)`（第 33 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def many(v)`（第 42 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def files(folder)`（第 47 行）
+- 函式 `def out_path(out, src, name)`（第 58 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 70 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 110 行）
+- 函式 `def main()`（第 159 行）
+
+## 執行方式
+```powershell
+python store/automation/zip_content_search.py --folder <值> --word <值>
+```
+
+---
+
+## 審計紀錄欄位完整度檢查
+
+- **檔案路徑**：`store/database/audit_trail_check.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：220 行 · 10984 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+檢查改動紀錄是否有用戶、時間、舊值、新值同單據編號，並列出漏記交易。
+
+> **程式碼內註解（Docstring）**：
+> 審計紀錄欄位完整度檢查 (covers n300_py_098)
+> 
+> 檢查改動紀錄是否有用戶、時間、舊值、新值同單據編號，並列出漏記交易。
+> 
+> Input :
+>     --audit      審計紀錄表，欄位：User、Time、Document、Old、New，可加 Field、Action（必填）
+>     --txns       改動過嘅交易表，欄位：Document，可加 User（用嚟搵漏記）
+>     --generic    唔應該出現嘅共用帳戶（預設 system;admin;sa;root;batch）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Audit_Trail_Check.xlsx，工作表：Issues、Missing Log、Summary
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python audit_trail_check.py --audit audit.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--audit` | `-` | 審計紀錄表，欄位：User、Time、Document、Old、New，可加 Field、Action（必填） |
+| `--txns` | `-` | 改動過嘅交易表，欄位：Document，可加 User（用嚟搵漏記） |
+| `--generic` | `system;admin;sa;root;batch` | 唔應該出現嘅共用帳戶 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 101 行）
+- 函式 `def day(series)`（第 105 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 118 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 123 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 135 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 175 行）
+- 函式 `def main()`（第 202 行）
+
+## 執行方式
+```powershell
+python store/database/audit_trail_check.py --audit <值> --txns <值>
 ```
 
 ---
@@ -792,6 +2855,802 @@ python store/database/master_fuzzy_dedupe.py --db <值> --table <值>
 
 ---
 
+## 遷移前後控制總數核對
+
+- **檔案路徑**：`store/database/mig_control_totals.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：183 行 · 7894 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較舊系統同新系統各表列數、金額總和、最早及最遲日期，輸出通過或失敗結果。
+
+> **程式碼內註解（Docstring）**：
+> 遷移前後控制總數核對 (covers n300_py_061)
+> 
+> 比較舊系統同新系統各表列數、金額總和、最早及最遲日期，輸出通過或失敗結果。
+> 
+> Input :
+>     --old        舊系統 Excel，每張工作表一個資料表（必填）
+>     --new        新系統 Excel，工作表名同舊系統一樣（必填）
+>     --tol        金額容忍差額（預設 0.01）
+> Output:
+>     Migration_Control.xlsx，每個表比較列數、數字欄總和、最早同最遲日期
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python mig_control_totals.py --old old.xlsx --new new.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_excel()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--old` | `-` | 舊系統 Excel，每張工作表一個資料表（必填） |
+| `--new` | `-` | 新系統 Excel，工作表名同舊系統一樣（必填） |
+| `--tol` | `0.01` | 金額容忍差額 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def txt(v)`（第 33 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def key(series)`（第 42 行）
+- 函式 `def num(series)`（第 46 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 61 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 74 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 86 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def show(v)`（第 126 行） — 報告用文字：日期只顯示日子。
+- 函式 `def run(a)`（第 131 行）
+- 函式 `def main()`（第 167 行）
+
+## 執行方式
+```powershell
+python store/database/mig_control_totals.py --old <值> --new <值>
+```
+
+---
+
+## 遷移日期格式日月倒轉偵測
+
+- **檔案路徑**：`store/database/mig_date_swap.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：277 行 · 12613 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較舊新日期，搵出日月互換、相差一日時區問題同預設一九零零年日期。
+
+> **程式碼內註解（Docstring）**：
+> 遷移日期格式日月倒轉偵測 (covers n300_py_068)
+> 
+> 比較舊新日期，搵出日月互換、相差一日時區問題同預設一九零零年日期。
+> 
+> Input :
+>     --old        舊系統資料表（必填）
+>     --new        新系統資料表（必填）
+>     --id         編號欄名（預設 ID）
+>     --cols       要檢查嘅日期欄，用 ; 分隔（留空自動搵）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Date_Swap_Check.xlsx，工作表：Issues、Summary
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python mig_date_swap.py --old old.xlsx --new new.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--old` | `-` | 舊系統資料表（必填） |
+| `--new` | `-` | 新系統資料表（必填） |
+| `--id` | `ID` | 編號欄名 |
+| `--cols` | `-` | 要檢查嘅日期欄，用 ; 分隔（留空自動搵） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 101 行）
+- 函式 `def num(series)`（第 105 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 120 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 133 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 138 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 150 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def show(v)`（第 190 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 195 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 209 行）
+- 函式 `def main()`（第 258 行）
+
+## 執行方式
+```powershell
+python store/database/mig_date_swap.py --old <值> --new <值>
+```
+
+---
+
+## 切換日 Delta 資料核對
+
+- **檔案路徑**：`store/database/mig_delta_check.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：290 行 · 13043 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較首次遷移後至切換日新增、修改同刪除交易，確認差異檔冇漏載或重複載入。
+
+> **程式碼內註解（Docstring）**：
+> 切換日 Delta 資料核對 (covers n300_py_074)
+> 
+> 比較首次遷移後至切換日新增、修改同刪除交易，確認差異檔冇漏載或重複載入。
+> 
+> Input :
+>     --base       首次遷移時嘅來源快照表（必填）
+>     --final      切換日嘅來源最終表（必填）
+>     --delta      實際載入嘅差異檔，要有編號欄同 Action 欄（I / U / D）（必填）
+>     --id         編號欄名（預設 ID）
+>     --ignore     唔比較嘅欄位，用 ; 分隔
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Delta_Check.xlsx，工作表：Issues、Expected Delta
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python mig_delta_check.py --base base.xlsx --final final.xlsx --delta delta.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--base` | `-` | 首次遷移時嘅來源快照表（必填） |
+| `--final` | `-` | 切換日嘅來源最終表（必填） |
+| `--delta` | `-` | 實際載入嘅差異檔，要有編號欄同 Action 欄（I / U / D）（必填） |
+| `--id` | `ID` | 編號欄名 |
+| `--ignore` | `-` | 唔比較嘅欄位，用 ; 分隔 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 46 行）
+- 函式 `def txt(v)`（第 51 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 60 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 103 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 118 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 131 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 136 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 148 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 188 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def same(x, y, tol)`（第 194 行） — 兩個值係咪一樣：數字睇容忍值，日期睇日子，其他睇文字；001 同 1 當作唔同。
+- 函式 `def show(v)`（第 210 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 215 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 229 行）
+- 函式 `def main()`（第 270 行）
+
+## 執行方式
+```powershell
+python store/database/mig_delta_check.py --base <值> --final <值>
+```
+
+---
+
+## 主從單據完整性核對
+
+- **檔案路徑**：`store/database/mig_header_lines.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：257 行 · 11613 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+檢查單頭同明細列數、總額同編號連結，列出冇明細單頭同搵唔到單頭嘅明細。
+
+> **程式碼內註解（Docstring）**：
+> 主從單據完整性核對 (covers n300_py_072)
+> 
+> 檢查單頭同明細列數、總額同編號連結，列出冇明細單頭同搵唔到單頭嘅明細。
+> 
+> Input :
+>     --headers    單頭表，欄位：Document、Amount，可加 Lines（預期明細列數）（必填）
+>     --lines      明細表，欄位：Document、Amount，可加 Line（必填）
+>     --tol        容忍差額（預設 0.01）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Header_Lines_Check.xlsx，工作表：Issues、Totals
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python mig_header_lines.py --headers headers.xlsx --lines lines.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--headers` | `-` | 單頭表，欄位：Document、Amount，可加 Lines（預期明細列數）（必填） |
+| `--lines` | `-` | 明細表，欄位：Document、Amount，可加 Line（必填） |
+| `--tol` | `0.01` | 容忍差額 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 101 行）
+- 函式 `def num(series)`（第 105 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 120 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 132 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 172 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def show(v)`（第 178 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 183 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def sums(d, cols, amount)`（第 197 行） — 按欄位組合加總，回傳 {(鍵…): 金額}；金額唔係數字就停低。
+- 函式 `def run(a)`（第 210 行）
+- 函式 `def main()`（第 239 行）
+
+## 執行方式
+```powershell
+python store/database/mig_header_lines.py --headers <值> --lines <值>
+```
+
+---
+
+## 主檔遷移逐欄核對報告
+
+- **檔案路徑**：`store/database/mig_master_compare.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：279 行 · 12725 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+用舊新編號對照表核對客戶、供應商同產品每一欄，分開缺失、多出同值唔同。
+
+> **程式碼內註解（Docstring）**：
+> 主檔遷移逐欄核對報告 (covers n300_py_062)
+> 
+> 用舊新編號對照表核對客戶、供應商同產品每一欄，分開缺失、多出同值唔同。
+> 
+> Input :
+>     --old        舊系統主檔表（必填）
+>     --new        新系統主檔表（必填）
+>     --id         編號欄名（預設 ID）
+>     --xref       編號對照表，欄位：Old ID、New ID（編號冇改就留空）
+>     --ignore     唔比較嘅欄位，用 ; 分隔
+>     --tol        數字容忍差額（預設 0）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Master_Compare.xlsx，工作表：Summary、Differences、Missing、Extra
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python mig_master_compare.py --old old.xlsx --new new.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--old` | `-` | 舊系統主檔表（必填） |
+| `--new` | `-` | 新系統主檔表（必填） |
+| `--id` | `ID` | 編號欄名 |
+| `--xref` | `-` | 編號對照表，欄位：Old ID、New ID（編號冇改就留空） |
+| `--ignore` | `-` | 唔比較嘅欄位，用 ; 分隔 |
+| `--tol` | `0` | 數字容忍差額 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 47 行）
+- 函式 `def txt(v)`（第 52 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 61 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 104 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 119 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 132 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 137 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 149 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 189 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def same(x, y, tol)`（第 195 行） — 兩個值係咪一樣：數字睇容忍值，日期睇日子，其他睇文字；001 同 1 當作唔同。
+- 函式 `def show(v)`（第 211 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 216 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 230 行）
+- 函式 `def main()`（第 258 行）
+
+## 執行方式
+```powershell
+python store/database/mig_master_compare.py --old <值> --new <值>
+```
+
+---
+
+## 遷移程式拒絕檔原因彙總
+
+- **檔案路徑**：`store/database/mig_reject_summary.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：208 行 · 10209 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+合併多個錯誤檔，按原因、表同欄位歸類，列出每類例子同要處理列數。
+
+> **程式碼內註解（Docstring）**：
+> 遷移程式拒絕檔原因彙總 (covers n300_py_070)
+> 
+> 合併多個錯誤檔，按原因、表同欄位歸類，列出每類例子同要處理列數。
+> 
+> Input :
+>     --folder     拒絕檔資料夾（Excel / CSV，欄位：Reason，可加 Table、Field、ID、Value）（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Reject_Summary.xlsx，工作表：Summary（同類原因歸一）、By File、All
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python mig_reject_summary.py --folder folder
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | 拒絕檔資料夾（Excel / CSV，欄位：Reason，可加 Table、Field、ID、Value）（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 40 行）
+- 函式 `def txt(v)`（第 45 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 54 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def files(folder)`（第 97 行）
+- 函式 `def out_path(out, src, name)`（第 108 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 120 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 160 行）
+- 函式 `def main()`（第 192 行）
+
+## 執行方式
+```powershell
+python store/database/mig_reject_summary.py --folder <值> --map <值>
+```
+
+---
+
+## 多輪試遷移結果比較表
+
+- **檔案路徑**：`store/database/mig_round_compare.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：217 行 · 10362 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+將每輪列數、錯誤數同差額並排，顯示改善或者倒退嘅資料範圍。
+
+> **程式碼內註解（Docstring）**：
+> 多輪試遷移結果比較表 (covers n300_py_071)
+> 
+> 將每輪列數、錯誤數同差額並排，顯示改善或者倒退嘅資料範圍。
+> 
+> Input :
+>     --rounds     各輪結果表，欄位：Round、Table、Rows、Errors，可加 Expected Rows、Difference（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Migration_Rounds.xlsx，工作表：Compare（最近兩輪改善或倒退）、Errors、Rows
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python mig_round_compare.py --rounds rounds.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--rounds` | `-` | 各輪結果表，欄位：Round、Table、Rows、Errors，可加 Expected Rows、Difference（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 41 行）
+- 函式 `def txt(v)`（第 46 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 55 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 98 行）
+- 函式 `def num(series)`（第 102 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 117 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 129 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 169 行）
+- 函式 `def main()`（第 201 行）
+
+## 執行方式
+```powershell
+python store/database/mig_round_compare.py --rounds <值> --map <值>
+```
+
+---
+
+## 遷移抽樣核對表產生器
+
+- **檔案路徑**：`store/database/mig_sample_sheet.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：297 行 · 13290 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按金額、類型同特殊狀態分層抽樣，產生附舊新值並排同簽核欄嘅人手核對表。
+
+> **程式碼內註解（Docstring）**：
+> 遷移抽樣核對表產生器 (covers n300_py_073)
+> 
+> 按金額、類型同特殊狀態分層抽樣，產生附舊新值並排同簽核欄嘅人手核對表。
+> 
+> Input :
+>     --old        舊系統資料表（必填）
+>     --new        新系統資料表（必填）
+>     --id         編號欄名（預設 ID）
+>     --amount-col 金額欄名（預設 Amount）
+>     --type-col   類型欄名（按類型分層）
+>     --status-col 狀態欄名
+>     --special    必抽狀態，用 ; 分隔，例如 Blocked;On-Hold
+>     --count      抽樣數量（預設 30）
+>     --seed       隨機種子（預設 1）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Migration_Sample.xlsx，工作表：Check Sheet（舊新值並排同簽核欄）、Sample（抽中原因）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python mig_sample_sheet.py --old old.xlsx --new new.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `random`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--old` | `-` | 舊系統資料表（必填） |
+| `--new` | `-` | 新系統資料表（必填） |
+| `--id` | `ID` | 編號欄名 |
+| `--amount-col` | `Amount` | 金額欄名 |
+| `--type-col` | `-` | 類型欄名（按類型分層） |
+| `--status-col` | `-` | 狀態欄名 |
+| `--special` | `-` | 必抽狀態，用 ; 分隔，例如 Blocked;On-Hold |
+| `--count` | `30` | 抽樣數量 |
+| `--seed` | `1` | 隨機種子 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 50 行）
+- 函式 `def txt(v)`（第 55 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 64 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 107 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 122 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 135 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 140 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 152 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 192 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def same(x, y, tol)`（第 198 行） — 兩個值係咪一樣：數字睇容忍值，日期睇日子，其他睇文字；001 同 1 當作唔同。
+- 函式 `def show(v)`（第 214 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 219 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 233 行）
+- 函式 `def main()`（第 273 行）
+
+## 執行方式
+```powershell
+python store/database/mig_sample_sheet.py --old <值> --new <值>
+```
+
+---
+
+## 遷移後文字截斷偵測
+
+- **檔案路徑**：`store/database/mig_truncation.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：283 行 · 12726 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較舊新文字長度，搵出被截短、中文變問號、空格或換行遺失嘅欄位。
+
+> **程式碼內註解（Docstring）**：
+> 遷移後文字截斷偵測 (covers n300_py_069)
+> 
+> 比較舊新文字長度，搵出被截短、中文變問號、空格或換行遺失嘅欄位。
+> 
+> Input :
+>     --old        舊系統資料表（必填）
+>     --new        新系統資料表（必填）
+>     --id         編號欄名（預設 ID）
+>     --cols       要檢查嘅文字欄，用 ; 分隔（留空檢查全部共同欄）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Truncation_Check.xlsx，工作表：Issues、Fields（各欄最長字數同可疑上限）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python mig_truncation.py --old old.xlsx --new new.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--old` | `-` | 舊系統資料表（必填） |
+| `--new` | `-` | 新系統資料表（必填） |
+| `--id` | `ID` | 編號欄名 |
+| `--cols` | `-` | 要檢查嘅文字欄，用 ; 分隔（留空檢查全部共同欄） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 102 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 117 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 130 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 135 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 147 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 187 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def same(x, y, tol)`（第 193 行） — 兩個值係咪一樣：數字睇容忍值，日期睇日子，其他睇文字；001 同 1 當作唔同。
+- 函式 `def show(v)`（第 209 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 214 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 228 行）
+- 函式 `def main()`（第 264 行）
+
+## 執行方式
+```powershell
+python store/database/mig_truncation.py --old <值> --new <值>
+```
+
+---
+
+## 舊新編號對照表品質檢查
+
+- **檔案路徑**：`store/database/mig_xref_quality.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：219 行 · 10493 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+檢查一個舊編號對多個新編號、漏對應、重複同已停用項目，遷移前先攔截。
+
+> **程式碼內註解（Docstring）**：
+> 舊新編號對照表品質檢查 (covers n300_py_067)
+> 
+> 檢查一個舊編號對多個新編號、漏對應、重複同已停用項目，遷移前先攔截。
+> 
+> Input :
+>     --xref       對照表，欄位：Old ID、New ID（必填）
+>     --old        舊系統編號清單，欄位：ID，可加 Status
+>     --new        新系統編號清單，欄位：ID，可加 Status
+>     --inactive   視為停用嘅狀態（預設 Inactive;Blocked;停用;凍結）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Xref_Quality.xlsx，工作表：Issues、Merges（多個舊編號合併做一個）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python mig_xref_quality.py --xref xref.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--xref` | `-` | 對照表，欄位：Old ID、New ID（必填） |
+| `--old` | `-` | 舊系統編號清單，欄位：ID，可加 Status |
+| `--new` | `-` | 新系統編號清單，欄位：ID，可加 Status |
+| `--inactive` | `Inactive;Blocked;停用;凍結` | 視為停用嘅狀態 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def many(v)`（第 104 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 109 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 121 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 161 行）
+- 函式 `def main()`（第 200 行）
+
+## 執行方式
+```powershell
+python store/database/mig_xref_quality.py --xref <值> --old <值>
+```
+
+---
+
 ## 資料庫重複主鍵 / 孤兒紀錄檢查
 
 - **檔案路徑**：`store/database/orphan_check.py`
@@ -865,6 +3724,90 @@ python store/database/master_fuzzy_dedupe.py --db <值> --table <值>
 ## 執行方式
 ```powershell
 python store/database/orphan_check.py --db <值> --master <值>
+```
+
+---
+
+## 參數表改動前後追蹤
+
+- **檔案路徑**：`store/database/param_change_track.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：293 行 · 13249 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較每輪 UAT 前後設定表快照，列出改動欄位、舊值新值同受影響模組。
+
+> **程式碼內註解（Docstring）**：
+> 參數表改動前後追蹤 (covers n300_py_103)
+> 
+> 比較每輪 UAT 前後設定表快照，列出改動欄位、舊值新值同受影響模組。
+> 
+> Input :
+>     --before     改動前設定表快照（Excel 可以有多張工作表）（必填）
+>     --after      改動後設定表快照（必填）
+>     --id         鍵值欄名，用 ; 分隔（預設 Key）
+>     --impact     影響對照表，欄位：Field、Module（Field 可以係欄名、鍵值或者工作表名）
+>     --round      輪次名稱
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Param_Changes.xlsx，工作表：Changes、By Module
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python param_change_track.py --before before.xlsx --after after.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--before` | `-` | 改動前設定表快照（Excel 可以有多張工作表）（必填） |
+| `--after` | `-` | 改動後設定表快照（必填） |
+| `--id` | `Key` | 鍵值欄名，用 ; 分隔 |
+| `--impact` | `-` | 影響對照表，欄位：Field、Module（Field 可以係欄名、鍵值或者工作表名） |
+| `--round` | `-` | 輪次名稱 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 46 行）
+- 函式 `def txt(v)`（第 51 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 60 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 103 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 118 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 131 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 136 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 148 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 188 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def same(x, y, tol)`（第 194 行） — 兩個值係咪一樣：數字睇容忍值，日期睇日子，其他睇文字；001 同 1 當作唔同。
+- 函式 `def show(v)`（第 210 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 215 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 229 行）
+- 函式 `def main()`（第 273 行）
+
+## 執行方式
+```powershell
+python store/database/param_change_track.py --before <值> --after <值>
 ```
 
 ---
@@ -1390,6 +4333,220 @@ python store/database/sqlite_query_to_excel.py --db <值> --sql <值>
 
 ---
 
+## 測試資料用量登記與防重用工具
+
+- **檔案路徑**：`store/database/uat_data_registry.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：151 行 · 7099 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+用 SQLite 記錄測試編號、使用人同個案，避免兩個測試員用同一張發票或訂單。
+
+> **程式碼內註解（Docstring）**：
+> 測試資料用量登記與防重用工具 (covers n300_py_024)
+> 
+> 用 SQLite 記錄測試編號、使用人同個案，避免兩個測試員用同一張發票或訂單。
+> 
+> Input :
+>     --db         登記資料庫（SQLite），會重複使用同一個檔案（預設 uat_data.db）
+>     --action     list 查詢、claim 領取、release 歸還（預設 list）
+>     --keys       測試資料編號，用 ; 分隔
+>     --user       使用人
+>     --case       個案編號
+> Output:
+>     claim / release 會更新資料庫；list 輸出 UAT_Data_Usage.xlsx
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_data_registry.py
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sqlite3`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--db` | `uat_data.db` | 登記資料庫（SQLite），會重複使用同一個檔案 |
+| `--action` | `list` | list 查詢、claim 領取、release 歸還 |
+| `--keys` | `-` | 測試資料編號，用 ; 分隔 |
+| `--user` | `-` | 使用人 |
+| `--case` | `-` | 個案編號 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 31 行）
+- 函式 `def txt(v)`（第 36 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def many(v)`（第 45 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 50 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 62 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 102 行）
+- 函式 `def main()`（第 136 行）
+
+## 執行方式
+```powershell
+python store/database/uat_data_registry.py --db <值> --action <值>
+```
+
+---
+
+## 正式資料抽樣並保留關聯關係
+
+- **檔案路徑**：`store/database/uat_sample_with_links.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：173 行 · 7804 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由多張表抽取少量客戶同相關單據，保留主從關係並替換識別資料，輸出小型測試集。
+
+> **程式碼內註解（Docstring）**：
+> 正式資料抽樣並保留關聯關係 (covers n300_py_026)
+> 
+> 由多張表抽取少量客戶同相關單據，保留主從關係並替換識別資料，輸出小型測試集。
+> 
+> Input :
+>     --book       多張表嘅 Excel，每張工作表一個資料表（必填）
+>     --root       起點表名，例如 Customers（必填）
+>     --links      關聯，格式 子表.欄=父表.欄，用 ; 分隔，例如 Invoices.CustID=Customers.CustID（必填）
+>     --count      起點表抽幾多列（預設 20）
+>     --mask       要替換嘅欄，格式 表.欄，用 ; 分隔
+>     --seed       隨機種子（預設 1）
+> Output:
+>     UAT_Sample.xlsx，保留全部關聯資料；同一個原值會變同一個替代值
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_sample_with_links.py --book book.xlsx --root root.xlsx --links links.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_excel()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--book` | `-` | 多張表嘅 Excel，每張工作表一個資料表（必填） |
+| `--root` | `-` | 起點表名，例如 Customers（必填） |
+| `--links` | `-` | 關聯，格式 子表.欄=父表.欄，用 ; 分隔，例如 Invoices.CustID=Customers.CustID（必填） |
+| `--count` | `20` | 起點表抽幾多列 |
+| `--mask` | `-` | 要替換嘅欄，格式 表.欄，用 ; 分隔 |
+| `--seed` | `1` | 隨機種子 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 30 行）
+- 函式 `def txt(v)`（第 35 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def key(series)`（第 44 行）
+- 函式 `def many(v)`（第 48 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 53 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 65 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 105 行）
+- 函式 `def main()`（第 154 行）
+
+## 執行方式
+```powershell
+python store/database/uat_sample_with_links.py --book <值> --root <值>
+```
+
+---
+
+## 大量交易壓力測試檔產生器
+
+- **檔案路徑**：`store/database/uat_volume_csv.py`
+- **分類**：🗄️ 資料庫 / SQL
+- **規模**：84 行 · 3046 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+分批寫出十萬至一百萬列 CSV 而唔佔滿記憶體，附列數同金額控制總數。
+
+> **程式碼內註解（Docstring）**：
+> 大量交易壓力測試檔產生器 (covers n300_py_023)
+> 
+> 分批寫出十萬至一百萬列 CSV 而唔佔滿記憶體，附列數同金額控制總數。
+> 
+> Input :
+>     --rows       列數（預設 100000）
+>     --customers  客戶數目（預設 1000）
+>     --seed       隨機種子（預設 1）
+> Output:
+>     UAT_Volume.csv 同 UAT_Volume_control.json（列數、總額、SHA-256）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_volume_csv.py
+> 
+> Dependencies: 標準庫
+
+**自動推斷主要動作**：
+- 執行本地計算或邏輯處理並輸出文字結果
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `open(..., mode='w/a')` 寫入文字/檔案
+- `q.write_text()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+- **第三方套件**：無（純標準庫，免安裝）
+- **Python 標準庫**：`argparse`, `datetime`, `hashlib`, `json`, `os`, `pathlib`, `random`, `sys`, `time`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--rows` | `100000` | 列數 |
+| `--customers` | `1000` | 客戶數目 |
+| `--seed` | `1` | 隨機種子 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 29 行）
+- 函式 `def out_path(out, src, name)`（第 34 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def run(a)`（第 46 行）
+- 函式 `def main()`（第 71 行）
+
+## 執行方式
+```powershell
+python store/database/uat_volume_csv.py --rows <值> --customers <值>
+```
+
+---
+
 ## 動態下拉選單 (Data Validation) 批量加入
 
 - **檔案路徑**：`store/excel/add_dropdowns.py`
@@ -1537,6 +4694,83 @@ python store/excel/add_dropdowns.py --file <值> --lists-sheet <值>
 ## 執行方式
 ```powershell
 python store/excel/amount_in_words.py --input <值> --amount-col <值>
+```
+
+---
+
+## 審批流程歷史核對
+
+- **檔案路徑**：`store/excel/approval_history_check.py`
+- **分類**：📊 Excel / 對數
+- **規模**：267 行 · 12319 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+用系統審批紀錄核對人員次序、額度同自行審批情況，列出違反流程嘅單據。
+
+> **程式碼內註解（Docstring）**：
+> 審批流程歷史核對 (covers n300_py_096)
+> 
+> 用系統審批紀錄核對人員次序、額度同自行審批情況，列出違反流程嘅單據。
+> 
+> Input :
+>     --log        審批紀錄表，欄位：Document、Amount、Step、Approver、Date，可加 Creator、Action（必填）
+>     --limits     額度表，欄位：Approver、Limit（留空代表冇上限），可加 Level（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Approval_History_Check.xlsx，列出自行審批、超出額度、次序錯同跳級
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python approval_history_check.py --log log.xlsx --limits limits.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--log` | `-` | 審批紀錄表，欄位：Document、Amount、Step、Approver、Date，可加 Creator、Action（必填） |
+| `--limits` | `-` | 額度表，欄位：Approver、Limit（留空代表冇上限），可加 Level（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 99 行）
+- 函式 `def num(series)`（第 103 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 118 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 131 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 143 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 183 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def show(v)`（第 189 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 194 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 208 行）
+- 函式 `def main()`（第 250 行）
+
+## 執行方式
+```powershell
+python store/excel/approval_history_check.py --log <值> --limits <值>
 ```
 
 ---
@@ -1858,6 +5092,84 @@ python store/excel/cross_month_recon.py --input <值> --db <值>
 
 ---
 
+## 上線切換清單關鍵路徑計算
+
+- **檔案路徑**：`store/excel/cutover_critical_path.py`
+- **分類**：📊 Excel / 對數
+- **規模**：258 行 · 12004 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由任務時間同前置任務計算最早完成時間同關鍵路徑，標示延誤會影響上線嘅工作。
+
+> **程式碼內註解（Docstring）**：
+> 上線切換清單關鍵路徑計算 (covers n300_py_115)
+> 
+> 由任務時間同前置任務計算最早完成時間同關鍵路徑，標示延誤會影響上線嘅工作。
+> 
+> Input :
+>     --tasks      任務表，欄位：Task ID、Hours、Depends On（多個用 ; 分隔），可加 Task、Owner（必填）
+>     --start      開始時間，例如 2026-01-31T18:00（必填）
+>     --deadline   最遲上線時間，例如 2026-02-01T08:00
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Cutover_Path.xlsx，工作表：Schedule（每項最早最遲時間同緩衝）、Critical Path
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python cutover_critical_path.py --tasks tasks.xlsx --start start
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `graphlib`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--tasks` | `-` | 任務表，欄位：Task ID、Hours、Depends On（多個用 ; 分隔），可加 Task、Owner（必填） |
+| `--start` | `-` | 開始時間，例如 2026-01-31T18:00（必填） |
+| `--deadline` | `-` | 最遲上線時間，例如 2026-02-01T08:00 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 101 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def many(v)`（第 116 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 121 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 133 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 173 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def show(v)`（第 179 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 184 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 198 行）
+- 函式 `def main()`（第 240 行）
+
+## 執行方式
+```powershell
+python store/excel/cutover_critical_path.py --tasks <值> --start <值>
+```
+
+---
+
 ## 敏感資料匿名化工具 (Data Masking)
 
 - **檔案路徑**：`store/excel/data_masking.py`
@@ -1941,6 +5253,986 @@ python store/excel/data_masking.py --input <值> --mask <值>
 
 ---
 
+## 缺陷帳齡與 SLA 逾期報告
+
+- **檔案路徑**：`store/excel/defect_aging_sla.py`
+- **分類**：📊 Excel / 對數
+- **規模**：224 行 · 11185 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按嚴重程度計算由開單至今工作日，標示超出回應同修復時限嘅缺陷。
+
+> **程式碼內註解（Docstring）**：
+> 缺陷帳齡與 SLA 逾期報告 (covers n300_py_048)
+> 
+> 按嚴重程度計算由開單至今工作日，標示超出回應同修復時限嘅缺陷。
+> 
+> Input :
+>     --defects    缺陷表，欄位：Defect ID、Severity、Status、Created，可加 Closed、Owner、Title（必填）
+>     --sla        各級修復工作日上限（預設 Critical=1;High=3;Medium=10;Low=20）
+>     --closed     當作已完成嘅狀態（預設 Closed;Done;關閉;已關閉）
+>     --asof       計至邊日（留空就係今日）
+>     --holidays   公眾假期表，欄位：Date
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Defect_Aging.xlsx，工作表：Overdue、All、Summary；按工作日計，唔計開單當日
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_aging_sla.py --defects defects.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Severity、Status、Created，可加 Closed、Owner、Title（必填） |
+| `--sla` | `Critical=1;High=3;Medium=10;Low=20` | 各級修復工作日上限 |
+| `--closed` | `Closed;Done;關閉;已關閉` | 當作已完成嘅狀態 |
+| `--asof` | `-` | 計至邊日（留空就係今日） |
+| `--holidays` | `-` | 公眾假期表，欄位：Date |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def day(series)`（第 102 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 115 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 120 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 132 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def workdays(start, end, holidays)`（第 172 行） — start 之後至 end（包括 end）有幾多個工作日。
+- 函式 `def run(a)`（第 181 行）
+- 函式 `def main()`（第 204 行）
+
+## 執行方式
+```powershell
+python store/excel/defect_aging_sla.py --defects <值> --sla <值>
+```
+
+---
+
+## 缺陷預計關閉日期推算
+
+- **檔案路徑**：`store/excel/defect_close_forecast.py`
+- **分類**：📊 Excel / 對數
+- **規模**：210 行 · 10222 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按近幾日平均關閉速度推算餘下缺陷完成日期，並列出樂觀、正常同保守三個情況。
+
+> **程式碼內註解（Docstring）**：
+> 缺陷預計關閉日期推算 (covers n300_py_058)
+> 
+> 按近幾日平均關閉速度推算餘下缺陷完成日期，並列出樂觀、正常同保守三個情況。
+> 
+> Input :
+>     --defects    缺陷表，欄位：Defect ID、Created、Closed（必填）
+>     --days       用最近幾多個工作日計速度（預設 10）
+>     --asof       計至邊日（留空就係今日）
+>     --target     目標完成日，會計出每日要關幾多張
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Defect_Forecast.xlsx，有樂觀、正常、保守三個情況
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_close_forecast.py --defects defects.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `math`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Created、Closed（必填） |
+| `--days` | `10` | 用最近幾多個工作日計速度 |
+| `--asof` | `-` | 計至邊日（留空就係今日） |
+| `--target` | `-` | 目標完成日，會計出每日要關幾多張 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def day(series)`（第 102 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 115 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 127 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 167 行）
+- 函式 `def main()`（第 191 行）
+
+## 執行方式
+```powershell
+python store/excel/defect_close_forecast.py --defects <值> --days <值>
+```
+
+---
+
+## 每日缺陷趨勢與未關閉曲線
+
+- **檔案路徑**：`store/excel/defect_daily_trend.py`
+- **分類**：📊 Excel / 對數
+- **規模**：217 行 · 10198 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按日計算新開、關閉同未關閉數量，輸出 Excel 圖表並分開嚴重程度。
+
+> **程式碼內註解（Docstring）**：
+> 每日缺陷趨勢與未關閉曲線 (covers n300_py_052)
+> 
+> 按日計算新開、關閉同未關閉數量，輸出 Excel 圖表並分開嚴重程度。
+> 
+> Input :
+>     --defects    缺陷表，欄位：Defect ID、Created、Closed，可加 Severity（必填）
+>     --to         計至邊日（留空就係今日）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Defect_Trend.xlsx，有每日新開、關閉、未關閉數量同折線圖
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_daily_trend.py --defects defects.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `load_workbook()` 讀取資料檔
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Created、Closed，可加 Severity（必填） |
+| `--to` | `-` | 計至邊日（留空就係今日） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def day(series)`（第 104 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 117 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 129 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 169 行）
+- 函式 `def main()`（第 200 行）
+
+## 執行方式
+```powershell
+python store/excel/defect_daily_trend.py --defects <值> --to <值>
+```
+
+---
+
+## 重複缺陷偵測
+
+- **檔案路徑**：`store/excel/defect_duplicates.py`
+- **分類**：📊 Excel / 對數
+- **規模**：195 行 · 9498 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+用標題、模組同錯誤訊息計相似度，列出可能重複嘅缺陷配對供負責人確認。
+
+> **程式碼內註解（Docstring）**：
+> 重複缺陷偵測 (covers n300_py_047)
+> 
+> 用標題、模組同錯誤訊息計相似度，列出可能重複嘅缺陷配對供負責人確認。
+> 
+> Input :
+>     --defects    缺陷表，欄位：Defect ID、Title，可加 Description、Module、Status（必填）
+>     --threshold  相似度門檻，0 至 1（預設 0.7）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Defect_Duplicates.xlsx，列出疑似重複配對，唔會自動合併
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_duplicates.py --defects defects.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `difflib`, `itertools`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Title，可加 Description、Module、Status（必填） |
+| `--threshold` | `0.7` | 相似度門檻，0 至 1 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def out_path(out, src, name)`（第 100 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 112 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 152 行）
+- 函式 `def main()`（第 178 行）
+
+## 執行方式
+```powershell
+python store/excel/defect_duplicates.py --defects <值> --threshold <值>
+```
+
+---
+
+## 缺陷熱點矩陣報告
+
+- **檔案路徑**：`store/excel/defect_heatmap.py`
+- **分類**：📊 Excel / 對數
+- **規模**：211 行 · 10148 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+將模組對嚴重程度整成矩陣並加色階，標示缺陷密度最高嘅位置。
+
+> **程式碼內註解（Docstring）**：
+> 缺陷熱點矩陣報告 (covers n300_py_057)
+> 
+> 將模組對嚴重程度整成矩陣並加色階，標示缺陷密度最高嘅位置。
+> 
+> Input :
+>     --defects    缺陷表，欄位：Defect ID、Module、Severity，可加 Status（必填）
+>     --open-only  只計未關閉
+>     --closed     當作已關閉（預設 Closed;Done;關閉;已關閉）
+>     --weights    各級權重（預設 Critical=10;High=5;Medium=2;Low=1）
+>     --cases      個案表，欄位：Case ID、Module（有就計每 100 個個案幾多缺陷）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Defect_Heatmap.xlsx，模組對嚴重程度矩陣，附加權分數同色階
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_heatmap.py --defects defects.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `load_workbook()` 讀取資料檔
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Module、Severity，可加 Status（必填） |
+| `--open-only` | `-` | 只計未關閉 |
+| `--closed` | `Closed;Done;關閉;已關閉` | 當作已關閉 |
+| `--weights` | `Critical=10;High=5;Medium=2;Low=1` | 各級權重 |
+| `--cases` | `-` | 個案表，欄位：Case ID、Module（有就計每 100 個個案幾多缺陷） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 102 行）
+- 函式 `def many(v)`（第 106 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 111 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 123 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 163 行）
+- 函式 `def main()`（第 191 行）
+
+## 執行方式
+```powershell
+python store/excel/defect_heatmap.py --defects <值> --open-only <值>
+```
+
+---
+
+## 失敗個案未開缺陷檢查
+
+- **檔案路徑**：`store/excel/defect_missing_for_fails.py`
+- **分類**：📊 Excel / 對數
+- **規模**：202 行 · 9949 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比對失敗個案同缺陷編號，列出未開單、編號不存在或者缺陷已關但個案未重測嘅項目。
+
+> **程式碼內註解（Docstring）**：
+> 失敗個案未開缺陷檢查 (covers n300_py_051)
+> 
+> 比對失敗個案同缺陷編號，列出未開單、編號不存在或者缺陷已關但個案未重測嘅項目。
+> 
+> Input :
+>     --cases      執行表，欄位：Case ID、Result、Defect ID，可加 Tester、Module（必填）
+>     --defects    缺陷表，欄位：Defect ID、Status（必填）
+>     --failed     當作失敗（預設 Fail;Failed;失敗）
+>     --closed     當作已關閉（預設 Closed;Done;關閉;已關閉）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Defect_Case_Gaps.xlsx，列出未開單、編號唔存在同缺陷已關但未重測
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_missing_for_fails.py --cases cases.xlsx --defects defects.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cases` | `-` | 執行表，欄位：Case ID、Result、Defect ID，可加 Tester、Module（必填） |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Status（必填） |
+| `--failed` | `Fail;Failed;失敗` | 當作失敗 |
+| `--closed` | `Closed;Done;關閉;已關閉` | 當作已關閉 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def many(v)`（第 104 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 109 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 121 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 161 行）
+- 函式 `def main()`（第 183 行）
+
+## 執行方式
+```powershell
+python store/excel/defect_missing_for_fails.py --cases <值> --defects <值>
+```
+
+---
+
+## 缺陷描述完整度評分
+
+- **檔案路徑**：`store/excel/defect_quality_score.py`
+- **分類**：📊 Excel / 對數
+- **規模**：183 行 · 9534 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+檢查有冇重現步驟、預期、實際、環境同證據，為每張單評分並列出要補嘅資料。
+
+> **程式碼內註解（Docstring）**：
+> 缺陷描述完整度評分 (covers n300_py_056)
+> 
+> 檢查有冇重現步驟、預期、實際、環境同證據，為每張單評分並列出要補嘅資料。
+> 
+> Input :
+>     --defects    缺陷表，欄位：Defect ID、Title、Description，可加 Steps、Expected、Actual、Environment、Evidence、Severity、Reporter（必填）
+>     --pass       合格分數（預設 70）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Defect_Quality.xlsx，工作表：Score（列明欠缺資料）、By Reporter
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_quality_score.py --defects defects.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Title、Description，可加 Steps、Expected、Actual、Environment、Evidence、Severity、Reporter（必填） |
+| `--pass` | `70` | 合格分數 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 41 行）
+- 函式 `def txt(v)`（第 46 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 55 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def out_path(out, src, name)`（第 98 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 110 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 150 行）
+- 函式 `def main()`（第 166 行）
+
+## 執行方式
+```powershell
+python store/excel/defect_quality_score.py --defects <值> --pass <值>
+```
+
+---
+
+## 缺陷重開率分析
+
+- **檔案路徑**：`store/excel/defect_reopen_rate.py`
+- **分類**：📊 Excel / 對數
+- **規模**：225 行 · 10746 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由狀態歷史計算每個模組同修復版本嘅重開次數，搵出修復質素較弱位置。
+
+> **程式碼內註解（Docstring）**：
+> 缺陷重開率分析 (covers n300_py_049)
+> 
+> 由狀態歷史計算每個模組同修復版本嘅重開次數，搵出修復質素較弱位置。
+> 
+> Input :
+>     --history    狀態歷史表，欄位：Defect ID、Status、Date，可加 Module、Version（必填）
+>     --reopened   重開狀態名稱（預設 Reopened;重開）
+>     --fixed      視為修好嘅狀態（預設 Resolved;Fixed;Closed;Ready-for-Retest;待重測;已修復;關閉）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Defect_Reopen.xlsx，工作表：Defects、By Module、By Version
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_reopen_rate.py --history history.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--history` | `-` | 狀態歷史表，欄位：Defect ID、Status、Date，可加 Module、Version（必填） |
+| `--reopened` | `Reopened;重開` | 重開狀態名稱 |
+| `--fixed` | `Resolved;Fixed;Closed;Ready-for-Retest;待重測;已修復;關閉` | 視為修好嘅狀態 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 101 行）
+- 函式 `def day(series)`（第 105 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 118 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 123 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 135 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 175 行）
+- 函式 `def main()`（第 207 行）
+
+## 執行方式
+```powershell
+python store/excel/defect_reopen_rate.py --history <值> --reopened <值>
+```
+
+---
+
+## 缺陷重測清單按版本產生
+
+- **檔案路徑**：`store/excel/defect_retest_list.py`
+- **分類**：📊 Excel / 對數
+- **規模**：213 行 · 10604 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+輸入新版本修復編號，產生要重測嘅缺陷、相關個案、原測試員同建議次序。
+
+> **程式碼內註解（Docstring）**：
+> 缺陷重測清單按版本產生 (covers n300_py_054)
+> 
+> 輸入新版本修復編號，產生要重測嘅缺陷、相關個案、原測試員同建議次序。
+> 
+> Input :
+>     --defects    缺陷表，欄位：Defect ID、Version、Status、Severity，可加 Case ID、Title（必填）
+>     --version    今次交付版本（必填）
+>     --cases      個案表，欄位：Case ID，可加 Tester、Title、Module、Hours
+>     --ready      可以重測嘅狀態（預設 Ready-for-Retest;Resolved;Fixed;待重測;已修復）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Retest_List.xlsx，工作表：Retest、Not Ready（寫咗呢個版本但狀態未到）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_retest_list.py --defects defects.xlsx --version version
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Version、Status、Severity，可加 Case ID、Title（必填） |
+| `--version` | `-` | 今次交付版本（必填） |
+| `--cases` | `-` | 個案表，欄位：Case ID，可加 Tester、Title、Module、Hours |
+| `--ready` | `Ready-for-Retest;Resolved;Fixed;待重測;已修復` | 可以重測嘅狀態 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 100 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def many(v)`（第 115 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 120 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 132 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 172 行）
+- 函式 `def main()`（第 194 行）
+
+## 執行方式
+```powershell
+python store/excel/defect_retest_list.py --defects <值> --version <值>
+```
+
+---
+
+## 缺陷根本原因分類建議
+
+- **檔案路徑**：`store/excel/defect_root_cause.py`
+- **分類**：📊 Excel / 對數
+- **規模**：196 行 · 10276 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+用可修改關鍵字規則建議需求、設定、程式、資料或環境原因，保留人手確認欄。
+
+> **程式碼內註解（Docstring）**：
+> 缺陷根本原因分類建議 (covers n300_py_053)
+> 
+> 用可修改關鍵字規則建議需求、設定、程式、資料或環境原因，保留人手確認欄。
+> 
+> Input :
+>     --defects    缺陷表，欄位：Defect ID、Title，可加 Description、Resolution（必填）
+>     --rules      關鍵字規則表，欄位：Cause、Keywords（留空就用內置規則）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Defect_Root_Cause.xlsx，建議原因加信心，留有人手確認欄
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_root_cause.py --defects defects.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Title，可加 Description、Resolution（必填） |
+| `--rules` | `-` | 關鍵字規則表，欄位：Cause、Keywords（留空就用內置規則） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def many(v)`（第 99 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 104 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 116 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 156 行）
+- 函式 `def main()`（第 179 行）
+
+## 執行方式
+```powershell
+python store/excel/defect_root_cause.py --defects <值> --rules <值>
+```
+
+---
+
+## 缺陷清單匯出檔標準化
+
+- **檔案路徑**：`store/excel/defect_standardize.py`
+- **分類**：📊 Excel / 對數
+- **規模**：216 行 · 11429 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+將 Jira、Azure DevOps 或自製清單嘅不同欄名統一為標準欄位，並列出未能對應嘅值。
+
+> **程式碼內註解（Docstring）**：
+> 缺陷清單匯出檔標準化 (covers n300_py_046)
+> 
+> 將 Jira、Azure DevOps 或自製清單嘅不同欄名統一為標準欄位，並列出未能對應嘅值。
+> 
+> Input :
+>     --defects    缺陷清單匯出檔（Jira、Azure DevOps 或自製）（必填）
+>     --source     來源名稱，會寫入 Source 欄
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Defects_Standard.xlsx，工作表：Defects（統一欄名同狀態）、Check（未能對應嘅值）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_standardize.py --defects defects.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--defects` | `-` | 缺陷清單匯出檔（Jira、Azure DevOps 或自製）（必填） |
+| `--source` | `-` | 來源名稱，會寫入 Source 欄 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 99 行）
+- 函式 `def day(series)`（第 103 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 116 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 128 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 168 行）
+- 函式 `def main()`（第 199 行）
+
+## 執行方式
+```powershell
+python store/excel/defect_standardize.py --defects <值> --source <值>
+```
+
+---
+
+## 缺陷狀態跳步檢查
+
+- **檔案路徑**：`store/excel/defect_status_jumps.py`
+- **分類**：📊 Excel / 對數
+- **規模**：219 行 · 10753 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按允許狀態流程核對歷史紀錄，列出未重測就關閉或者冇修復版本嘅缺陷。
+
+> **程式碼內註解（Docstring）**：
+> 缺陷狀態跳步檢查 (covers n300_py_050)
+> 
+> 按允許狀態流程核對歷史紀錄，列出未重測就關閉或者冇修復版本嘅缺陷。
+> 
+> Input :
+>     --history    狀態歷史表，欄位：Defect ID、Status、Date，可加 Version、User（必填）
+>     --flow       允許流程表，欄位：From、To（留空就用標準流程）
+>     --retest     關閉前必須出現嘅狀態（留 none 代表唔檢查）（預設 Retest-Passed;重測通過）
+>     --closed     關閉狀態名稱（預設 Closed;關閉）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Defect_Status_Check.xlsx，列出跳步、未重測就關閉同冇修復版本
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_status_jumps.py --history history.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--history` | `-` | 狀態歷史表，欄位：Defect ID、Status、Date，可加 Version、User（必填） |
+| `--flow` | `-` | 允許流程表，欄位：From、To（留空就用標準流程） |
+| `--retest` | `Retest-Passed;重測通過` | 關閉前必須出現嘅狀態（留 none 代表唔檢查） |
+| `--closed` | `Closed;關閉` | 關閉狀態名稱 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 101 行）
+- 函式 `def day(series)`（第 105 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 118 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 123 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 135 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 175 行）
+- 函式 `def main()`（第 200 行）
+
+## 執行方式
+```powershell
+python store/excel/defect_status_jumps.py --history <值> --flow <值>
+```
+
+---
+
+## 供應商缺陷回覆檔對照更新
+
+- **檔案路徑**：`store/excel/defect_vendor_reply.py`
+- **分類**：📊 Excel / 對數
+- **規模**：203 行 · 9967 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+讀取供應商交回 Excel，按編號比較狀態同備註，產生待更新清單並標示雙方唔一致項目。
+
+> **程式碼內註解（Docstring）**：
+> 供應商缺陷回覆檔對照更新 (covers n300_py_060)
+> 
+> 讀取供應商交回 Excel，按編號比較狀態同備註，產生待更新清單並標示雙方唔一致項目。
+> 
+> Input :
+>     --master     我方缺陷表，欄位：Defect ID、Status，可加 Remark（必填）
+>     --reply      供應商回覆檔，欄位：Defect ID、Status，可加 Remark（必填）
+>     --compare    另外要比較嘅欄位，用 ; 分隔，例如 Version;Due Date
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Vendor_Reply_Check.xlsx，工作表：Differences、Vendor Only、No Reply；唔會改動主表
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_vendor_reply.py --master master.xlsx --reply reply.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--master` | `-` | 我方缺陷表，欄位：Defect ID、Status，可加 Remark（必填） |
+| `--reply` | `-` | 供應商回覆檔，欄位：Defect ID、Status，可加 Remark（必填） |
+| `--compare` | `-` | 另外要比較嘅欄位，用 ; 分隔，例如 Version;Due Date |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 99 行）
+- 函式 `def many(v)`（第 103 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 108 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 120 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 160 行）
+- 函式 `def main()`（第 185 行）
+
+## 執行方式
+```powershell
+python store/excel/defect_vendor_reply.py --master <值> --reply <值>
+```
+
+---
+
 ## Excel 批量加上/更新自動欄寬與凍結標題
 
 - **檔案路徑**：`store/excel/excel_autofit_freeze.py`
@@ -2013,6 +6305,443 @@ python store/excel/data_masking.py --input <值> --mask <值>
 ## 執行方式
 ```powershell
 python store/excel/excel_autofit_freeze.py --folder <值> --file <值>
+```
+
+---
+
+## Excel 批次填表機（一列資料一份表）
+
+- **檔案路徑**：`store/excel/excel_batch_fill.py`
+- **分類**：📊 Excel / 對數
+- **規模**：202 行 · 9058 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+讀取名單同欄位位置對照表，將每列填入指定 Excel 範本並按編號另存。
+
+> **程式碼內註解（Docstring）**：
+> Excel 批次填表機（一列資料一份表） (covers n300_py_132)
+> 
+> 讀取名單同欄位位置對照表，將每列填入指定 Excel 範本並按編號另存。
+> 
+> Input :
+>     --data       資料表，每列填一份表（必填）
+>     --template   Excel 範本檔（xlsx / xlsm）（必填）
+>     --cells      位置對照表，欄位：Field（資料欄名）、Cell，可加 Sheet（必填）
+>     --name-col   用邊一欄做檔名（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Filled_Forms 資料夾，每列一份；保留範本格式同公式
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python excel_batch_fill.py --data data.xlsx --template template.xlsx --cells cells.xlsx --name-col name-col.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `load_workbook()` 讀取資料檔
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--data` | `-` | 資料表，每列填一份表（必填） |
+| `--template` | `-` | Excel 範本檔（xlsx / xlsm）（必填） |
+| `--cells` | `-` | 位置對照表，欄位：Field（資料欄名）、Cell，可加 Sheet（必填） |
+| `--name-col` | `-` | 用邊一欄做檔名（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 46 行）
+- 函式 `def txt(v)`（第 51 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 60 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 103 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 118 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def to_num(v)`（第 130 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def show(v)`（第 136 行） — 報告用文字：日期只顯示日子。
+- 函式 `def run(a)`（第 141 行）
+- 函式 `def main()`（第 183 行）
+
+## 執行方式
+```powershell
+python store/excel/excel_batch_fill.py --data <值> --template <值>
+```
+
+---
+
+## 多份 Excel 指定範圍快照存檔
+
+- **檔案路徑**：`store/excel/excel_cell_snapshot.py`
+- **分類**：📊 Excel / 對數
+- **規模**：233 行 · 9635 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按設定抄低多份工作簿嘅重要格仔，每日加一列，方便追蹤數字幾時改變。
+
+> **程式碼內註解（Docstring）**：
+> 多份 Excel 指定範圍快照存檔 (covers n300_py_131)
+> 
+> 按設定抄低多份工作簿嘅重要格仔，每日加一列，方便追蹤數字幾時改變。
+> 
+> Input :
+>     --cells      設定表，欄位：Label、File、Sheet、Cell（File 可以係相對設定表嘅路徑）（必填）
+>     --log        累積紀錄檔，每次執行加一列（預設 Cell_Snapshot_Log.xlsx）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     更新累積紀錄檔（工作表 Log），並顯示同上次比較有邊啲數字改變
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python excel_cell_snapshot.py --cells cells.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `load_workbook()` 讀取資料檔
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cells` | `-` | 設定表，欄位：Label、File、Sheet、Cell（File 可以係相對設定表嘅路徑）（必填） |
+| `--log` | `Cell_Snapshot_Log.xlsx` | 累積紀錄檔，每次執行加一列 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def num(series)`（第 104 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 119 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def to_num(v)`（第 132 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def same(x, y, tol)`（第 138 行） — 兩個值係咪一樣：數字睇容忍值，日期睇日子，其他睇文字；001 同 1 當作唔同。
+- 函式 `def show(v)`（第 154 行） — 報告用文字：日期只顯示日子。
+- 函式 `def run(a)`（第 159 行）
+- 函式 `def main()`（第 216 行）
+
+## 自動檢查注意點
+- ⚠️ 包含刪除檔案/資料夾操作（`tmp.unlink`），請小心使用。
+
+## 執行方式
+```powershell
+python store/excel/excel_cell_snapshot.py --cells <值> --log <值>
+```
+
+---
+
+## Excel 問卷回收彙總與漏填檢查
+
+- **檔案路徑**：`store/excel/excel_form_collect.py`
+- **分類**：📊 Excel / 對數
+- **規模**：236 行 · 11484 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由多份相同格式問卷抽取答案，合併成總表並列出未交、漏填同答案超出選項。
+
+> **程式碼內註解（Docstring）**：
+> Excel 問卷回收彙總與漏填檢查 (covers n300_py_133)
+> 
+> 由多份相同格式問卷抽取答案，合併成總表並列出未交、漏填同答案超出選項。
+> 
+> Input :
+>     --folder     收返嚟嘅問卷資料夾（xlsx / xlsm）（必填）
+>     --spec       題目表，欄位：Question、Cell，可加 Sheet、Required、Options（用 ; 分隔）（必填）
+>     --people     應交名單，欄位：Name（用嚟核對檔名或者姓名題）
+>     --name-q     邊條題目係姓名（留空就用檔名）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Form_Results.xlsx，工作表：Answers、Issues、Not Returned、Counts
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python excel_form_collect.py --folder folder --spec spec.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `load_workbook()` 讀取資料檔
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | 收返嚟嘅問卷資料夾（xlsx / xlsm）（必填） |
+| `--spec` | `-` | 題目表，欄位：Question、Cell，可加 Sheet、Required、Options（用 ; 分隔）（必填） |
+| `--people` | `-` | 應交名單，欄位：Name（用嚟核對檔名或者姓名題） |
+| `--name-q` | `-` | 邊條題目係姓名（留空就用檔名） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def many(v)`（第 102 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def files(folder)`（第 107 行）
+- 函式 `def out_path(out, src, name)`（第 118 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 130 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def show(v)`（第 170 行） — 報告用文字：日期只顯示日子。
+- 函式 `def run(a)`（第 175 行）
+- 函式 `def main()`（第 217 行）
+
+## 執行方式
+```powershell
+python store/excel/excel_form_collect.py --folder <值> --spec <值>
+```
+
+---
+
+## Excel 同列公式一致性檢查
+
+- **檔案路徑**：`store/excel/excel_formula_consistency.py`
+- **分類**：📊 Excel / 對數
+- **規模**：170 行 · 7477 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+將公式轉成相對位置格式，搵出同一欄入面突然唔同或者被數值覆蓋嘅儲存格。
+
+> **程式碼內註解（Docstring）**：
+> Excel 同列公式一致性檢查 (covers n300_py_130)
+> 
+> 將公式轉成相對位置格式，搵出同一欄入面突然唔同或者被數值覆蓋嘅儲存格。
+> 
+> Input :
+>     --file       要檢查嘅 Excel 檔（xlsx / xlsm）（必填）
+>     --min        同一欄最少要有幾多條公式先檢查（預設 4）
+> Output:
+>     Formula_Consistency.xlsx，列出同一欄入面突然唔同或者被數值覆蓋嘅儲存格；原檔冇改動
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python excel_formula_consistency.py --file file.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `load_workbook()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--file` | `-` | 要檢查嘅 Excel 檔（xlsx / xlsm）（必填） |
+| `--min` | `4` | 同一欄最少要有幾多條公式先檢查 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 29 行）
+- 函式 `def txt(v)`（第 34 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def out_path(out, src, name)`（第 43 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 55 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def show(v)`（第 95 行） — 報告用文字：日期只顯示日子。
+- 函式 `def run(a)`（第 100 行）
+- 函式 `def main()`（第 155 行）
+
+## 執行方式
+```powershell
+python store/excel/excel_formula_consistency.py --file <值> --min <值>
+```
+
+---
+
+## Excel 硬編碼數字公式檢查
+
+- **檔案路徑**：`store/excel/excel_hardcoded_numbers.py`
+- **分類**：📊 Excel / 對數
+- **規模**：156 行 · 7666 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+搵出公式入面直接打入嘅數字，例如稅率或匯率，列出位置供改成參數格。
+
+> **程式碼內註解（Docstring）**：
+> Excel 硬編碼數字公式檢查 (covers n300_py_129)
+> 
+> 搵出公式入面直接打入嘅數字，例如稅率或匯率，列出位置供改成參數格。
+> 
+> Input :
+>     --file       要檢查嘅 Excel 檔（xlsx / xlsm）（必填）
+>     --allow      正常會出現嘅數字，用 ; 分隔（預設 0;1;-1;2;12;100;365）
+> Output:
+>     Hardcoded_Numbers.xlsx，工作表：Findings、By Number；原檔冇改動
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python excel_hardcoded_numbers.py --file file.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `load_workbook()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--file` | `-` | 要檢查嘅 Excel 檔（xlsx / xlsm）（必填） |
+| `--allow` | `0;1;-1;2;12;100;365` | 正常會出現嘅數字，用 ; 分隔 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 27 行）
+- 函式 `def txt(v)`（第 32 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def many(v)`（第 41 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 46 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 58 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 98 行）
+- 函式 `def main()`（第 141 行）
+
+## 執行方式
+```powershell
+python store/excel/excel_hardcoded_numbers.py --file <值> --allow <值>
+```
+
+---
+
+## Excel 隱藏工作表與隱藏資料稽核
+
+- **檔案路徑**：`store/excel/excel_hidden_audit.py`
+- **分類**：📊 Excel / 對數
+- **規模**：167 行 · 8002 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+列出隱藏或深度隱藏工作表、隱藏列欄、備註同已命名範圍，對外發送前檢查。
+
+> **程式碼內註解（Docstring）**：
+> Excel 隱藏工作表與隱藏資料稽核 (covers n300_py_128)
+> 
+> 列出隱藏或深度隱藏工作表、隱藏列欄、備註同已命名範圍，對外發送前檢查。
+> 
+> Input :
+>     --file       要檢查嘅 Excel 檔（xlsx / xlsm）（必填）
+> Output:
+>     Hidden_Audit.xlsx，列出隱藏工作表、列、欄、備註、命名範圍、白色字同外部連結；原檔冇改動
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python excel_hidden_audit.py --file file.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `load_workbook()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--file` | `-` | 要檢查嘅 Excel 檔（xlsx / xlsm）（必填） |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def txt(v)`（第 33 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def out_path(out, src, name)`（第 42 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 54 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def show(v)`（第 94 行） — 報告用文字：日期只顯示日子。
+- 函式 `def run(a)`（第 99 行）
+- 函式 `def main()`（第 153 行）
+
+## 執行方式
+```powershell
+python store/excel/excel_hidden_audit.py --file <值> --out <值>
 ```
 
 ---
@@ -2114,6 +6843,71 @@ python store/excel/excel_merger.py --output <值>
 ## 執行方式
 ```powershell
 python store/excel/excel_reconcile.py --file-a <值> --file-b <值>
+```
+
+---
+
+## Excel 檔案密碼保護與巨集清單
+
+- **檔案路徑**：`store/excel/excel_security_list.py`
+- **分類**：📊 Excel / 對數
+- **規模**：149 行 · 7508 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+掃描資料夾，列出每個 Excel 是否加密、含巨集、外部連結或者隱藏工作表。
+
+> **程式碼內註解（Docstring）**：
+> Excel 檔案密碼保護與巨集清單 (covers n300_py_127)
+> 
+> 掃描資料夾，列出每個 Excel 是否加密、含巨集、外部連結或者隱藏工作表。
+> 
+> Input :
+>     --folder     Excel 檔資料夾（必填）
+> Output:
+>     Excel_Security.xlsx，列出開檔密碼、工作簿保護、巨集、外部連結、隱藏工作表同資料連線；唔會嘗試解除密碼
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python excel_security_list.py --folder folder
+> 
+> Dependencies: pandas, openpyxl, lxml
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `lxml` — 第三方功能套件
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`, `zipfile`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | Excel 檔資料夾（必填） |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 27 行）
+- 函式 `def files(folder)`（第 32 行）
+- 函式 `def out_path(out, src, name)`（第 43 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 55 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 95 行）
+- 函式 `def main()`（第 135 行）
+
+## 執行方式
+```powershell
+python store/excel/excel_security_list.py --folder <值> --out <值>
 ```
 
 ---
@@ -2630,6 +7424,83 @@ python store/excel/fuzzy_match_names.py --left <值> --left-col <值>
 
 ---
 
+## 上線後首日核對清單產生器
+
+- **檔案路徑**：`store/excel/golive_day1_checklist.py`
+- **分類**：📊 Excel / 對數
+- **規模**：205 行 · 10675 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按模組產生首日交易、介面、餘額同報表核對表，並附負責人同時間欄。
+
+> **程式碼內註解（Docstring）**：
+> 上線後首日核對清單產生器 (covers n300_py_116)
+> 
+> 按模組產生首日交易、介面、餘額同報表核對表，並附負責人同時間欄。
+> 
+> Input :
+>     --modules    模組表，欄位：Module，可加 Owner、Items（自訂檢查項目，用 ; 分隔）（必填）
+>     --date       上線日期（必填）
+>     --start      第一項檢查時間（預設 09:00）
+>     --interfaces 介面表，欄位：Name，可加 Module、Time
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     GoLive_Day1.xlsx，每個模組有交易、介面、餘額同報表檢查，另有問題記錄表
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python golive_day1_checklist.py --modules modules.xlsx --date date
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `load_workbook()` 讀取資料檔
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--modules` | `-` | 模組表，欄位：Module，可加 Owner、Items（自訂檢查項目，用 ; 分隔）（必填） |
+| `--date` | `-` | 上線日期（必填） |
+| `--start` | `09:00` | 第一項檢查時間 |
+| `--interfaces` | `-` | 介面表，欄位：Name，可加 Module、Time |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def many(v)`（第 101 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 106 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 118 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 158 行）
+- 函式 `def main()`（第 186 行）
+
+## 執行方式
+```powershell
+python store/excel/golive_day1_checklist.py --modules <值> --date <值>
+```
+
+---
+
 ## Intercompany 集團往來對帳表
 
 - **檔案路徑**：`store/excel/ic_recon.py`
@@ -2706,6 +7577,90 @@ python store/excel/fuzzy_match_names.py --left <值> --left-col <值>
 ## 執行方式
 ```powershell
 python store/excel/ic_recon.py --a <值> --b <值>
+```
+
+---
+
+## 已離職與停用用戶權限覆核
+
+- **檔案路徑**：`store/excel/leaver_access_review.py`
+- **分類**：📊 Excel / 對數
+- **規模**：250 行 · 12162 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較員工狀態檔同系統帳戶，列出離職仍啟用、冇對應員工同重複帳戶。
+
+> **程式碼內註解（Docstring）**：
+> 已離職與停用用戶權限覆核 (covers n300_py_097)
+> 
+> 比較員工狀態檔同系統帳戶，列出離職仍啟用、冇對應員工同重複帳戶。
+> 
+> Input :
+>     --staff      員工狀態表，欄位：Staff ID、Status，可加 Name、Last Day（必填）
+>     --accounts   系統帳戶表，欄位：User、Staff ID、Status，可加 Last Login（必填）
+>     --left       視為離職嘅狀態（預設 Left;Terminated;Resigned;Inactive;離職）
+>     --active     視為帳戶仍然有效（預設 Active;Enabled;啟用）
+>     --idle       幾多日冇登入就提示（預設 90）
+>     --asof       計至邊日（留空就係今日）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Leaver_Access.xlsx，工作表：Issues、Summary；只作覆核，唔會停用帳戶
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python leaver_access_review.py --staff staff.xlsx --accounts accounts.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--staff` | `-` | 員工狀態表，欄位：Staff ID、Status，可加 Name、Last Day（必填） |
+| `--accounts` | `-` | 系統帳戶表，欄位：User、Staff ID、Status，可加 Last Login（必填） |
+| `--left` | `Left;Terminated;Resigned;Inactive;離職` | 視為離職嘅狀態 |
+| `--active` | `Active;Enabled;啟用` | 視為帳戶仍然有效 |
+| `--idle` | `90` | 幾多日冇登入就提示 |
+| `--asof` | `-` | 計至邊日（留空就係今日） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 47 行）
+- 函式 `def txt(v)`（第 52 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 61 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 104 行）
+- 函式 `def day(series)`（第 108 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 121 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 126 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 138 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def show(v)`（第 178 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 183 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 197 行）
+- 函式 `def main()`（第 229 行）
+
+## 執行方式
+```powershell
+python store/excel/leaver_access_review.py --staff <值> --accounts <值>
 ```
 
 ---
@@ -2853,6 +7808,152 @@ python store/excel/monthly_trend_chart.py --input <值> --sheet <值>
 
 ---
 
+## 角色權限矩陣與系統匯出比較
+
+- **檔案路徑**：`store/excel/perm_matrix_compare.py`
+- **分類**：📊 Excel / 對數
+- **規模**：197 行 · 9843 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較已批核權限矩陣同系統角色匯出，列出多咗、少咗同未定義權限。
+
+> **程式碼內註解（Docstring）**：
+> 角色權限矩陣與系統匯出比較 (covers n300_py_091)
+> 
+> 比較已批核權限矩陣同系統角色匯出，列出多咗、少咗同未定義權限。
+> 
+> Input :
+>     --matrix     已批核矩陣表：欄位 Role、Permission；或者 Permission 做首欄、每個角色一欄並填 Y（必填）
+>     --system     系統角色匯出表，欄位：Role、Permission（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Permission_Compare.xlsx，工作表：Differences、By Role
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python perm_matrix_compare.py --matrix matrix.xlsx --system system.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--matrix` | `-` | 已批核矩陣表：欄位 Role、Permission；或者 Permission 做首欄、每個角色一欄並填 Y（必填） |
+| `--system` | `-` | 系統角色匯出表，欄位：Role、Permission（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 41 行）
+- 函式 `def txt(v)`（第 46 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 55 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 98 行）
+- 函式 `def many(v)`（第 102 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 107 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 119 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 159 行）
+- 函式 `def main()`（第 180 行）
+
+## 執行方式
+```powershell
+python store/excel/perm_matrix_compare.py --matrix <值> --system <值>
+```
+
+---
+
+## 正面與負面權限個案自動產生
+
+- **檔案路徑**：`store/excel/perm_test_cases.py`
+- **分類**：📊 Excel / 對數
+- **規模**：197 行 · 9721 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由權限矩陣為每個角色產生可以做同不可以做嘅個案，附預期訊息。
+
+> **程式碼內註解（Docstring）**：
+> 正面與負面權限個案自動產生 (covers n300_py_094)
+> 
+> 由權限矩陣為每個角色產生可以做同不可以做嘅個案，附預期訊息。
+> 
+> Input :
+>     --matrix     權限矩陣表：Permission 做首欄、每個角色一欄並填 Y；或者欄位 Role、Permission（必填）
+>     --prefix     個案編號字首（預設 SEC）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Permission_Cases.xlsx，每個角色對每個權限一個可以做或者唔可以做嘅個案
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python perm_test_cases.py --matrix matrix.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--matrix` | `-` | 權限矩陣表：Permission 做首欄、每個角色一欄並填 Y；或者欄位 Role、Permission（必填） |
+| `--prefix` | `SEC` | 個案編號字首 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 41 行）
+- 函式 `def txt(v)`（第 46 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 55 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 98 行）
+- 函式 `def many(v)`（第 102 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 107 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 119 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 159 行）
+- 函式 `def main()`（第 180 行）
+
+## 執行方式
+```powershell
+python store/excel/perm_test_cases.py --matrix <值> --prefix <值>
+```
+
+---
+
 ## 多維度樞紐匯總 (Pivot Summary Generator)
 
 - **檔案路徑**：`store/excel/pivot_summary.py`
@@ -2925,6 +8026,327 @@ python store/excel/monthly_trend_chart.py --input <值> --sheet <值>
 ## 執行方式
 ```powershell
 python store/excel/pivot_summary.py --input <值> --sheet <值>
+```
+
+---
+
+## 新舊報表數值自動比對
+
+- **檔案路徑**：`store/excel/report_diff.py`
+- **分類**：📊 Excel / 對數
+- **規模**：270 行 · 12367 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按設定嘅鍵值欄同容忍值比較兩份報表，忽略欄次序同格式，輸出逐格差異。
+
+> **程式碼內註解（Docstring）**：
+> 新舊報表數值自動比對 (covers n300_py_076)
+> 
+> 按設定嘅鍵值欄同容忍值比較兩份報表，忽略欄次序同格式，輸出逐格差異。
+> 
+> Input :
+>     --old        舊報表檔（必填）
+>     --new        新報表檔（必填）
+>     --keys       鍵值欄，用 ; 分隔（必填）
+>     --tol        數字容忍差額（預設 0.01）
+>     --ignore     唔比較嘅欄位，用 ; 分隔
+>     --header     標題喺第幾列（預設 1）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Report_Diff.xlsx，工作表：Cell Differences、Rows、Columns
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python report_diff.py --old old.xlsx --new new.xlsx --keys keys
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--old` | `-` | 舊報表檔（必填） |
+| `--new` | `-` | 新報表檔（必填） |
+| `--keys` | `-` | 鍵值欄，用 ; 分隔（必填） |
+| `--tol` | `0.01` | 數字容忍差額 |
+| `--ignore` | `-` | 唔比較嘅欄位，用 ; 分隔 |
+| `--header` | `1` | 標題喺第幾列 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 47 行）
+- 函式 `def txt(v)`（第 52 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 61 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 104 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 119 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 132 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 137 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 149 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 189 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def same(x, y, tol)`（第 195 行） — 兩個值係咪一樣：數字睇容忍值，日期睇日子，其他睇文字；001 同 1 當作唔同。
+- 函式 `def show(v)`（第 211 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 216 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 230 行）
+- 函式 `def main()`（第 249 行）
+
+## 執行方式
+```powershell
+python store/excel/report_diff.py --old <值> --new <值>
+```
+
+---
+
+## 報表權限過濾結果核對
+
+- **檔案路徑**：`store/excel/report_role_filter.py`
+- **分類**：📊 Excel / 對數
+- **規模**：227 行 · 11422 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較不同角色匯出同一報表嘅公司、部門同列數，確認只見到獲授權資料。
+
+> **程式碼內註解（Docstring）**：
+> 報表權限過濾結果核對 (covers n300_py_088)
+> 
+> 比較不同角色匯出同一報表嘅公司、部門同列數，確認只見到獲授權資料。
+> 
+> Input :
+>     --folder     各角色匯出檔資料夾，檔名就係角色名稱（必填）
+>     --matrix     授權表，欄位：Role、Company，可加 Department（多個用 ; 分隔，* 代表全部）（必填）
+>     --full       完整報表（用嚟核對應該見到幾多列）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Role_Filter_Check.xlsx，工作表：Summary、Unauthorised Rows、Missing Rows
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python report_role_filter.py --folder folder --matrix matrix.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | 各角色匯出檔資料夾，檔名就係角色名稱（必填） |
+| `--matrix` | `-` | 授權表，欄位：Role、Company，可加 Department（多個用 ; 分隔，* 代表全部）（必填） |
+| `--full` | `-` | 完整報表（用嚟核對應該見到幾多列） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def many(v)`（第 101 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def files(folder)`（第 106 行）
+- 函式 `def out_path(out, src, name)`（第 117 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 129 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def show(v)`（第 169 行） — 報告用文字：日期只顯示日子。
+- 函式 `def run(a)`（第 174 行）
+- 函式 `def main()`（第 209 行）
+
+## 執行方式
+```powershell
+python store/excel/report_role_filter.py --folder <值> --matrix <值>
+```
+
+---
+
+## 報表欄位規格符合度檢查
+
+- **檔案路徑**：`store/excel/report_spec_check.py`
+- **分類**：📊 Excel / 對數
+- **規模**：254 行 · 12208 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+核對報表欄名、次序、日期格式、小數位同必有欄位是否符合規格表。
+
+> **程式碼內註解（Docstring）**：
+> 報表欄位規格符合度檢查 (covers n300_py_078)
+> 
+> 核對報表欄名、次序、日期格式、小數位同必有欄位是否符合規格表。
+> 
+> Input :
+>     --report     系統匯出報表（必填）
+>     --spec       規格表，欄位：Field、Type（text / number / date），可加 Required、Decimals、Format（日期，例如 yyyy-mm-dd）、MaxLen（必填）
+>     --header     標題喺第幾列（預設 1）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Report_Spec_Check.xlsx，工作表：Columns（欄名同次序）、Values（內容問題，每欄最多 200 個）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python report_spec_check.py --report report.xlsx --spec spec.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--report` | `-` | 系統匯出報表（必填） |
+| `--spec` | `-` | 規格表，欄位：Field、Type（text / number / date），可加 Required、Decimals、Format（日期，例如 yyyy-mm-dd）、MaxLen（必填） |
+| `--header` | `1` | 標題喺第幾列 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 100 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 115 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 128 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 140 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 180 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def show(v)`（第 186 行） — 報告用文字：日期只顯示日子。
+- 函式 `def run(a)`（第 191 行）
+- 函式 `def main()`（第 236 行）
+
+## 執行方式
+```powershell
+python store/excel/report_spec_check.py --report <值> --spec <值>
+```
+
+---
+
+## 報表總數回溯交易明細核對
+
+- **檔案路徑**：`store/excel/report_total_trace.py`
+- **分類**：📊 Excel / 對數
+- **規模**：243 行 · 11715 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由明細重新計算小計同總計，對返系統報表，指出邊個分組對唔上。
+
+> **程式碼內註解（Docstring）**：
+> 報表總數回溯交易明細核對 (covers n300_py_077)
+> 
+> 由明細重新計算小計同總計，對返系統報表，指出邊個分組對唔上。
+> 
+> Input :
+>     --report     系統報表，有分組欄同金額欄（必填）
+>     --detail     交易明細，有相同分組欄同金額欄（必填）
+>     --group      分組欄，用 ; 分隔，例如 Company;Account（必填）
+>     --amount-col 金額欄名（兩份表相同）（預設 Amount）
+>     --tol        容忍差額（預設 0.01）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Report_Total_Trace.xlsx，工作表：Groups、Totals；報表入面寫住 Total 或合計嘅列會當總計
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python report_total_trace.py --report report.xlsx --detail detail --group group
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--report` | `-` | 系統報表，有分組欄同金額欄（必填） |
+| `--detail` | `-` | 交易明細，有相同分組欄同金額欄（必填） |
+| `--group` | `-` | 分組欄，用 ; 分隔，例如 Company;Account（必填） |
+| `--amount-col` | `Amount` | 金額欄名（兩份表相同） |
+| `--tol` | `0.01` | 容忍差額 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 102 行）
+- 函式 `def num(series)`（第 106 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def many(v)`（第 121 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 126 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 138 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 178 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def sums(d, cols, amount)`（第 184 行） — 按欄位組合加總，回傳 {(鍵…): 金額}；金額唔係數字就停低。
+- 函式 `def run(a)`（第 197 行）
+- 函式 `def main()`（第 223 行）
+
+## 執行方式
+```powershell
+python store/excel/report_total_trace.py --report <值> --detail <值>
 ```
 
 ---
@@ -3054,6 +8476,82 @@ python store/excel/sheets_to_csv.py --file <值> --folder <值>
 
 ---
 
+## 職責分離 (SoD) 衝突檢查
+
+- **檔案路徑**：`store/excel/sod_conflicts.py`
+- **分類**：📊 Excel / 對數
+- **規模**：201 行 · 10584 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按衝突規則表（例如建立供應商同批核付款）檢查每個用戶，列出涉及角色同權限。
+
+> **程式碼內註解（Docstring）**：
+> 職責分離 (SoD) 衝突檢查 (covers n300_py_092)
+> 
+> 按衝突規則表（例如建立供應商同批核付款）檢查每個用戶，列出涉及角色同權限。
+> 
+> Input :
+>     --users      用戶角色表，欄位：User、Role（多個用 ; 分隔）（必填）
+>     --roles      角色權限表，欄位：Role、Permission（必填）
+>     --rules      衝突規則表，欄位：Permission A、Permission B，可加 Risk、Description（必填）
+>     --approved   已批准例外表，欄位：User、Permission A、Permission B
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     SoD_Conflicts.xlsx，工作表：Conflicts、By User、Role Conflicts（單一角色本身有衝突）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python sod_conflicts.py --users users.xlsx --roles roles.xlsx --rules rules.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--users` | `-` | 用戶角色表，欄位：User、Role（多個用 ; 分隔）（必填） |
+| `--roles` | `-` | 角色權限表，欄位：Role、Permission（必填） |
+| `--rules` | `-` | 衝突規則表，欄位：Permission A、Permission B，可加 Risk、Description（必填） |
+| `--approved` | `-` | 已批准例外表，欄位：User、Permission A、Permission B |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def many(v)`（第 101 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 106 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 118 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 158 行）
+- 函式 `def main()`（第 182 行）
+
+## 執行方式
+```powershell
+python store/excel/sod_conflicts.py --users <值> --roles <值>
+```
+
+---
+
 ## 總表按部門 / 客戶自動分拆成多份獨立 Excel
 
 - **檔案路徑**：`store/excel/split_by_column.py`
@@ -3120,6 +8618,84 @@ python store/excel/sheets_to_csv.py --file <值> --folder <值>
 ## 執行方式
 ```powershell
 python store/excel/split_by_column.py --input <值> --sheet <值>
+```
+
+---
+
+## 臨時權限到期與回收檢查
+
+- **檔案路徑**：`store/excel/temp_access_expiry.py`
+- **分類**：📊 Excel / 對數
+- **規模**：223 行 · 10809 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+讀取 UAT 臨時授權清單，列出就到期、已逾期同系統仍然有效嘅權限。
+
+> **程式碼內註解（Docstring）**：
+> 臨時權限到期與回收檢查 (covers n300_py_105)
+> 
+> 讀取 UAT 臨時授權清單，列出就到期、已逾期同系統仍然有效嘅權限。
+> 
+> Input :
+>     --grants     臨時授權清單，欄位：User、Permission、Expiry，可加 Approver、Reason、Revoked（必填）
+>     --system     系統現有權限表，欄位：User、Permission
+>     --days       幾多日內到期先提示（預設 7）
+>     --asof       計至邊日（留空就係今日）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Temp_Access.xlsx，按緊急程度排序；只作檢查，唔會改權限
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python temp_access_expiry.py --grants grants.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--grants` | `-` | 臨時授權清單，欄位：User、Permission、Expiry，可加 Approver、Reason、Revoked（必填） |
+| `--system` | `-` | 系統現有權限表，欄位：User、Permission |
+| `--days` | `7` | 幾多日內到期先提示 |
+| `--asof` | `-` | 計至邊日（留空就係今日） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 101 行）
+- 函式 `def day(series)`（第 105 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 118 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 123 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 135 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 175 行）
+- 函式 `def main()`（第 204 行）
+
+## 執行方式
+```powershell
+python store/excel/temp_access_expiry.py --grants <值> --system <值>
 ```
 
 ---
@@ -3197,6 +8773,2447 @@ python store/excel/split_by_column.py --input <值> --sheet <值>
 ## 執行方式
 ```powershell
 python store/excel/three_way_match.py --po <值> --grn <值>
+```
+
+---
+
+## 培訓出席與測試資格核對
+
+- **檔案路徑**：`store/excel/training_check.py`
+- **分類**：📊 Excel / 對數
+- **規模**：205 行 · 10314 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較培訓出席紀錄同測試員名單，列出未受訓但已分派個案嘅人。
+
+> **程式碼內註解（Docstring）**：
+> 培訓出席與測試資格核對 (covers n300_py_118)
+> 
+> 比較培訓出席紀錄同測試員名單，列出未受訓但已分派個案嘅人。
+> 
+> Input :
+>     --training   培訓出席表，欄位：Name、Course、Attended（Y / N），可加 Date（必填）
+>     --testers    測試員分派表，欄位：Name、Case ID，可加 Module（必填）
+>     --courses    模組所需課程表，欄位：Module、Course（留空就只檢查有冇出席任何培訓）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Training_Check.xlsx，工作表：Testers、Affected Cases、Untrained
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python training_check.py --training training.xlsx --testers testers.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--training` | `-` | 培訓出席表，欄位：Name、Course、Attended（Y / N），可加 Date（必填） |
+| `--testers` | `-` | 測試員分派表，欄位：Name、Case ID，可加 Module（必填） |
+| `--courses` | `-` | 模組所需課程表，欄位：Module、Course（留空就只檢查有冇出席任何培訓） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def many(v)`（第 99 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 104 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 116 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 156 行）
+- 函式 `def main()`（第 187 行）
+
+## 執行方式
+```powershell
+python store/excel/training_check.py --training <值> --testers <值>
+```
+
+---
+
+## UAT 測試帳戶準備狀況檢查
+
+- **檔案路徑**：`store/excel/uat_account_ready.py`
+- **分類**：📊 Excel / 對數
+- **規模**：227 行 · 11169 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比對個案所需角色同已建立帳戶，列出欠缺、停用、過期或者多人共用帳戶。
+
+> **程式碼內註解（Docstring）**：
+> UAT 測試帳戶準備狀況檢查 (covers n300_py_093)
+> 
+> 比對個案所需角色同已建立帳戶，列出欠缺、停用、過期或者多人共用帳戶。
+> 
+> Input :
+>     --cases      個案表，欄位：Case ID、Role（多個用 ; 分隔）（必填）
+>     --accounts   測試帳戶表，欄位：User、Role、Status，可加 Expiry、Tester（使用人，多個用 ; 分隔）（必填）
+>     --until      UAT 完結日，帳戶要有效到嗰日（留空就係今日）
+>     --active     視為可用嘅狀態（預設 Active;Enabled;啟用;有效）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Account_Ready.xlsx，工作表：Roles、Accounts、Blocked Cases
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_account_ready.py --cases cases.xlsx --accounts accounts.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cases` | `-` | 個案表，欄位：Case ID、Role（多個用 ; 分隔）（必填） |
+| `--accounts` | `-` | 測試帳戶表，欄位：User、Role、Status，可加 Expiry、Tester（使用人，多個用 ; 分隔）（必填） |
+| `--until` | `-` | UAT 完結日，帳戶要有效到嗰日（留空就係今日） |
+| `--active` | `Active;Enabled;啟用;有效` | 視為可用嘅狀態 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 102 行）
+- 函式 `def day(series)`（第 106 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 119 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 124 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 136 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 176 行）
+- 函式 `def main()`（第 208 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_account_ready.py --cases <值> --accounts <值>
+```
+
+---
+
+## 按測試員能力與時間自動分派個案
+
+- **檔案路徑**：`store/excel/uat_assign_testers.py`
+- **分類**：📊 Excel / 對數
+- **規模**：209 行 · 10343 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+輸入測試員可用時數、熟悉模組同個案估時，平均分派並標示超出負荷嘅人。
+
+> **程式碼內註解（Docstring）**：
+> 按測試員能力與時間自動分派個案 (covers n300_py_010)
+> 
+> 輸入測試員可用時數、熟悉模組同個案估時，平均分派並標示超出負荷嘅人。
+> 
+> Input :
+>     --cases      個案表，欄位：Case ID、Hours，可加 Module、Priority（必填）
+>     --testers    測試員表，欄位：Name、Hours（可用時數），可加 Module（熟悉模組，多個用 ; 分隔）（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Assignment.xlsx，工作表：Assignment、Load
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_assign_testers.py --cases cases.xlsx --testers testers.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cases` | `-` | 個案表，欄位：Case ID、Hours，可加 Module、Priority（必填） |
+| `--testers` | `-` | 測試員表，欄位：Name、Hours（可用時數），可加 Module（熟悉模組，多個用 ; 分隔）（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 41 行）
+- 函式 `def txt(v)`（第 46 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 55 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 98 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def many(v)`（第 113 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 118 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 130 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 170 行）
+- 函式 `def main()`（第 192 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_assign_testers.py --cases <值> --testers <值>
+```
+
+---
+
+## 故意錯誤資料包產生器（負面測試）
+
+- **檔案路徑**：`store/excel/uat_bad_data_pack.py`
+- **分類**：📊 Excel / 對數
+- **規模**：247 行 · 11503 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由一份正確匯入檔產生多個錯誤版本，例如缺欄、錯日期、負數、超長文字，並附每檔預期錯誤說明。
+
+> **程式碼內註解（Docstring）**：
+> 故意錯誤資料包產生器（負面測試） (covers n300_py_018)
+> 
+> 由一份正確匯入檔產生多個錯誤版本，例如缺欄、錯日期、負數、超長文字，並附每檔預期錯誤說明。
+> 
+> Input :
+>     --good       一份可以成功匯入嘅正確檔案（Excel 或 CSV）（必填）
+>     --required   必填欄位，用 ; 分隔（留空就用冇空白嘅欄位）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Bad_Data 資料夾，每個檔案只有一種錯誤，另有 00_Manifest.xlsx 說明預期錯誤
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_bad_data_pack.py --good good.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- `x.to_csv()` 輸出報表或檔案
+- `x.to_excel()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--good` | `-` | 一份可以成功匯入嘅正確檔案（Excel 或 CSV）（必填） |
+| `--required` | `-` | 必填欄位，用 ; 分隔（留空就用冇空白嘅欄位） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 99 行）
+- 函式 `def num(series)`（第 103 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 118 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 131 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 136 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 148 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 188 行）
+- 函式 `def main()`（第 230 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_bad_data_pack.py --good <值> --required <值>
+```
+
+---
+
+## 邊界值個案自動產生器
+
+- **檔案路徑**：`store/excel/uat_boundary_cases.py`
+- **分類**：📊 Excel / 對數
+- **規模**：229 行 · 11102 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+讀取欄位規格（最短、最長、最小、最大、必填），產生剛好、少一、多一同空白值嘅測試個案同預期結果。
+
+> **程式碼內註解（Docstring）**：
+> 邊界值個案自動產生器 (covers n300_py_004)
+> 
+> 讀取欄位規格（最短、最長、最小、最大、必填），產生剛好、少一、多一同空白值嘅測試個案同預期結果。
+> 
+> Input :
+>     --spec       欄位規格表，欄位：Field、Type（text / number / date），可加 Min、Max、MinLen、MaxLen、Required、Step（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Boundary.xlsx，每個限值有剛好、少一、多一個案，另有空白值個案
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_boundary_cases.py --spec spec.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `decimal`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--spec` | `-` | 欄位規格表，欄位：Field、Type（text / number / date），可加 Min、Max、MinLen、MaxLen、Required、Step（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 99 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 114 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 127 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 139 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 179 行）
+- 函式 `def main()`（第 213 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_boundary_cases.py --spec <值> --map <值>
+```
+
+---
+
+## 測試進度 Burndown 與預計完成日
+
+- **檔案路徑**：`store/excel/uat_burndown.py`
+- **分類**：📊 Excel / 對數
+- **規模**：232 行 · 11583 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按計劃同實際每日執行數量畫 Burndown 圖，並按近期速度推算完成日期。
+
+> **程式碼內註解（Docstring）**：
+> 測試進度 Burndown 與預計完成日 (covers n300_py_109)
+> 
+> 按計劃同實際每日執行數量畫 Burndown 圖，並按近期速度推算完成日期。
+> 
+> Input :
+>     --cases      個案表，欄位：Case ID、Result、Date（執行日期）（必填）
+>     --start      計劃開始日（必填）
+>     --end        計劃完成日（必填）
+>     --asof       計至邊日（留空就係今日）
+>     --days       用最近幾多個工作日計速度（預設 5）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Burndown.xlsx，有每日剩餘數量、折線圖同預計完成日
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_burndown.py --cases cases.xlsx --start start --end end
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `load_workbook()` 讀取資料檔
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `math`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cases` | `-` | 個案表，欄位：Case ID、Result、Date（執行日期）（必填） |
+| `--start` | `-` | 計劃開始日（必填） |
+| `--end` | `-` | 計劃完成日（必填） |
+| `--asof` | `-` | 計至邊日（留空就係今日） |
+| `--days` | `5` | 用最近幾多個工作日計速度 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 47 行）
+- 函式 `def txt(v)`（第 52 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 61 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def day(series)`（第 104 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 117 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 129 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def verdict(v)`（第 169 行） — 將各種寫法嘅測試結果統一做：通過、失敗、阻塞、未執行。
+- 函式 `def run(a)`（第 181 行）
+- 函式 `def main()`（第 212 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_burndown.py --cases <值> --start <值>
+```
+
+---
+
+## 測試個案品質檢查 (Lint)
+
+- **檔案路徑**：`store/excel/uat_case_lint.py`
+- **分類**：📊 Excel / 對數
+- **規模**：195 行 · 9591 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+掃描個案表，標示缺少前置條件、步驟冇編號、預期結果含糊（例如正常、OK）同編號重複嘅個案。
+
+> **程式碼內註解（Docstring）**：
+> 測試個案品質檢查 (Lint) (covers n300_py_007)
+> 
+> 掃描個案表，標示缺少前置條件、步驟冇編號、預期結果含糊（例如正常、OK）同編號重複嘅個案。
+> 
+> Input :
+>     --cases      個案表，欄位：Case ID、Steps、Expected，可加 Title、Precondition（必填）
+>     --vague      視為含糊嘅預期結果，用 ; 分隔（預設 正常;OK;成功;沒問題;冇問題;works;as-expected）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Case_Lint.xlsx，工作表：Issues、Summary
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_case_lint.py --cases cases.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cases` | `-` | 個案表，欄位：Case ID、Steps、Expected，可加 Title、Precondition（必填） |
+| `--vague` | `正常;OK;成功;沒問題;冇問題;works;as-expected` | 視為含糊嘅預期結果，用 ; 分隔 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 41 行）
+- 函式 `def txt(v)`（第 46 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 55 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 98 行）
+- 函式 `def many(v)`（第 102 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 107 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 119 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 159 行）
+- 函式 `def main()`（第 178 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_case_lint.py --cases <值> --vague <值>
+```
+
+---
+
+## 需求清單自動展開成 UAT 測試個案骨架
+
+- **檔案路徑**：`store/excel/uat_case_skeleton.py`
+- **分類**：📊 Excel / 對數
+- **規模**：184 行 · 9109 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+讀取需求表（編號、描述、角色），每條需求產生正常、錯誤、邊界三類個案列，輸出可直接填寫嘅測試個案表。
+
+> **程式碼內註解（Docstring）**：
+> 需求清單自動展開成 UAT 測試個案骨架 (covers n300_py_001)
+> 
+> 讀取需求表（編號、描述、角色），每條需求產生正常、錯誤、邊界三類個案列，輸出可直接填寫嘅測試個案表。
+> 
+> Input :
+>     --req        需求表，欄位：ID、Description，可加 Role、Module（必填）
+>     --prefix     個案編號字首（預設 TC）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Cases.xlsx，每條需求有正常、錯誤、邊界三個待補充個案，執行欄留空
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_case_skeleton.py --req req.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--req` | `-` | 需求表，欄位：ID、Description，可加 Role、Module（必填） |
+| `--prefix` | `TC` | 個案編號字首 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 41 行）
+- 函式 `def txt(v)`（第 46 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 55 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def out_path(out, src, name)`（第 98 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 110 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 150 行）
+- 函式 `def main()`（第 167 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_case_skeleton.py --req <值> --prefix <值>
+```
+
+---
+
+## 兩版測試個案差異報告
+
+- **檔案路徑**：`store/excel/uat_case_version_diff.py`
+- **分類**：📊 Excel / 對數
+- **規模**：209 行 · 9834 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按個案編號比較新舊版本，分開列出新增、刪除、步驟改動同預期結果改動，並標示要重測嘅個案。
+
+> **程式碼內註解（Docstring）**：
+> 兩版測試個案差異報告 (covers n300_py_014)
+> 
+> 按個案編號比較新舊版本，分開列出新增、刪除、步驟改動同預期結果改動，並標示要重測嘅個案。
+> 
+> Input :
+>     --old        舊版個案表，欄位：Case ID、Steps、Expected（必填）
+>     --new        新版個案表（必填）
+>     --compare    另外要比較嘅欄位，用 ; 分隔
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Case_Diff.xlsx，工作表：Changes、Retest List
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_case_version_diff.py --old old.xlsx --new new.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--old` | `-` | 舊版個案表，欄位：Case ID、Steps、Expected（必填） |
+| `--new` | `-` | 新版個案表（必填） |
+| `--compare` | `-` | 另外要比較嘅欄位，用 ; 分隔 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def many(v)`（第 104 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 109 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 121 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 161 行）
+- 函式 `def main()`（第 191 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_case_version_diff.py --old <值> --new <值>
+```
+
+---
+
+## 變更請求影響範圍分析
+
+- **檔案路徑**：`store/excel/uat_change_impact.py`
+- **分類**：📊 Excel / 對數
+- **規模**：247 行 · 11752 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+輸入變更涉及嘅模組同欄位，對照個案標籤，列出受影響個案同建議回歸測試清單。
+
+> **程式碼內註解（Docstring）**：
+> 變更請求影響範圍分析 (covers n300_py_015)
+> 
+> 輸入變更涉及嘅模組同欄位，對照個案標籤，列出受影響個案同建議回歸測試清單。
+> 
+> Input :
+>     --changes    變更表，欄位：Change ID、Module，可加 Field、Description（必填）
+>     --cases      個案表，欄位：Case ID、Module，可加 Steps、Expected、Title、Tags、Priority（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Impact.xlsx，工作表：Impacted Cases、Changes（標示冇個案覆蓋嘅變更）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_change_impact.py --changes changes.xlsx --cases cases.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--changes` | `-` | 變更表，欄位：Change ID、Module，可加 Field、Description（必填） |
+| `--cases` | `-` | 個案表，欄位：Case ID、Module，可加 Steps、Expected、Title、Tags、Priority（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 99 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 114 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 127 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 132 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 144 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 184 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def same(x, y, tol)`（第 190 行） — 兩個值係咪一樣：數字睇容忍值，日期睇日子，其他睇文字；001 同 1 當作唔同。
+- 函式 `def run(a)`（第 206 行）
+- 函式 `def main()`（第 230 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_change_impact.py --changes <值> --cases <值>
+```
+
+---
+
+## 測試資料完整性預檢
+
+- **檔案路徑**：`store/excel/uat_data_precheck.py`
+- **分類**：📊 Excel / 對數
+- **規模**：209 行 · 10106 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+開始 UAT 前檢查每個個案引用嘅客戶、產品同訂單喺主檔入面係咪存在同有效。
+
+> **程式碼內註解（Docstring）**：
+> 測試資料完整性預檢 (covers n300_py_025)
+> 
+> 開始 UAT 前檢查每個個案引用嘅客戶、產品同訂單喺主檔入面係咪存在同有效。
+> 
+> Input :
+>     --cases      個案引用表，欄位：Case ID、Data Type、Data ID（多個用 ; 分隔）（必填）
+>     --master     主檔 Excel，每種資料一張工作表，表名等於 Data Type（必填）
+>     --id-col     主檔編號欄名（預設 ID）
+>     --status-col 主檔狀態欄名（預設 Status）
+>     --active     視為有效嘅狀態（預設 Active;啟用;有效;Open）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Data_Precheck.xlsx，工作表：Issues、Cases（可以開始或要處理）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_data_precheck.py --cases cases.xlsx --master master.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cases` | `-` | 個案引用表，欄位：Case ID、Data Type、Data ID（多個用 ; 分隔）（必填） |
+| `--master` | `-` | 主檔 Excel，每種資料一張工作表，表名等於 Data Type（必填） |
+| `--id-col` | `ID` | 主檔編號欄名 |
+| `--status-col` | `Status` | 主檔狀態欄名 |
+| `--active` | `Active;啟用;有效;Open` | 視為有效嘅狀態 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 101 行）
+- 函式 `def many(v)`（第 105 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 110 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 122 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 162 行）
+- 函式 `def main()`（第 189 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_data_precheck.py --cases <值> --master <值>
+```
+
+---
+
+## 月尾年尾日期邊界資料集
+
+- **檔案路徑**：`store/excel/uat_date_boundaries.py`
+- **分類**：📊 Excel / 對數
+- **規模**：127 行 · 5711 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+產生閏年、月尾、財政年度交界同跨年交易日期，配合預期會計期間供測試。
+
+> **程式碼內註解（Docstring）**：
+> 月尾年尾日期邊界資料集 (covers n300_py_020)
+> 
+> 產生閏年、月尾、財政年度交界同跨年交易日期，配合預期會計期間供測試。
+> 
+> Input :
+>     --from-year  開始年份（預設 2026）
+>     --years      幾多年（預設 2）
+>     --fy-start   財政年度開始月份（1 至 12）（預設 4）
+> Output:
+>     UAT_Dates.xlsx，每個日期附類型、財政年度同會計期間
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_date_boundaries.py
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--from-year` | `2026` | 開始年份 |
+| `--years` | `2` | 幾多年 |
+| `--fy-start` | `4` | 財政年度開始月份（1 至 12） |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def out_path(out, src, name)`（第 33 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 45 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 85 行）
+- 函式 `def main()`（第 114 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_date_boundaries.py --from-year <值> --years <值>
+```
+
+---
+
+## 決策表轉測試個案
+
+- **檔案路徑**：`store/excel/uat_decision_table.py`
+- **分類**：📊 Excel / 對數
+- **規模**：248 行 · 11500 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+讀取條件同動作決策表，每條規則變一個個案，並檢查有冇重複、矛盾或者漏咗嘅條件組合。
+
+> **程式碼內註解（Docstring）**：
+> 決策表轉測試個案 (covers n300_py_005)
+> 
+> 讀取條件同動作決策表，每條規則變一個個案，並檢查有冇重複、矛盾或者漏咗嘅條件組合。
+> 
+> Input :
+>     --table      決策表，條件欄名以 C: 開頭，動作欄名以 A: 開頭，- 代表任何值（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Decision.xlsx，工作表：Cases、Problems（重複、矛盾、漏咗嘅組合）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_decision_table.py --table table.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `itertools`, `math`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--table` | `-` | 決策表，條件欄名以 C: 開頭，動作欄名以 A: 開頭，- 代表任何值（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 100 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 115 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 128 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 140 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 180 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def same(x, y, tol)`（第 186 行） — 兩個值係咪一樣：數字睇容忍值，日期睇日子，其他睇文字；001 同 1 當作唔同。
+- 函式 `def run(a)`（第 202 行）
+- 函式 `def main()`（第 232 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_decision_table.py --table <值> --map <值>
+```
+
+---
+
+## UAT 開始準則 (Entry Criteria) 檢查
+
+- **檔案路徑**：`store/excel/uat_entry_criteria.py`
+- **分類**：📊 Excel / 對數
+- **規模**：214 行 · 10594 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+檢查環境、資料、帳戶、個案同培訓項目，計算準備程度並列出阻塞項目。
+
+> **程式碼內註解（Docstring）**：
+> UAT 開始準則 (Entry Criteria) 檢查 (covers n300_py_108)
+> 
+> 檢查環境、資料、帳戶、個案同培訓項目，計算準備程度並列出阻塞項目。
+> 
+> Input :
+>     --checklist  準備清單，欄位：Area（環境、資料、帳戶、個案、培訓）、Item、Status，可加 Owner、Due、Mandatory（必填）
+>     --start      UAT 開始日（留空就係今日）
+>     --done       視為完成（預設 Done;Completed;Ready;完成;已完成）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Entry_Criteria.xlsx，工作表：Readiness、Blockers
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_entry_criteria.py --checklist checklist.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--checklist` | `-` | 準備清單，欄位：Area（環境、資料、帳戶、個案、培訓）、Item、Status，可加 Owner、Due、Mandatory（必填） |
+| `--start` | `-` | UAT 開始日（留空就係今日） |
+| `--done` | `Done;Completed;Ready;完成;已完成` | 視為完成 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def day(series)`（第 104 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 117 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 122 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 134 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 174 行）
+- 函式 `def main()`（第 196 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_entry_criteria.py --checklist <值> --start <值>
+```
+
+---
+
+## UAT 完成準則 (Exit Criteria) 評估
+
+- **檔案路徑**：`store/excel/uat_exit_criteria.py`
+- **分類**：📊 Excel / 對數
+- **規模**：247 行 · 12686 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按設定門檻檢查執行率、通過率同嚴重缺陷，逐項顯示符合或未符合同證據位置。
+
+> **程式碼內註解（Docstring）**：
+> UAT 完成準則 (Exit Criteria) 評估 (covers n300_py_107)
+> 
+> 按設定門檻檢查執行率、通過率同嚴重缺陷，逐項顯示符合或未符合同證據位置。
+> 
+> Input :
+>     --cases      執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence（必填）
+>     --defects    缺陷表，欄位：Defect ID、Severity、Status（必填）
+>     --min-exec   最低執行率（百分比）（預設 100）
+>     --min-pass   最低通過率（通過 ÷ 已執行，百分比）（預設 95）
+>     --max-critical 最多幾多張未關閉 Critical（預設 0）
+>     --max-high   最多幾多張未關閉 High（預設 0）
+>     --max-medium 最多幾多張未關閉 Medium（預設 10）
+>     --must       必須全部通過嘅優先級（預設 P1;Must;必測;High）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Exit_Criteria.xlsx，工作表：Criteria、Open Items、By Module
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_exit_criteria.py --cases cases.xlsx --defects defects.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cases` | `-` | 執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence（必填） |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Severity、Status（必填） |
+| `--min-exec` | `100` | 最低執行率（百分比） |
+| `--min-pass` | `95` | 最低通過率（通過 ÷ 已執行，百分比） |
+| `--max-critical` | `0` | 最多幾多張未關閉 Critical |
+| `--max-high` | `0` | 最多幾多張未關閉 High |
+| `--max-medium` | `10` | 最多幾多張未關閉 Medium |
+| `--must` | `P1;Must;必測;High` | 必須全部通過嘅優先級 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 48 行）
+- 函式 `def txt(v)`（第 53 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 62 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 105 行）
+- 函式 `def many(v)`（第 109 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 114 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 126 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def verdict(v)`（第 166 行） — 將各種寫法嘅測試結果統一做：通過、失敗、阻塞、未執行。
+- 函式 `def is_closed(v)`（第 178 行）
+- 函式 `def severity(v)`（第 182 行） — 嚴重程度統一做 Critical、High、Medium、Low。
+- 函式 `def run(a)`（第 191 行）
+- 函式 `def main()`（第 224 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_exit_criteria.py --cases <值> --defects <值>
+```
+
+---
+
+## UAT 供應商主檔假資料產生器
+
+- **檔案路徑**：`store/excel/uat_fake_vendors.py`
+- **分類**：📊 Excel / 對數
+- **規模**：114 行 · 5438 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+產生指定數量嘅虛構供應商，包括編號、名稱、付款條款、幣別同明顯屬測試用嘅戶口號碼，可設固定種子重現。
+
+> **程式碼內註解（Docstring）**：
+> UAT 供應商主檔假資料產生器 (covers n300_py_016)
+> 
+> 產生指定數量嘅虛構供應商，包括編號、名稱、付款條款、幣別同明顯屬測試用嘅戶口號碼，可設固定種子重現。
+> 
+> Input :
+>     --count      要產生幾多個供應商（預設 50）
+>     --seed       隨機種子，同一個數字會產生同一批資料（預設 1）
+>     --prefix     供應商編號字首（預設 TESTV）
+> Output:
+>     UAT_Vendors.xlsx，全部名稱有 TEST 字眼，電郵用 example.com，戶口以 000 開頭
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_fake_vendors.py
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `random`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--count` | `50` | 要產生幾多個供應商 |
+| `--seed` | `1` | 隨機種子，同一個數字會產生同一批資料 |
+| `--prefix` | `TESTV` | 供應商編號字首 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def out_path(out, src, name)`（第 33 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 45 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 85 行）
+- 函式 `def main()`（第 101 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_fake_vendors.py --count <值> --seed <值>
+```
+
+---
+
+## 個案反覆結果 (Flaky) 偵測
+
+- **檔案路徑**：`store/excel/uat_flaky_cases.py`
+- **分類**：📊 Excel / 對數
+- **規模**：210 行 · 10017 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+搵出相同版本下時而通過時而失敗嘅個案，列出結果次序、環境同測試員。
+
+> **程式碼內註解（Docstring）**：
+> 個案反覆結果 (Flaky) 偵測 (covers n300_py_040)
+> 
+> 搵出相同版本下時而通過時而失敗嘅個案，列出結果次序、環境同測試員。
+> 
+> Input :
+>     --log        執行紀錄表，欄位：Case ID、Result、Date，可加 Version、Environment、Tester（必填）
+>     --passed     當作通過（預設 Pass;Passed;通過）
+>     --failed     當作失敗（預設 Fail;Failed;失敗）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Flaky.xlsx，列出同一版本下結果反覆嘅個案同次序
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_flaky_cases.py --log log.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--log` | `-` | 執行紀錄表，欄位：Case ID、Result、Date，可加 Version、Environment、Tester（必填） |
+| `--passed` | `Pass;Passed;通過` | 當作通過 |
+| `--failed` | `Fail;Failed;失敗` | 當作失敗 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def day(series)`（第 104 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 117 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 122 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 134 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 174 行）
+- 函式 `def main()`（第 192 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_flaky_cases.py --log <值> --passed <值>
+```
+
+---
+
+## 多幣別測試交易與預期本位幣金額
+
+- **檔案路徑**：`store/excel/uat_fx_expected.py`
+- **分類**：📊 Excel / 對數
+- **規模**：195 行 · 9791 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+產生不同幣別同小數位嘅交易，按指定匯率計出預期本位幣金額，方便核對系統捨入。
+
+> **程式碼內註解（Docstring）**：
+> 多幣別測試交易與預期本位幣金額 (covers n300_py_019)
+> 
+> 產生不同幣別同小數位嘅交易，按指定匯率計出預期本位幣金額，方便核對系統捨入。
+> 
+> Input :
+>     --rates      匯率表，欄位：Currency、Rate（1 外幣等於幾多本位幣），可加 Decimals（外幣小數位）（必填）
+>     --count      每種貨幣幾多筆（預設 5）
+>     --home       本位幣（預設 HKD）
+>     --seed       隨機種子（預設 1）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_FX_Expected.xlsx，有四捨五入同銀行家捨入兩個預期金額
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_fx_expected.py --rates rates.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `decimal`, `os`, `pathlib`, `random`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--rates` | `-` | 匯率表，欄位：Currency、Rate（1 外幣等於幾多本位幣），可加 Decimals（外幣小數位）（必填） |
+| `--count` | `5` | 每種貨幣幾多筆 |
+| `--home` | `HKD` | 本位幣 |
+| `--seed` | `1` | 隨機種子 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def out_path(out, src, name)`（第 102 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 114 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 154 行）
+- 函式 `def main()`（第 176 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_fx_expected.py --rates <值> --count <值>
+```
+
+---
+
+## 測試結果與系統操作紀錄時間配對
+
+- **檔案路徑**：`store/excel/uat_match_system_log.py`
+- **分類**：📊 Excel / 對數
+- **規模**：211 行 · 10546 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+將測試執行時間同系統操作紀錄按用戶及時間窗配對，搵出每個個案對應交易編號。
+
+> **程式碼內註解（Docstring）**：
+> 測試結果與系統操作紀錄時間配對 (covers n300_py_044)
+> 
+> 將測試執行時間同系統操作紀錄按用戶及時間窗配對，搵出每個個案對應交易編號。
+> 
+> Input :
+>     --tests      測試執行表，欄位：Case ID、User、Start，可加 End（必填）
+>     --system     系統操作紀錄匯出檔，欄位：User、Time、Txn，可加 Action（必填）
+>     --window     結束後再容許幾多分鐘；冇 End 就由 Start 起計（預設 5）
+>     --shift      系統時間要加幾多小時先等於測試員時間（預設 0）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Log_Match.xlsx，工作表：Matches、Cases Without Log、Unmatched Log
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_match_system_log.py --tests tests.xlsx --system system.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--tests` | `-` | 測試執行表，欄位：Case ID、User、Start，可加 End（必填） |
+| `--system` | `-` | 系統操作紀錄匯出檔，欄位：User、Time、Txn，可加 Action（必填） |
+| `--window` | `5` | 結束後再容許幾多分鐘；冇 End 就由 Start 起計 |
+| `--shift` | `0` | 系統時間要加幾多小時先等於測試員時間 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 102 行）
+- 函式 `def day(series)`（第 106 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 119 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 131 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 171 行）
+- 函式 `def main()`（第 192 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_match_system_log.py --tests <值> --system <值>
+```
+
+---
+
+## 測試執行紀錄由 CSV 匯入主表
+
+- **檔案路徑**：`store/excel/uat_merge_results.py`
+- **分類**：📊 Excel / 對數
+- **規模**：211 行 · 10197 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+收集各測試員交回嘅結果檔，按個案同輪次更新主表，有衝突就列出而唔會直接覆蓋。
+
+> **程式碼內註解（Docstring）**：
+> 測試執行紀錄由 CSV 匯入主表 (covers n300_py_038)
+> 
+> 收集各測試員交回嘅結果檔，按個案同輪次更新主表，有衝突就列出而唔會直接覆蓋。
+> 
+> Input :
+>     --master     個案主表，欄位：Case ID、Round、Result，可加 Tester、Actual、Date（必填）
+>     --folder     測試員交回嘅結果檔資料夾（Excel / CSV，欄位同主表一樣）（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Results_Merged.xlsx，工作表：Master、Updates、Conflicts、Unknown；有衝突就唔會更新
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_merge_results.py --master master.xlsx --folder folder
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--master` | `-` | 個案主表，欄位：Case ID、Round、Result，可加 Tester、Actual、Date（必填） |
+| `--folder` | `-` | 測試員交回嘅結果檔資料夾（Excel / CSV，欄位同主表一樣）（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 41 行）
+- 函式 `def txt(v)`（第 46 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 55 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def files(folder)`（第 98 行）
+- 函式 `def out_path(out, src, name)`（第 109 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 121 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 161 行）
+- 函式 `def main()`（第 194 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_merge_results.py --master <值> --folder <值>
+```
+
+---
+
+## Pairwise 組合測試個案產生器
+
+- **檔案路徑**：`store/excel/uat_pairwise_cases.py`
+- **分類**：📊 Excel / 對數
+- **規模**：200 行 · 9331 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+輸入各參數可選值（幣別、付款方式、稅碼、角色），用兩兩組合縮減個案數量，並列出已覆蓋組合。
+
+> **程式碼內註解（Docstring）**：
+> Pairwise 組合測試個案產生器 (covers n300_py_003)
+> 
+> 輸入各參數可選值（幣別、付款方式、稅碼、角色），用兩兩組合縮減個案數量，並列出已覆蓋組合。
+> 
+> Input :
+>     --params     參數表，每欄係一個參數，欄入面逐行列出可選值（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Pairwise.xlsx，工作表：Cases、Covered Pairs
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_pairwise_cases.py --params params.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `itertools`, `math`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--params` | `-` | 參數表，每欄係一個參數，欄入面逐行列出可選值（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 99 行）
+- 函式 `def out_path(out, src, name)`（第 103 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 115 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 155 行）
+- 函式 `def main()`（第 184 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_pairwise_cases.py --params <值> --map <值>
+```
+
+---
+
+## 風險為本測試優先次序計算
+
+- **檔案路徑**：`store/excel/uat_risk_priority.py`
+- **分類**：📊 Excel / 對數
+- **規模**：209 行 · 9887 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+用影響程度乘發生機會再加改動頻率計分，將個案分成必測、應測、可延後三級。
+
+> **程式碼內註解（Docstring）**：
+> 風險為本測試優先次序計算 (covers n300_py_009)
+> 
+> 用影響程度乘發生機會再加改動頻率計分，將個案分成必測、應測、可延後三級。
+> 
+> Input :
+>     --cases      個案表，欄位：Case ID、Impact、Likelihood（1 至 5），可加 Change（1 至 5）、Module、Title（必填）
+>     --must       必測分數下限（0 至 100）（預設 60）
+>     --should     應測分數下限（預設 30）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Risk_Priority.xlsx，按分數排序並分必測、應測、可延後
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_risk_priority.py --cases cases.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cases` | `-` | 個案表，欄位：Case ID、Impact、Likelihood（1 至 5），可加 Change（1 至 5）、Module、Title（必填） |
+| `--must` | `60` | 必測分數下限（0 至 100） |
+| `--should` | `30` | 應測分數下限 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 99 行）
+- 函式 `def num(series)`（第 103 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 118 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 130 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 170 行）
+- 函式 `def main()`（第 191 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_risk_priority.py --cases <值> --must <值>
+```
+
+---
+
+## UAT 風險與問題登記分析
+
+- **檔案路徑**：`store/excel/uat_risk_register.py`
+- **分類**：📊 Excel / 對數
+- **規模**：231 行 · 11306 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+計算風險分數、逾期跟進同冇負責人項目，輸出十大風險同本週改動。
+
+> **程式碼內註解（Docstring）**：
+> UAT 風險與問題登記分析 (covers n300_py_114)
+> 
+> 計算風險分數、逾期跟進同冇負責人項目，輸出十大風險同本週改動。
+> 
+> Input :
+>     --register   風險問題表，欄位：ID、Description、Impact、Likelihood（1 至 5），可加 Owner、Due Date、Status、Updated、Type（必填）
+>     --asof       計至邊日（留空就係今日）
+>     --top        列出最高幾多項（預設 10）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Risks.xlsx，工作表：Top、Action Needed、Updated This Week、Heatmap
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_risk_register.py --register register.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--register` | `-` | 風險問題表，欄位：ID、Description、Impact、Likelihood（1 至 5），可加 Owner、Due Date、Status、Updated、Type（必填） |
+| `--asof` | `-` | 計至邊日（留空就係今日） |
+| `--top` | `10` | 列出最高幾多項 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def num(series)`（第 104 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 119 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 132 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 144 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def is_closed(v)`（第 184 行）
+- 函式 `def run(a)`（第 188 行）
+- 函式 `def main()`（第 213 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_risk_register.py --register <值> --asof <值>
+```
+
+---
+
+## 多輪 UAT 結果比較報告
+
+- **檔案路徑**：`store/excel/uat_rounds_compare.py`
+- **分類**：📊 Excel / 對數
+- **規模**：211 行 · 9944 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+並排比較每輪通過、失敗、阻塞同未執行數量，標示由通過變失敗嘅回歸個案。
+
+> **程式碼內註解（Docstring）**：
+> 多輪 UAT 結果比較報告 (covers n300_py_110)
+> 
+> 並排比較每輪通過、失敗、阻塞同未執行數量，標示由通過變失敗嘅回歸個案。
+> 
+> Input :
+>     --log        各輪結果表，欄位：Case ID、Round、Result，可加 Module（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Rounds.xlsx，工作表：Summary、Regression（由通過變失敗）、Matrix
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_rounds_compare.py --log log.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--log` | `-` | 各輪結果表，欄位：Case ID、Round、Result，可加 Module（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 41 行）
+- 函式 `def txt(v)`（第 46 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 55 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 98 行）
+- 函式 `def out_path(out, src, name)`（第 102 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 114 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def verdict(v)`（第 154 行） — 將各種寫法嘅測試結果統一做：通過、失敗、阻塞、未執行。
+- 函式 `def run(a)`（第 166 行）
+- 函式 `def main()`（第 195 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_rounds_compare.py --log <值> --map <值>
+```
+
+---
+
+## 由欄位規格表自動產生合規測試列
+
+- **檔案路徑**：`store/excel/uat_rows_from_spec.py`
+- **分類**：📊 Excel / 對數
+- **規模**：246 行 · 11675 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+讀取欄位名稱、類型、長度、必填同可選值，產生符合規格嘅匯入檔，並核對每列都通過規則。
+
+> **程式碼內註解（Docstring）**：
+> 由欄位規格表自動產生合規測試列 (covers n300_py_022)
+> 
+> 讀取欄位名稱、類型、長度、必填同可選值，產生符合規格嘅匯入檔，並核對每列都通過規則。
+> 
+> Input :
+>     --spec       欄位規格表，欄位：Field、Type（text / number / date / list），可加 Min、Max、MaxLen、Required、Values、Unique（必填）
+>     --count      產生幾多列（預設 20）
+>     --seed       隨機種子（預設 1）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Rows.xlsx 工作表 Data，可以直接當匯入檔；產生後會按規格再驗證一次
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_rows_from_spec.py --spec spec.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `decimal`, `os`, `pathlib`, `random`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--spec` | `-` | 欄位規格表，欄位：Field、Type（text / number / date / list），可加 Min、Max、MaxLen、Required、Values、Unique（必填） |
+| `--count` | `20` | 產生幾多列 |
+| `--seed` | `1` | 隨機種子 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 102 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 117 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 130 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 135 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 147 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 187 行）
+- 函式 `def main()`（第 228 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_rows_from_spec.py --spec <值> --count <值>
+```
+
+---
+
+## 需求追蹤矩陣 (RTM) 覆蓋率檢查
+
+- **檔案路徑**：`store/excel/uat_rtm_coverage.py`
+- **分類**：📊 Excel / 對數
+- **規模**：196 行 · 9405 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+用需求編號對返測試個案，列出未有個案覆蓋嘅需求、冇對應需求嘅孤兒個案同每個模組覆蓋率。
+
+> **程式碼內註解（Docstring）**：
+> 需求追蹤矩陣 (RTM) 覆蓋率檢查 (covers n300_py_002)
+> 
+> 用需求編號對返測試個案，列出未有個案覆蓋嘅需求、冇對應需求嘅孤兒個案同每個模組覆蓋率。
+> 
+> Input :
+>     --req        需求表，欄位：ID，可加 Description、Module（必填）
+>     --cases      個案表，欄位：Case ID、Requirement ID（多個用 ; 分隔）（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_RTM.xlsx，工作表：Summary、Matrix、Orphan Cases
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_rtm_coverage.py --req req.xlsx --cases cases.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--req` | `-` | 需求表，欄位：ID，可加 Description、Module（必填） |
+| `--cases` | `-` | 個案表，欄位：Case ID、Requirement ID（多個用 ; 分隔）（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 41 行）
+- 函式 `def txt(v)`（第 46 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 55 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 98 行）
+- 函式 `def many(v)`（第 102 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 107 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 119 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 159 行）
+- 函式 `def main()`（第 179 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_rtm_coverage.py --req <值> --cases <值>
+```
+
+---
+
+## UAT 排程依賴次序計算
+
+- **檔案路徑**：`store/excel/uat_schedule_order.py`
+- **分類**：📊 Excel / 對數
+- **規模**：216 行 · 9729 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按個案前置依賴計出執行次序同可平行執行批次，發現循環依賴時列出涉及個案。
+
+> **程式碼內註解（Docstring）**：
+> UAT 排程依賴次序計算 (covers n300_py_011)
+> 
+> 按個案前置依賴計出執行次序同可平行執行批次，發現循環依賴時列出涉及個案。
+> 
+> Input :
+>     --cases      個案表，欄位：Case ID、Depends On（多個用 ; 分隔），可加 Hours、Title（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Schedule.xlsx，工作表：Order（執行批次）、Batches
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_schedule_order.py --cases cases.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `graphlib`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cases` | `-` | 個案表，欄位：Case ID、Depends On（多個用 ; 分隔），可加 Hours、Title（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 41 行）
+- 函式 `def txt(v)`（第 46 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 55 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 98 行）
+- 函式 `def num(series)`（第 102 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def many(v)`（第 117 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 122 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 134 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 174 行）
+- 函式 `def main()`（第 200 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_schedule_order.py --cases <值> --map <值>
+```
+
+---
+
+## 相似測試個案偵測與合併建議
+
+- **檔案路徑**：`store/excel/uat_similar_cases.py`
+- **分類**：📊 Excel / 對數
+- **規模**：193 行 · 9187 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較步驟同預期結果文字相似度，列出可能重複嘅個案配對同相似分數，由人決定合併。
+
+> **程式碼內註解（Docstring）**：
+> 相似測試個案偵測與合併建議 (covers n300_py_008)
+> 
+> 比較步驟同預期結果文字相似度，列出可能重複嘅個案配對同相似分數，由人決定合併。
+> 
+> Input :
+>     --cases      個案表，欄位：Case ID、Steps、Expected，可加 Title（必填）
+>     --threshold  相似度門檻，0 至 1（預設 0.85）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Similar_Cases.xlsx，列出相似配對、分數同建議，唔會自動合併
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_similar_cases.py --cases cases.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `difflib`, `itertools`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cases` | `-` | 個案表，欄位：Case ID、Steps、Expected，可加 Title（必填） |
+| `--threshold` | `0.85` | 相似度門檻，0 至 1 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def out_path(out, src, name)`（第 100 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 112 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 152 行）
+- 函式 `def main()`（第 176 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_similar_cases.py --cases <值> --threshold <值>
+```
+
+---
+
+## 特殊字元與中英混合文字測試包
+
+- **檔案路徑**：`store/excel/uat_special_text.py`
+- **分類**：📊 Excel / 對數
+- **規模**：113 行 · 5800 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+產生繁簡中文、全形半形、表情符號、引號、換行同超長文字，用嚟測試畫面同匯入檔處理。
+
+> **程式碼內註解（Docstring）**：
+> 特殊字元與中英混合文字測試包 (covers n300_py_021)
+> 
+> 產生繁簡中文、全形半形、表情符號、引號、換行同超長文字，用嚟測試畫面同匯入檔處理。
+> 
+> Input :
+>     --field      要測試嘅欄位名稱（可留空）
+>     --max        欄位最長字數（預設 50）
+> Output:
+>     UAT_Special_Text.xlsx 同 UAT_Special_Text.csv，每列有測試文字、Unicode 編碼同檢查重點
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_special_text.py
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `open(..., mode='w/a')` 寫入文字/檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `csv`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--field` | `-` | 要測試嘅欄位名稱（可留空） |
+| `--max` | `50` | 欄位最長字數 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 27 行）
+- 函式 `def out_path(out, src, name)`（第 32 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 44 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 84 行）
+- 函式 `def main()`（第 101 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_special_text.py --field <值> --max <值>
+```
+
+---
+
+## 狀態流程轉換個案產生器
+
+- **檔案路徑**：`store/excel/uat_state_cases.py`
+- **分類**：📊 Excel / 對數
+- **規模**：201 行 · 10042 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+輸入單據狀態轉換表（草稿、待批、已批、已過帳、已取消），產生合法路徑同應該被拒絕嘅非法轉換個案。
+
+> **程式碼內註解（Docstring）**：
+> 狀態流程轉換個案產生器 (covers n300_py_006)
+> 
+> 輸入單據狀態轉換表（草稿、待批、已批、已過帳、已取消），產生合法路徑同應該被拒絕嘅非法轉換個案。
+> 
+> Input :
+>     --flow       狀態轉換表，欄位：From、To，可加 Action、Role（必填）
+>     --start      起始狀態（留空就用冇其他狀態會去到嘅狀態）
+>     --max-paths  最多列出幾多條完整路徑（預設 200）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_States.xlsx，工作表：Transitions、Paths、Problems
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_state_cases.py --flow flow.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--flow` | `-` | 狀態轉換表，欄位：From、To，可加 Action、Role（必填） |
+| `--start` | `-` | 起始狀態（留空就用冇其他狀態會去到嘅狀態） |
+| `--max-paths` | `200` | 最多列出幾多條完整路徑 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def out_path(out, src, name)`（第 99 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 111 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 151 行）
+- 函式 `def main()`（第 183 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_state_cases.py --flow <值> --start <值>
+```
+
+---
+
+## 用戶回饋問卷結果分析
+
+- **檔案路徑**：`store/excel/uat_survey_analysis.py`
+- **分類**：📊 Excel / 對數
+- **規模**：219 行 · 10867 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+整理 UAT 問卷評分同文字意見，按模組計平均分、低分原因同未回覆人員。
+
+> **程式碼內註解（Docstring）**：
+> 用戶回饋問卷結果分析 (covers n300_py_117)
+> 
+> 整理 UAT 問卷評分同文字意見，按模組計平均分、低分原因同未回覆人員。
+> 
+> Input :
+>     --answers    問卷答案表，欄位：Name、Module、Score，可加 Comment、Question（必填）
+>     --people     應回覆名單，欄位：Name，可加 Department
+>     --low        幾多分或以下當低分（預設 2）
+>     --max        滿分（預設 5）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Survey.xlsx，工作表：By Module、By Question、Low Scores、Comments、No Reply
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_survey_analysis.py --answers answers.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--answers` | `-` | 問卷答案表，欄位：Name、Module、Score，可加 Comment、Question（必填） |
+| `--people` | `-` | 應回覆名單，欄位：Name，可加 Department |
+| `--low` | `2` | 幾多分或以下當低分 |
+| `--max` | `5` | 滿分 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def num(series)`（第 104 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 119 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 131 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 171 行）
+- 函式 `def main()`（第 200 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_survey_analysis.py --answers <值> --people <值>
+```
+
+---
+
+## 執行時間超出估時分析
+
+- **檔案路徑**：`store/excel/uat_time_overrun.py`
+- **分類**：📊 Excel / 對數
+- **規模**：207 行 · 9908 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較每個個案估時同實際時間，列出最常超時嘅模組，協助調整下一輪排程。
+
+> **程式碼內註解（Docstring）**：
+> 執行時間超出估時分析 (covers n300_py_039)
+> 
+> 比較每個個案估時同實際時間，列出最常超時嘅模組，協助調整下一輪排程。
+> 
+> Input :
+>     --log        執行紀錄表，欄位：Case ID、Estimate、Actual Hours，可加 Module、Tester（必填）
+>     --over       超出百分之幾先標示（預設 20）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Time_Overrun.xlsx，工作表：By Module、By Tester、Cases、Suggested（下輪建議時數）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_time_overrun.py --log log.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `math`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--log` | `-` | 執行紀錄表，欄位：Case ID、Estimate、Actual Hours，可加 Module、Tester（必填） |
+| `--over` | `20` | 超出百分之幾先標示 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 99 行）
+- 函式 `def num(series)`（第 103 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 118 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 130 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 170 行）
+- 函式 `def main()`（第 190 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_time_overrun.py --log <值> --over <值>
+```
+
+---
+
+## UAT 銷售與採購交易鏈資料產生器
+
+- **檔案路徑**：`store/excel/uat_transaction_chain.py`
+- **分類**：📊 Excel / 對數
+- **規模**：128 行 · 6690 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+產生互相對得上嘅報價、訂單、送貨同發票資料，並可加入部分送貨、多次開單等情況。
+
+> **程式碼內註解（Docstring）**：
+> UAT 銷售與採購交易鏈資料產生器 (covers n300_py_017)
+> 
+> 產生互相對得上嘅報價、訂單、送貨同發票資料，並可加入部分送貨、多次開單等情況。
+> 
+> Input :
+>     --count      銷售鏈數量（預設 20）
+>     --side       sales 係銷售鏈，purchase 係採購鏈（預設 sales）
+>     --seed       隨機種子（預設 1）
+>     --start      第一張單日期（預設 2026-01-05）
+> Output:
+>     UAT_Chain.xlsx，工作表：Quotes、Orders、Deliveries、Invoices、Check；包括分批送貨、部分開單同取消
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_transaction_chain.py
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `decimal`, `os`, `pathlib`, `random`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--count` | `20` | 銷售鏈數量 |
+| `--side` | `sales` | sales 係銷售鏈，purchase 係採購鏈 |
+| `--seed` | `1` | 隨機種子 |
+| `--start` | `2026-01-05` | 第一張單日期 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 30 行）
+- 函式 `def out_path(out, src, name)`（第 35 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 47 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 87 行）
+- 函式 `def main()`（第 114 行）
+
+## 執行方式
+```powershell
+python store/excel/uat_transaction_chain.py --count <值> --side <值>
 ```
 
 ---
@@ -3282,78 +11299,6 @@ python store/excel/three_way_match.py --po <值> --grn <值>
 ## 執行方式
 ```powershell
 python store/invoice_pdf/bank_statement_pdf_to_excel.py --pdf <值> --password <值>
-```
-
----
-
-## 個人/公司信用卡帳單分類與核對
-
-- **檔案路徑**：`store/invoice_pdf/credit_card_categorise.py`
-- **分類**：🧾 發票 / PDF
-- **規模**：107 行 · 5207 bytes · 更新時間 `2026-12-20 14:16`
-- **狀態**：✅ 語法正常
-
-## 呢個 Python 做緊咩？
-根據商戶關鍵字字典自動將卡數歸類至對應費用科目。
-
-> **程式碼內註解（Docstring）**：
-> 個人/公司信用卡帳單分類與核對 (covers py2_acc_05)
-> 
-> Input : 1. card statement (Excel/CSV) with Date, Description (merchant), Amount
->         2. keyword map (Excel/CSV) with Keyword, Account and optional Note
->            e.g.  UBER -> Travel - local transport;  AWS -> IT - cloud hosting
->         Matching is case-insensitive "contains"; when several keywords match,
->         the longest keyword wins (so "APPLE.COM/BILL" beats "APPLE").
->         Optional --total: the statement total, to check the sum of lines.
-> Output: Excel with "Categorised" (each line + Account + matched keyword),
->         "By account" (totals), "Unmatched" (lines needing a new keyword),
->         and "Check" (sum of lines vs --total).
-> 
-> Example
->     python credit_card_categorise.py --statement card_dec.xlsx --map card_keywords.xlsx
->     python credit_card_categorise.py --statement card.csv --map map.csv --total 28431.50 --out card_dec_coded.xlsx
-> 
-> Dependencies: pandas, openpyxl
-
-**自動推斷主要動作**：
-- 讀取外部檔案或 `data_in/` 資料
-- 用 pandas 進行表格整理、篩選或計算
-- 產生 / 匯出 Excel (.xlsx) 報表
-
-## 輸入與輸出
-**讀取 / 輸入來源**：
-- `pd.read_csv()` 讀取資料檔
-- `pd.read_excel()` 讀取資料檔
-**寫入 / 輸出結果**：
-- `df.to_excel()` 輸出報表或檔案
-- `pd.ExcelWriter()` 輸出報表或檔案
-- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
-
-## 使用套件
-**第三方套件（需 pip 安裝）**：
-- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
-- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
-- **Python 標準庫**：`argparse`, `os`, `pathlib`
-
-## 可用參數（CLI Arguments）
-| 參數 | 預設值 | 說明 |
-| --- | --- | --- |
-| `--statement` | `-` | - |
-| `--map` | `-` | - |
-| `--desc-col` | `Description` | - |
-| `--amt-col` | `Amount` | - |
-| `--total` | `-` | - |
-| `--out` | `-` | - |
-
-## 程式結構
-- 函式 `def default_out(src, name)`（第 26 行） — Default output: PYSTORE_DATA_OUT when run from the toolbox, else next to the input.
-- 函式 `def save_excel(sheets, out, money_cols, pct_cols)`（第 31 行） — Write {sheet name: DataFrame} to a formatted .xlsx (bold header, frozen row 1,
-- 函式 `def read_table(path, sheet)`（第 59 行） — Read .xlsx/.xls/.csv into a DataFrame with stripped column names.
-- 函式 `def main()`（第 70 行）
-
-## 執行方式
-```powershell
-python store/invoice_pdf/credit_card_categorise.py --statement <值> --map <值>
 ```
 
 ---
@@ -3543,6 +11488,83 @@ python store/invoice_pdf/images_to_pdf.py --files <值> --folder <值>
 ## 執行方式
 ```powershell
 python store/invoice_pdf/invoice_csv_summary.py --file <值> --vendor <值>
+```
+
+---
+
+## 發票 PDF 輸出內容核對
+
+- **檔案路徑**：`store/invoice_pdf/invoice_pdf_verify.py`
+- **分類**：🧾 發票 / PDF
+- **規模**：256 行 · 12028 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由系統產生嘅 PDF 發票抽取編號、日期同總額，對返系統交易明細。
+
+> **程式碼內註解（Docstring）**：
+> 發票 PDF 輸出內容核對 (covers n300_py_087)
+> 
+> 由系統產生嘅 PDF 發票抽取編號、日期同總額，對返系統交易明細。
+> 
+> Input :
+>     --folder     PDF 發票資料夾（必填）
+>     --invoices   系統交易明細表，欄位：Invoice、Amount，可加 Date、Customer（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Invoice_PDF_Check.xlsx，工作表：Check、Unmatched PDF；只支援有文字嘅 PDF，掃描圖要先做 OCR
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python invoice_pdf_verify.py --folder folder --invoices invoices.xlsx
+> 
+> Dependencies: pandas, openpyxl, pypdf
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+- 處理 PDF 單據或月結單
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- `pypdf` — 讀取、合併或分拆 PDF 檔案
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | PDF 發票資料夾（必填） |
+| `--invoices` | `-` | 系統交易明細表，欄位：Invoice、Amount，可加 Date、Customer（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 100 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 115 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def files(folder)`（第 128 行）
+- 函式 `def out_path(out, src, name)`（第 139 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 151 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 191 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def run(a)`（第 197 行）
+- 函式 `def main()`（第 239 行）
+
+## 執行方式
+```powershell
+python store/invoice_pdf/invoice_pdf_verify.py --folder <值> --invoices <值>
 ```
 
 ---
@@ -4640,6 +12662,80 @@ python store/tax_finance/amount_anomaly_detect.py --db <值> --table <值>
 
 ---
 
+## 審批額度邊界測試矩陣
+
+- **檔案路徑**：`store/tax_finance/approval_limit_cases.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：220 行 · 10665 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按審批級別同額度產生低於、等於同高於上限嘅單據，列出預期批核人。
+
+> **程式碼內註解（Docstring）**：
+> 審批額度邊界測試矩陣 (covers n300_py_095)
+> 
+> 按審批級別同額度產生低於、等於同高於上限嘅單據，列出預期批核人。
+> 
+> Input :
+>     --limits     審批額度表，欄位：Level、Approver、Limit（最高一級可以留空，代表冇上限），可加 Type（必填）
+>     --step       最小金額單位（預設 0.01）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Approval_Limit_Cases.xlsx，每級有低過、等於同高過上限嘅單據同預期批核人
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python approval_limit_cases.py --limits limits.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `decimal`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--limits` | `-` | 審批額度表，欄位：Level、Approver、Limit（最高一級可以留空，代表冇上限），可加 Type（必填） |
+| `--step` | `0.01` | 最小金額單位 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 99 行）
+- 函式 `def num(series)`（第 103 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 118 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 130 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 170 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def run(a)`（第 176 行）
+- 函式 `def main()`（第 203 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/approval_limit_cases.py --limits <值> --step <值>
+```
+
+---
+
 ## 應收帳齡分析（AR 簡易版，自動讀 data_in）
 
 - **檔案路徑**：`store/tax_finance/ar_aging_report.py`
@@ -4783,6 +12879,171 @@ python store/tax_finance/ar_aging_report.py --file <值> --customer <值>
 ## 執行方式
 ```powershell
 python store/tax_finance/audit_sampling.py --input <值> --method <值>
+```
+
+---
+
+## 銀行付款檔測試驗證器
+
+- **檔案路徑**：`store/tax_finance/bank_file_check.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：291 行 · 14083 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按銀行提供欄位規格核對測試付款檔嘅總數、總額、日期同戶口格式，結果只作 UAT 檢查。
+
+> **程式碼內註解（Docstring）**：
+> 銀行付款檔測試驗證器 (covers n300_py_086)
+> 
+> 按銀行提供欄位規格核對測試付款檔嘅總數、總額、日期同戶口格式，結果只作 UAT 檢查。
+> 
+> Input :
+>     --file       測試付款檔（CSV 或 Excel，有標題列）（必填）
+>     --spec       銀行規格表，欄位：Field、Type（text / number / date），可加 Required、MaxLen、Pattern、Format（必填）
+>     --count      預期付款筆數
+>     --total      預期付款總額
+>     --pay-date   預期付款日
+>     --amount-col 金額欄名（預設 Amount）
+>     --date-col   付款日欄名（預設 Date）
+>     --account-col 收款戶口欄名（預設 Account）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Bank_File_Check.xlsx，只作 UAT 檢查，唔會連去銀行或者付款；戶口號碼會遮蓋
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python bank_file_check.py --file file.xlsx --spec spec.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--file` | `-` | 測試付款檔（CSV 或 Excel，有標題列）（必填） |
+| `--spec` | `-` | 銀行規格表，欄位：Field、Type（text / number / date），可加 Required、MaxLen、Pattern、Format（必填） |
+| `--count` | `-` | 預期付款筆數 |
+| `--total` | `-` | 預期付款總額 |
+| `--pay-date` | `-` | 預期付款日 |
+| `--amount-col` | `Amount` | 金額欄名 |
+| `--date-col` | `Date` | 付款日欄名 |
+| `--account-col` | `Account` | 收款戶口欄名 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 48 行）
+- 函式 `def txt(v)`（第 53 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 62 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 105 行）
+- 函式 `def num(series)`（第 109 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 124 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 137 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 149 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 189 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def show(v)`（第 195 行） — 報告用文字：日期只顯示日子。
+- 函式 `def run(a)`（第 200 行）
+- 函式 `def main()`（第 268 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/bank_file_check.py --file <值> --spec <值>
+```
+
+---
+
+## Benford 首位數分布審計檢查
+
+- **檔案路徑**：`store/tax_finance/benford_check.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：231 行 · 11115 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較交易金額首位數分布同 Benford 理論值，標示值得抽查嘅範圍，唔會直接判定錯誤。
+
+> **程式碼內註解（Docstring）**：
+> Benford 首位數分布審計檢查 (covers n300_py_140)
+> 
+> 比較交易金額首位數分布同 Benford 理論值，標示值得抽查嘅範圍，唔會直接判定錯誤。
+> 
+> Input :
+>     --data       交易表，有金額欄（必填）
+>     --col        金額欄名（預設 Amount）
+>     --min        金額絕對值細過幾多就唔計（預設 10）
+>     --group      分組欄名，例如 Vendor（會逐組計偏差）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Benford.xlsx，工作表：First Digit、First Two、Groups、Sample；只係抽查參考，唔代表有錯
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python benford_check.py --data data.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `math`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--data` | `-` | 交易表，有金額欄（必填） |
+| `--col` | `Amount` | 金額欄名 |
+| `--min` | `10` | 金額絕對值細過幾多就唔計 |
+| `--group` | `-` | 分組欄名，例如 Vendor（會逐組計偏差） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 102 行）
+- 函式 `def num(series)`（第 106 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 121 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 133 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 173 行）
+- 函式 `def main()`（第 212 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/benford_check.py --data <值> --col <值>
 ```
 
 ---
@@ -4934,6 +13195,235 @@ python store/tax_finance/budget_vs_actual.py --input <值> --budget <值>
 
 ---
 
+## 現金流預測準確度回顧
+
+- **檔案路徑**：`store/tax_finance/cash_forecast_review.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：223 行 · 10675 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較每週預測同實際收支，計算誤差同偏向，搵出最常估錯嘅類別。
+
+> **程式碼內註解（Docstring）**：
+> 現金流預測準確度回顧 (covers n300_py_145)
+> 
+> 比較每週預測同實際收支，計算誤差同偏向，搵出最常估錯嘅類別。
+> 
+> Input :
+>     --data       預測對實際表，欄位：Week、Category、Forecast、Actual（收入正數、支出負數）（必填）
+>     --tol        誤差百分之幾內當作準確（預設 10）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Cash_Forecast_Review.xlsx，工作表：By Category、By Week、Largest Misses
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python cash_forecast_review.py --data data.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--data` | `-` | 預測對實際表，欄位：Week、Category、Forecast、Actual（收入正數、支出負數）（必填） |
+| `--tol` | `10` | 誤差百分之幾內當作準確 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 99 行）
+- 函式 `def num(series)`（第 103 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 118 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 130 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def show(v)`（第 170 行） — 報告用文字：日期只顯示日子。
+- 函式 `def run(a)`（第 175 行）
+- 函式 `def main()`（第 206 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/cash_forecast_review.py --data <值> --tol <值>
+```
+
+---
+
+## 期間關閉後入帳測試分析
+
+- **檔案路徑**：`store/tax_finance/closed_period_test.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：215 行 · 11166 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+用期間狀態表核對入帳時間同會計日期，列出喺已關閉期間成功入帳嘅交易。
+
+> **程式碼內註解（Docstring）**：
+> 期間關閉後入帳測試分析 (covers n300_py_099)
+> 
+> 用期間狀態表核對入帳時間同會計日期，列出喺已關閉期間成功入帳嘅交易。
+> 
+> Input :
+>     --txns       入帳紀錄表，欄位：Document、Posting Date（會計日期）、Created（實際入帳時間），可加 Company、User、Module（必填）
+>     --periods    期間狀態表，欄位：Period（例如 2026-01）、Closed（關閉時間，未關就留空），可加 Reopened、Company（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Closed_Period_Check.xlsx，工作表：Violations、Summary
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python closed_period_test.py --txns txns.xlsx --periods periods.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--txns` | `-` | 入帳紀錄表，欄位：Document、Posting Date（會計日期）、Created（實際入帳時間），可加 Company、User、Module（必填） |
+| `--periods` | `-` | 期間狀態表，欄位：Period（例如 2026-01）、Closed（關閉時間，未關就留空），可加 Reopened、Company（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def day(series)`（第 100 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 113 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 125 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 165 行）
+- 函式 `def main()`（第 198 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/closed_period_test.py --txns <值> --periods <值>
+```
+
+---
+
+## 會計科目表 (COA) 健康檢查
+
+- **檔案路徑**：`store/tax_finance/coa_health_check.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：270 行 · 13046 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+列出長期冇使用、名稱相似、編號不規則同狀態停用但仍有餘額嘅科目。
+
+> **程式碼內註解（Docstring）**：
+> 會計科目表 (COA) 健康檢查 (covers n300_py_150)
+> 
+> 列出長期冇使用、名稱相似、編號不規則同狀態停用但仍有餘額嘅科目。
+> 
+> Input :
+>     --coa        科目表，欄位：Account、Name，可加 Type、Status（必填）
+>     --activity   科目交易或餘額表，欄位：Account，可加 Date、Amount（餘額或交易金額）
+>     --months     幾多個月冇交易當作冇使用（預設 12）
+>     --similar    名稱相似度門檻（預設 0.85）
+>     --inactive   停用狀態（預設 Inactive;Blocked;停用）
+>     --asof       計至邊日（留空就係今日）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     COA_Health.xlsx，工作表：Issues、Similar Names、Summary
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python coa_health_check.py --coa coa.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `difflib`, `itertools`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--coa` | `-` | 科目表，欄位：Account、Name，可加 Type、Status（必填） |
+| `--activity` | `-` | 科目交易或餘額表，欄位：Account，可加 Date、Amount（餘額或交易金額） |
+| `--months` | `12` | 幾多個月冇交易當作冇使用 |
+| `--similar` | `0.85` | 名稱相似度門檻 |
+| `--inactive` | `Inactive;Blocked;停用` | 停用狀態 |
+| `--asof` | `-` | 計至邊日（留空就係今日） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 49 行）
+- 函式 `def txt(v)`（第 54 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 63 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 106 行）
+- 函式 `def num(series)`（第 110 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 125 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 138 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 143 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 155 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 195 行）
+- 函式 `def main()`（第 249 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/coa_health_check.py --coa <值> --activity <值>
+```
+
+---
+
 ## 員工佣金 / 花紅階梯式計算器
 
 - **檔案路徑**：`store/tax_finance/commission_tiers.py`
@@ -5009,6 +13499,310 @@ python store/tax_finance/commission_tiers.py --input <值> --emp-col <值>
 
 ---
 
+## 集團合併抵銷分錄試算
+
+- **檔案路徑**：`store/tax_finance/consolidation_elim.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：246 行 · 12340 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按公司試算表同抵銷規則產生合併工作底稿，列出未能抵銷嘅往來差額。
+
+> **程式碼內註解（Docstring）**：
+> 集團合併抵銷分錄試算 (covers n300_py_149)
+> 
+> 按公司試算表同抵銷規則產生合併工作底稿，列出未能抵銷嘅往來差額。
+> 
+> Input :
+>     --tb         各公司試算表，欄位：Company、Account、Amount（借正貸負，已轉做集團貨幣），可加 Name、Partner（往來公司）（必填）
+>     --rules      抵銷規則表，欄位：Rule、Account A、Account B（例如應收集團公司對應付集團公司）（必填）
+>     --tol        容忍差額（預設 1）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Consolidation.xlsx，工作表：Worksheet、Eliminations、Unmatched
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python consolidation_elim.py --tb tb.xlsx --rules rules.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--tb` | `-` | 各公司試算表，欄位：Company、Account、Amount（借正貸負，已轉做集團貨幣），可加 Name、Partner（往來公司）（必填） |
+| `--rules` | `-` | 抵銷規則表，欄位：Rule、Account A、Account B（例如應收集團公司對應付集團公司）（必填） |
+| `--tol` | `1` | 容忍差額 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def num(series)`（第 104 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def many(v)`（第 119 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 124 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 136 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 176 行）
+- 函式 `def main()`（第 228 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/consolidation_elim.py --tb <值> --rules <值>
+```
+
+---
+
+## 共用成本分攤計算器
+
+- **檔案路徑**：`store/tax_finance/cost_allocation.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：242 行 · 11813 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按人數、面積或收入比例分攤成本，處理捨入尾差並輸出分錄草稿。
+
+> **程式碼內註解（Docstring）**：
+> 共用成本分攤計算器 (covers n300_py_148)
+> 
+> 按人數、面積或收入比例分攤成本，處理捨入尾差並輸出分錄草稿。
+> 
+> Input :
+>     --costs      共用成本表，欄位：Cost、Amount、Driver（分攤基準名稱），可加 Account、From Dept（必填）
+>     --drivers    分攤基準表：首欄 Department，其他每欄一個基準，例如 Headcount、Area、Revenue（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Cost_Allocation.xlsx，工作表：Allocation、Matrix、Journal；捨入尾差會處理，總額一定等於原成本
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python cost_allocation.py --costs costs.xlsx --drivers drivers.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `decimal`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--costs` | `-` | 共用成本表，欄位：Cost、Amount、Driver（分攤基準名稱），可加 Account、From Dept（必填） |
+| `--drivers` | `-` | 分攤基準表：首欄 Department，其他每欄一個基準，例如 Headcount、Area、Revenue（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def num(series)`（第 104 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 119 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 131 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def show(v)`（第 171 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 176 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 190 行）
+- 函式 `def main()`（第 225 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/cost_allocation.py --costs <值> --drivers <值>
+```
+
+---
+
+## 客戶付款行為評分表
+
+- **檔案路徑**：`store/tax_finance/customer_payment_score.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：231 行 · 11546 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+用歷史收款計算平均遲付日數、波幅同近期趨勢，分成低、中、高風險。
+
+> **程式碼內註解（Docstring）**：
+> 客戶付款行為評分表 (covers n300_py_143)
+> 
+> 用歷史收款計算平均遲付日數、波幅同近期趨勢，分成低、中、高風險。
+> 
+> Input :
+>     --receipts   收款表，欄位：Customer、Due Date、Paid Date、Amount（未付就留空 Paid Date）（必填）
+>     --asof       計至邊日（留空就係今日）
+>     --medium     中風險分數（預設 30）
+>     --high       高風險分數（預設 60）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Customer_Score.xlsx，按風險排序，附計分原因
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python customer_payment_score.py --receipts receipts.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--receipts` | `-` | 收款表，欄位：Customer、Due Date、Paid Date、Amount（未付就留空 Paid Date）（必填） |
+| `--asof` | `-` | 計至邊日（留空就係今日） |
+| `--medium` | `30` | 中風險分數 |
+| `--high` | `60` | 高風險分數 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 101 行）
+- 函式 `def num(series)`（第 105 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 120 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 133 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 145 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 185 行）
+- 函式 `def main()`（第 212 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/customer_payment_score.py --receipts <值> --asof <值>
+```
+
+---
+
+## 遞延收入確認時間表
+
+- **檔案路徑**：`store/tax_finance/deferred_revenue.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：270 行 · 13274 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按合約開始、結束日同收費計算每月確認收入、遞延餘額同提早終止影響。
+
+> **程式碼內註解（Docstring）**：
+> 遞延收入確認時間表 (covers n300_py_147)
+> 
+> 按合約開始、結束日同收費計算每月確認收入、遞延餘額同提早終止影響。
+> 
+> Input :
+>     --contracts  合約表，欄位：Contract、Start、End、Amount，可加 Customer、Terminated（提早終止日）、Billed（開單日）（必填）
+>     --method     daily 按日、monthly 按月平均（預設 daily）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Deferred_Revenue.xlsx，工作表：Recognition、Deferred Balance、Contracts、Journal
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python deferred_revenue.py --contracts contracts.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `decimal`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--contracts` | `-` | 合約表，欄位：Contract、Start、End、Amount，可加 Customer、Terminated（提早終止日）、Billed（開單日）（必填） |
+| `--method` | `daily` | daily 按日、monthly 按月平均 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 100 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 115 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 128 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 140 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def show(v)`（第 180 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 185 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 199 行）
+- 函式 `def main()`（第 253 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/deferred_revenue.py --contracts <值> --method <值>
+```
+
+---
+
 ## 固定資產折舊計算表 (直線法 / 餘額遞減)
 
 - **檔案路徑**：`store/tax_finance/depreciation_calc.py`
@@ -5053,6 +13847,83 @@ python store/tax_finance/commission_tiers.py --input <值> --emp-col <值>
 ## 執行方式
 ```powershell
 python store/tax_finance/depreciation_calc.py --name <值> --cost <值>
+```
+
+---
+
+## 單據編號連續性與重複測試
+
+- **檔案路徑**：`store/tax_finance/doc_number_check.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：231 行 · 11107 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按公司、單據類型同年度檢查斷號、重複同錯誤前綴，並配對已取消單據。
+
+> **程式碼內註解（Docstring）**：
+> 單據編號連續性與重複測試 (covers n300_py_100)
+> 
+> 按公司、單據類型同年度檢查斷號、重複同錯誤前綴，並配對已取消單據。
+> 
+> Input :
+>     --docs       單據表，欄位：Document，可加 Company、Type、Date、Status（必填）
+>     --prefixes   正確字首表，欄位：Type、Prefix
+>     --cancelled  視為取消嘅狀態（預設 Cancelled;Void;取消;作廢）
+>     --by-year    每年重新編號（要有 Date）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Doc_Number_Check.xlsx，工作表：Gaps、Issues、Summary
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python doc_number_check.py --docs docs.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--docs` | `-` | 單據表，欄位：Document，可加 Company、Type、Date、Status（必填） |
+| `--prefixes` | `-` | 正確字首表，欄位：Type、Prefix |
+| `--cancelled` | `Cancelled;Void;取消;作廢` | 視為取消嘅狀態 |
+| `--by-year` | `-` | 每年重新編號（要有 Date） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def day(series)`（第 101 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 114 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 119 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 131 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 171 行）
+- 函式 `def main()`（第 212 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/doc_number_check.py --docs <值> --prefixes <值>
 ```
 
 ---
@@ -5219,6 +14090,85 @@ python store/tax_finance/ecl_provision_matrix.py --input <值> --as-at <值>
 ## 執行方式
 ```powershell
 python store/tax_finance/expense_claim_check.py --input <值> --emp-col <值>
+```
+
+---
+
+## 期間費用異常變動解釋清單
+
+- **檔案路徑**：`store/tax_finance/expense_flux_review.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：230 行 · 11386 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按科目比較上月同過去平均，揀出超出金額同百分比門檻項目，產生待填原因表。
+
+> **程式碼內註解（Docstring）**：
+> 期間費用異常變動解釋清單 (covers n300_py_139)
+> 
+> 按科目比較上月同過去平均，揀出超出金額同百分比門檻項目，產生待填原因表。
+> 
+> Input :
+>     --data       費用明細或者月結表，欄位：Period（例如 2026-01）、Account、Amount，可加 Name、Department（必填）
+>     --month      要檢查嘅月份（留空就用最後一個月）
+>     --amount     金額門檻（預設 10000）
+>     --pct        百分比門檻（預設 20）
+>     --months     用之前幾多個月計平均（預設 6）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Expense_Flux.xlsx，工作表：To Explain（有原因欄）、All、Trend
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python expense_flux_review.py --data data.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--data` | `-` | 費用明細或者月結表，欄位：Period（例如 2026-01）、Account、Amount，可加 Name、Department（必填） |
+| `--month` | `-` | 要檢查嘅月份（留空就用最後一個月） |
+| `--amount` | `10000` | 金額門檻 |
+| `--pct` | `20` | 百分比門檻 |
+| `--months` | `6` | 用之前幾多個月計平均 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 102 行）
+- 函式 `def num(series)`（第 106 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 121 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 133 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 173 行）
+- 函式 `def main()`（第 210 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/expense_flux_review.py --data <值> --month <值>
 ```
 
 ---
@@ -5905,6 +14855,400 @@ python store/tax_finance/ledger_cli.py --db <值> --date <值>
 
 ---
 
+## 貸款還款表與提早還款比較
+
+- **檔案路徑**：`store/tax_finance/loan_schedule.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：143 行 · 7037 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按本金、利率同年期產生還款表，比較額外還款後節省利息同縮短期數。
+
+> **程式碼內註解（Docstring）**：
+> 貸款還款表與提早還款比較 (covers n300_py_146)
+> 
+> 按本金、利率同年期產生還款表，比較額外還款後節省利息同縮短期數。
+> 
+> Input :
+>     --principal  本金（必填）
+>     --rate       年利率（百分比），例如 4.5（必填）
+>     --years      年期（必填）
+>     --start      首次還款日（預設 2026-01-31）
+>     --extra      每月額外還款（預設 0）
+>     --lump       一次過額外還款（預設 0）
+>     --lump-at    第幾期做一次過還款（預設 12）
+> Output:
+>     Loan_Schedule.xlsx，工作表：Compare、Original、With Extra；每月等額還款，尾期會調整捨入差額
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python loan_schedule.py --principal principal --rate rate --years years
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `decimal`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--principal` | `-` | 本金（必填） |
+| `--rate` | `-` | 年利率（百分比），例如 4.5（必填） |
+| `--years` | `-` | 年期（必填） |
+| `--start` | `2026-01-31` | 首次還款日 |
+| `--extra` | `0` | 每月額外還款 |
+| `--lump` | `0` | 一次過額外還款 |
+| `--lump-at` | `12` | 第幾期做一次過還款 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 32 行）
+- 函式 `def out_path(out, src, name)`（第 37 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 49 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 89 行）
+- 函式 `def main()`（第 123 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/loan_schedule.py --principal <值> --rate <值>
+```
+
+---
+
+## 固定資產遷移核對工具
+
+- **檔案路徑**：`store/tax_finance/mig_fixed_assets.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：248 行 · 12081 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較成本、累計折舊、剩餘年期同帳面淨值，並試算遷移後首月折舊。
+
+> **程式碼內註解（Docstring）**：
+> 固定資產遷移核對工具 (covers n300_py_065)
+> 
+> 比較成本、累計折舊、剩餘年期同帳面淨值，並試算遷移後首月折舊。
+> 
+> Input :
+>     --old        舊系統固定資產表，欄位：Asset、Cost、Acc Dep、Remaining Months，可加 NBV、Residual、Class（必填）
+>     --new        新系統固定資產表，欄位同上，可加 First Dep（系統首月折舊）（必填）
+>     --tol        容忍差額（預設 0.01）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Fixed_Asset_Check.xlsx，工作表：Differences、First Month Dep（直線法）、By Class
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python mig_fixed_assets.py --old old.xlsx --new new.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--old` | `-` | 舊系統固定資產表，欄位：Asset、Cost、Acc Dep、Remaining Months，可加 NBV、Residual、Class（必填） |
+| `--new` | `-` | 新系統固定資產表，欄位同上，可加 First Dep（系統首月折舊）（必填） |
+| `--tol` | `0.01` | 容忍差額 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 100 行）
+- 函式 `def num(series)`（第 104 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 119 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 131 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def show(v)`（第 171 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 176 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 190 行）
+- 函式 `def main()`（第 230 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/mig_fixed_assets.py --old <值> --new <值>
+```
+
+---
+
+## 庫存數量與成本遷移核對
+
+- **檔案路徑**：`store/tax_finance/mig_inventory.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：244 行 · 11645 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按倉庫、產品同批號比較數量、單位成本同總值，列出負庫存同零成本項目。
+
+> **程式碼內註解（Docstring）**：
+> 庫存數量與成本遷移核對 (covers n300_py_066)
+> 
+> 按倉庫、產品同批號比較數量、單位成本同總值，列出負庫存同零成本項目。
+> 
+> Input :
+>     --old        舊系統庫存表，欄位：Warehouse、Item、Qty、Unit Cost，可加 Batch、Value（必填）
+>     --new        新系統庫存表，欄位同上（必填）
+>     --xref       產品對照表，欄位：Old Item、New Item（編號冇改就留空）
+>     --tol        容忍差額（預設 0.01）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Inventory_Check.xlsx，工作表：Check、By Warehouse、Exceptions（負庫存同零成本）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python mig_inventory.py --old old.xlsx --new new.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--old` | `-` | 舊系統庫存表，欄位：Warehouse、Item、Qty、Unit Cost，可加 Batch、Value（必填） |
+| `--new` | `-` | 新系統庫存表，欄位同上（必填） |
+| `--xref` | `-` | 產品對照表，欄位：Old Item、New Item（編號冇改就留空） |
+| `--tol` | `0.01` | 容忍差額 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 101 行）
+- 函式 `def num(series)`（第 105 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 120 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 132 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def show(v)`（第 172 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 177 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def run(a)`（第 191 行）
+- 函式 `def main()`（第 225 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/mig_inventory.py --old <值> --new <值>
+```
+
+---
+
+## 未清 AR / AP 項目遷移核對
+
+- **檔案路徑**：`store/tax_finance/mig_open_items.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：291 行 · 13767 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+逐張未清單據比較原額、餘額、到期日同幣別，並核對總額是否等於總帳控制科目。
+
+> **程式碼內註解（Docstring）**：
+> 未清 AR / AP 項目遷移核對 (covers n300_py_064)
+> 
+> 逐張未清單據比較原額、餘額、到期日同幣別，並核對總額是否等於總帳控制科目。
+> 
+> Input :
+>     --old        舊系統未清單據表，欄位：Document、Open Amount，可加 Party、Amount、Due Date、Currency、Account（必填）
+>     --new        新系統未清單據表，欄位同上（必填）
+>     --gl         新系統總帳餘額表，欄位：Account、Amount（用嚟核對控制科目）
+>     --tol        容忍差額（預設 0.01）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Open_Items_Check.xlsx，工作表：Differences、Totals、Control Account
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python mig_open_items.py --old old.xlsx --new new.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--old` | `-` | 舊系統未清單據表，欄位：Document、Open Amount，可加 Party、Amount、Due Date、Currency、Account（必填） |
+| `--new` | `-` | 新系統未清單據表，欄位同上（必填） |
+| `--gl` | `-` | 新系統總帳餘額表，欄位：Account、Amount（用嚟核對控制科目） |
+| `--tol` | `0.01` | 容忍差額 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 101 行）
+- 函式 `def num(series)`（第 105 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 120 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 133 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 145 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 185 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def same(x, y, tol)`（第 191 行） — 兩個值係咪一樣：數字睇容忍值，日期睇日子，其他睇文字；001 同 1 當作唔同。
+- 函式 `def show(v)`（第 207 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 212 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def sums(d, cols, amount)`（第 226 行） — 按欄位組合加總，回傳 {(鍵…): 金額}；金額唔係數字就停低。
+- 函式 `def run(a)`（第 239 行）
+- 函式 `def main()`（第 272 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/mig_open_items.py --old <值> --new <值>
+```
+
+---
+
+## 期初餘額遷移核對 (GL Opening Balance)
+
+- **檔案路徑**：`store/tax_finance/mig_opening_balance.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：246 行 · 11570 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按公司、科目、幣別比較舊系統期末同新系統期初，差額超出容忍值就標示。
+
+> **程式碼內註解（Docstring）**：
+> 期初餘額遷移核對 (GL Opening Balance) (covers n300_py_063)
+> 
+> 按公司、科目、幣別比較舊系統期末同新系統期初，差額超出容忍值就標示。
+> 
+> Input :
+>     --old        舊系統期末餘額表，欄位：Account、Amount，可加 Company、Currency（必填）
+>     --new        新系統期初餘額表，欄位同上（必填）
+>     --xref       科目對照表，欄位：Old Account、New Account（科目冇改就留空）
+>     --tol        容忍差額（預設 0.01）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Opening_Balance_Check.xlsx，工作表：Check、Company Total、Unmapped
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python mig_opening_balance.py --old old.xlsx --new new.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--old` | `-` | 舊系統期末餘額表，欄位：Account、Amount，可加 Company、Currency（必填） |
+| `--new` | `-` | 新系統期初餘額表，欄位同上（必填） |
+| `--xref` | `-` | 科目對照表，欄位：Old Account、New Account（科目冇改就留空） |
+| `--tol` | `0.01` | 容忍差額 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 101 行）
+- 函式 `def num(series)`（第 105 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 120 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 132 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def show(v)`（第 172 行） — 報告用文字：日期只顯示日子。
+- 函式 `def keyed(d, cols, name)`（第 177 行） — 用指定欄做鍵變成 {鍵: 一列}；空白或者重複就停低。
+- 函式 `def sums(d, cols, amount)`（第 191 行） — 按欄位組合加總，回傳 {(鍵…): 金額}；金額唔係數字就停低。
+- 函式 `def run(a)`（第 204 行）
+- 函式 `def main()`（第 227 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/mig_opening_balance.py --old <值> --new <值>
+```
+
+---
+
 ## 香港薪資與強積金 (MPF) 供款自動核對
 
 - **檔案路徑**：`store/tax_finance/mpf_check.py`
@@ -5983,6 +15327,163 @@ python store/tax_finance/ledger_cli.py --db <值> --date <值>
 ## 執行方式
 ```powershell
 python store/tax_finance/mpf_check.py --input <值> --sheet <值>
+```
+
+---
+
+## 並行運行每日結果比較 (Parallel Run)
+
+- **檔案路徑**：`store/tax_finance/parallel_run_compare.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：258 行 · 12000 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+逐日比較舊新系統交易數、金額同重要報表，將已解釋時差同真正差異分開。
+
+> **程式碼內註解（Docstring）**：
+> 並行運行每日結果比較 (Parallel Run) (covers n300_py_075)
+> 
+> 逐日比較舊新系統交易數、金額同重要報表，將已解釋時差同真正差異分開。
+> 
+> Input :
+>     --old        舊系統每日結果表，欄位：Date、Report、Amount，可加 Count（必填）
+>     --new        新系統每日結果表，欄位同上（必填）
+>     --explained  已解釋差異表，欄位：Date、Report、Amount（新減舊）、Reason
+>     --tol        容忍差額（預設 0.01）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Parallel_Run.xlsx，工作表：Daily、By Report、Unexplained
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python parallel_run_compare.py --old old.xlsx --new new.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--old` | `-` | 舊系統每日結果表，欄位：Date、Report、Amount，可加 Count（必填） |
+| `--new` | `-` | 新系統每日結果表，欄位同上（必填） |
+| `--explained` | `-` | 已解釋差異表，欄位：Date、Report、Amount（新減舊）、Reason |
+| `--tol` | `0.01` | 容忍差額 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 101 行）
+- 函式 `def num(series)`（第 105 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 120 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 133 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 145 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def sums(d, cols, amount)`（第 185 行） — 按欄位組合加總，回傳 {(鍵…): 金額}；金額唔係數字就停低。
+- 函式 `def run(a)`（第 198 行）
+- 函式 `def main()`（第 239 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/parallel_run_compare.py --old <值> --new <值>
+```
+
+---
+
+## 付款分拆避開審批上限偵測
+
+- **檔案路徑**：`store/tax_finance/payment_split_detect.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：235 行 · 11582 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+搵出同一供應商短時間內多筆貼近審批上限嘅付款，合計後列作覆核清單。
+
+> **程式碼內註解（Docstring）**：
+> 付款分拆避開審批上限偵測 (covers n300_py_141)
+> 
+> 搵出同一供應商短時間內多筆貼近審批上限嘅付款，合計後列作覆核清單。
+> 
+> Input :
+>     --payments   付款表，欄位：Vendor、Date、Amount，可加 Document、Approver、Description（必填）
+>     --limit      審批上限金額（必填）
+>     --near       達到上限幾多百分比就當貼近（預設 80）
+>     --days       幾多日內當作短時間（預設 7）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Split_Payments.xlsx，工作表：Groups、Details、Just Below；只作覆核，唔代表違規
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python payment_split_detect.py --payments payments.xlsx --limit limit
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--payments` | `-` | 付款表，欄位：Vendor、Date、Amount，可加 Document、Approver、Description（必填） |
+| `--limit` | `-` | 審批上限金額（必填） |
+| `--near` | `80` | 達到上限幾多百分比就當貼近 |
+| `--days` | `7` | 幾多日內當作短時間 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 101 行）
+- 函式 `def num(series)`（第 105 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 120 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 133 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 145 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 185 行）
+- 函式 `def main()`（第 216 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/payment_split_detect.py --payments <值> --limit <值>
 ```
 
 ---
@@ -6302,6 +15803,367 @@ python store/tax_finance/tb_to_financials.py --tb <值> --map <值>
 
 ---
 
+## 信貸額度測試情景資料產生器
+
+- **檔案路徑**：`store/tax_finance/uat_credit_limit_cases.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：113 行 · 5628 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+產生剛好到額、超額、過期同凍結客戶情景，每項附預期批核或阻擋結果。
+
+> **程式碼內註解（Docstring）**：
+> 信貸額度測試情景資料產生器 (covers n300_py_027)
+> 
+> 產生剛好到額、超額、過期同凍結客戶情景，每項附預期批核或阻擋結果。
+> 
+> Input :
+>     --limit      信貸額度（預設 100000）
+>     --grace      容許超出百分比（預設 0）
+>     --overdue-days 逾期幾多日就要阻擋（預設 60）
+> Output:
+>     UAT_Credit_Limit.xlsx，每個情景附客戶結欠、今次訂單同預期結果
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_credit_limit_cases.py
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `decimal`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--limit` | `100000` | 信貸額度 |
+| `--grace` | `0` | 容許超出百分比 |
+| `--overdue-days` | `60` | 逾期幾多日就要阻擋 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def out_path(out, src, name)`（第 33 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 45 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 85 行）
+- 函式 `def main()`（第 100 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/uat_credit_limit_cases.py --limit <值> --grace <值>
+```
+
+---
+
+## 付款條款到期日預期結果計算表
+
+- **檔案路徑**：`store/tax_finance/uat_due_date_expected.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：213 行 · 10534 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按發票日、月結條款同假期順延規則計算預期到期日，供比對系統結果。
+
+> **程式碼內註解（Docstring）**：
+> 付款條款到期日預期結果計算表 (covers n300_py_028)
+> 
+> 按發票日、月結條款同假期順延規則計算預期到期日，供比對系統結果。
+> 
+> Input :
+>     --invoices   發票表，欄位：Invoice、Date、Terms（NET30、EOM30、EOM+1D15、COD），可加 System Due（必填）
+>     --holidays   公眾假期表，欄位：Date
+>     --roll       遇假期點做：none 不變、next 順延、prev 提前（預設 none）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Due_Date.xlsx，有預期到期日；填咗 System Due 就會同時比較
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_due_date_expected.py --invoices invoices.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--invoices` | `-` | 發票表，欄位：Invoice、Date、Terms（NET30、EOM30、EOM+1D15、COD），可加 System Due（必填） |
+| `--holidays` | `-` | 公眾假期表，欄位：Date |
+| `--roll` | `none` | 遇假期點做：none 不變、next 順延、prev 提前 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def day(series)`（第 100 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 113 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 125 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 165 行）
+- 函式 `def main()`（第 195 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/uat_due_date_expected.py --invoices <值> --holidays <值>
+```
+
+---
+
+## 折扣與稅額捨入測試資料矩陣
+
+- **檔案路徑**：`store/tax_finance/uat_rounding_matrix.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：138 行 · 6500 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+產生容易出現一仙差額嘅數量、單價、折扣同稅率組合，並列出逐行同整單捨入結果。
+
+> **程式碼內註解（Docstring）**：
+> 折扣與稅額捨入測試資料矩陣 (covers n300_py_029)
+> 
+> 產生容易出現一仙差額嘅數量、單價、折扣同稅率組合，並列出逐行同整單捨入結果。
+> 
+> Input :
+>     --tax        稅率（百分比），用 ; 分隔（預設 5;8.25;10）
+>     --discount   折扣（百分比），用 ; 分隔（預設 0;3;7.5）
+>     --lines      每張單幾多行（預設 3）
+>     --count      試算幾多張單去搵差額（預設 200）
+>     --seed       隨機種子（預設 1）
+> Output:
+>     UAT_Rounding.xlsx，工作表：Invoices（逐行同整單捨入結果）、Lines
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_rounding_matrix.py
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `decimal`, `os`, `pathlib`, `random`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--tax` | `5;8.25;10` | 稅率（百分比），用 ; 分隔 |
+| `--discount` | `0;3;7.5` | 折扣（百分比），用 ; 分隔 |
+| `--lines` | `3` | 每張單幾多行 |
+| `--count` | `200` | 試算幾多張單去搵差額 |
+| `--seed` | `1` | 隨機種子 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 31 行）
+- 函式 `def txt(v)`（第 36 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def many(v)`（第 45 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 50 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 62 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 102 行）
+- 函式 `def main()`（第 123 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/uat_rounding_matrix.py --tax <值> --discount <值>
+```
+
+---
+
+## 供應商付款習慣與集中度分析
+
+- **檔案路徑**：`store/tax_finance/vendor_payment_profile.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：224 行 · 11374 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按供應商計算付款總額、佔比、平均付款日同提早或延遲付款情況。
+
+> **程式碼內註解（Docstring）**：
+> 供應商付款習慣與集中度分析 (covers n300_py_142)
+> 
+> 按供應商計算付款總額、佔比、平均付款日同提早或延遲付款情況。
+> 
+> Input :
+>     --payments   付款表，欄位：Vendor、Amount、Payment Date，可加 Due Date、Invoice Date（必填）
+>     --top        列出佔總額頭幾多百分比嘅供應商做重點（預設 80）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Vendor_Profile.xlsx，工作表：Vendors、Concentration、By Month
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python vendor_payment_profile.py --payments payments.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--payments` | `-` | 付款表，欄位：Vendor、Amount、Payment Date，可加 Due Date、Invoice Date（必填） |
+| `--top` | `80` | 列出佔總額頭幾多百分比嘅供應商做重點 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 42 行）
+- 函式 `def txt(v)`（第 47 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 56 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 99 行）
+- 函式 `def num(series)`（第 103 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 118 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 131 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 143 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 183 行）
+- 函式 `def main()`（第 207 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/vendor_payment_profile.py --payments <值> --top <值>
+```
+
+---
+
+## 營運資金天數 (DSO DPO DIO) 趨勢
+
+- **檔案路徑**：`store/tax_finance/working_capital_days.py`
+- **分類**：💰 稅務 / 財務
+- **規模**：224 行 · 10800 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按月計算收款、付款同存貨天數，畫趨勢圖並顯示現金轉換週期。
+
+> **程式碼內註解（Docstring）**：
+> 營運資金天數 (DSO DPO DIO) 趨勢 (covers n300_py_144)
+> 
+> 按月計算收款、付款同存貨天數，畫趨勢圖並顯示現金轉換週期。
+> 
+> Input :
+>     --data       月結表，欄位：Period、Revenue、COGS、AR、AP、Inventory（每列一個月）（必填）
+>     --months     用最近幾多個月收入同成本計（可以減少季節影響）（預設 3）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Working_Capital.xlsx，工作表：Days（DSO、DPO、DIO、現金轉換週期同趨勢圖）
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python working_capital_days.py --data data.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `load_workbook()` 讀取資料檔
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--data` | `-` | 月結表，欄位：Period、Revenue、COGS、AR、AP、Inventory（每列一個月）（必填） |
+| `--months` | `3` | 用最近幾多個月收入同成本計（可以減少季節影響） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 43 行）
+- 函式 `def txt(v)`（第 48 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 57 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 100 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 115 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 127 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 167 行）
+- 函式 `def main()`（第 207 行）
+
+## 執行方式
+```powershell
+python store/tax_finance/working_capital_days.py --data <值> --months <值>
+```
+
+---
+
 ## 上市公司公告 / 財報 PDF 連結收集
 
 - **檔案路徑**：`store/web/announcement_pdf_links.py`
@@ -6370,6 +16232,77 @@ python store/tax_finance/tb_to_financials.py --tb <值> --map <值>
 ## 執行方式
 ```powershell
 python store/web/announcement_pdf_links.py --url <值> --keyword <值>
+```
+
+---
+
+## JSON API 回應結構比較
+
+- **檔案路徑**：`store/web/api_json_compare.py`
+- **分類**：🌐 網頁 / 爬蟲
+- **規模**：167 行 · 7163 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較預期同實際 JSON 樣本，列出缺少欄位、類型改變同新增欄位，唔需要連線。
+
+> **程式碼內註解（Docstring）**：
+> JSON API 回應結構比較 (covers n300_py_082)
+> 
+> 比較預期同實際 JSON 樣本，列出缺少欄位、類型改變同新增欄位，唔需要連線。
+> 
+> Input :
+>     --expected   預期 JSON 檔（必填）
+>     --actual     實際 JSON 檔（必填）
+>     --values     同時比較值（唔填就只比較結構同類型）
+>     --ignore     忽略路徑，用 ; 分隔，例如 $.timestamp;$.items[].id
+> Output:
+>     JSON_Compare.xlsx，列出路徑同差異；陣列會檢查每一個項目
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python api_json_compare.py --expected expected.xlsx --actual actual.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `json`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--expected` | `-` | 預期 JSON 檔（必填） |
+| `--actual` | `-` | 實際 JSON 檔（必填） |
+| `--values` | `-` | 同時比較值（唔填就只比較結構同類型） |
+| `--ignore` | `-` | 忽略路徑，用 ; 分隔，例如 $.timestamp;$.items[].id |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 29 行）
+- 函式 `def txt(v)`（第 34 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def many(v)`（第 43 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 48 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 60 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 100 行）
+- 函式 `def main()`（第 150 行）
+
+## 執行方式
+```powershell
+python store/web/api_json_compare.py --expected <值> --actual <值>
 ```
 
 ---
@@ -6452,6 +16385,85 @@ python store/web/announcement_pdf_links.py --url <值> --keyword <值>
 ## 執行方式
 ```powershell
 python store/web/api_json_to_table.py --url <值> --param <值>
+```
+
+---
+
+## API UAT 個案批量執行器
+
+- **檔案路徑**：`store/web/api_uat_runner.py`
+- **分類**：🌐 網頁 / 爬蟲
+- **規模**：241 行 · 11505 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由 Excel 讀取測試網址、方法、內容同預期結果，只容許已列明測試網域，輸出通過或失敗。
+
+> **程式碼內註解（Docstring）**：
+> API UAT 個案批量執行器 (covers n300_py_083)
+> 
+> 由 Excel 讀取測試網址、方法、內容同預期結果，只容許已列明測試網域，輸出通過或失敗。
+> 
+> Input :
+>     --cases      個案表，欄位：Case ID、Method、URL、Expected Status，可加 Body（JSON）、Contains（必填）
+>     --hosts      容許嘅測試網域，用 ; 分隔，例如 uat.example.com（必填）
+>     --timeout    每個請求最多等幾多秒（預設 30）
+>     --send       真正發送（唔填就只檢查個案表同網域）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     API_UAT_Results.xlsx；Token 請放環境變數 UAT_API_TOKEN，唔會寫入報告
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python api_uat_runner.py --cases cases.xlsx --hosts hosts
+> 
+> Dependencies: pandas, openpyxl, requests
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- `requests` — 發送 HTTP 請求 / 串接外部 API
+- **Python 標準庫**：`argparse`, `json`, `os`, `pathlib`, `re`, `sys`, `time`, `urllib`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cases` | `-` | 個案表，欄位：Case ID、Method、URL、Expected Status，可加 Body（JSON）、Contains（必填） |
+| `--hosts` | `-` | 容許嘅測試網域，用 ; 分隔，例如 uat.example.com（必填） |
+| `--timeout` | `30` | 每個請求最多等幾多秒 |
+| `--send` | `-` | 真正發送（唔填就只檢查個案表同網域） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 46 行）
+- 函式 `def txt(v)`（第 51 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 60 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 103 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def many(v)`（第 118 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 123 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 135 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def to_num(v)`（第 175 行） — 單一值轉數字，轉唔到就係 None。
+- 函式 `def run(a)`（第 181 行）
+- 函式 `def main()`（第 222 行）
+
+## 執行方式
+```powershell
+python store/web/api_uat_runner.py --cases <值> --hosts <值>
 ```
 
 ---
@@ -7093,6 +17105,85 @@ python store/web/job_salary_scraper.py --url <值> --file <值>
 
 ---
 
+## 登入紀錄異常測試報告
+
+- **檔案路徑**：`store/web/login_log_check.py`
+- **分類**：🌐 網頁 / 爬蟲
+- **規模**：244 行 · 11988 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+分析登入匯出檔，核對失敗鎖定、閒置登出同非辦公時間登入是否符合預期。
+
+> **程式碼內註解（Docstring）**：
+> 登入紀錄異常測試報告 (covers n300_py_104)
+> 
+> 分析登入匯出檔，核對失敗鎖定、閒置登出同非辦公時間登入是否符合預期。
+> 
+> Input :
+>     --log        登入紀錄表，欄位：User、Time、Event（Success、Fail、Locked、Unlock、Logout、Timeout、Activity）（必填）
+>     --max-fails  連續失敗幾多次應該鎖定（預設 5）
+>     --idle       閒置幾多分鐘應該自動登出（預設 30）
+>     --hours      辦公時間（預設 08:00-20:00）
+>     --holidays   公眾假期表，欄位：Date
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Login_Check.xlsx，工作表：Issues、By User
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python login_log_check.py --log log.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--log` | `-` | 登入紀錄表，欄位：User、Time、Event（Success、Fail、Locked、Unlock、Logout、Timeout、Activity）（必填） |
+| `--max-fails` | `5` | 連續失敗幾多次應該鎖定 |
+| `--idle` | `30` | 閒置幾多分鐘應該自動登出 |
+| `--hours` | `08:00-20:00` | 辦公時間 |
+| `--holidays` | `-` | 公眾假期表，欄位：Date |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 102 行）
+- 函式 `def day(series)`（第 106 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 119 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 131 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 171 行）
+- 函式 `def main()`（第 224 行）
+
+## 執行方式
+```powershell
+python store/web/login_log_check.py --log <值> --max-fails <值>
+```
+
+---
+
 ## 競爭對手服務/定價頁面變更通知
 
 - **檔案路徑**：`store/web/page_change_monitor.py`
@@ -7641,6 +17732,302 @@ python store/web/stock_price_history.py --symbols <值> --symbols-file <值>
 
 ---
 
+## 測試環境開工前健康檢查
+
+- **檔案路徑**：`store/web/uat_env_health.py`
+- **分類**：🌐 網頁 / 爬蟲
+- **規模**：202 行 · 9846 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按清單檢查 UAT 網址能否連線、狀態碼、回應時間同頁面版本字眼，輸出可以開始或需跟進。
+
+> **程式碼內註解（Docstring）**：
+> 測試環境開工前健康檢查 (covers n300_py_043)
+> 
+> 按清單檢查 UAT 網址能否連線、狀態碼、回應時間同頁面版本字眼，輸出可以開始或需跟進。
+> 
+> Input :
+>     --urls       網址表，欄位：Name、URL，可加 Expected Status（預設 200）、Contains（頁面要有嘅字）（必填）
+>     --timeout    每個網址最多等幾多秒（預設 15）
+>     --slow       幾多秒當作慢（預設 5）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Env_Health.xlsx，只會用 GET 讀取網頁，唔會登入或者提交資料
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_env_health.py --urls urls.xlsx
+> 
+> Dependencies: pandas, openpyxl, requests
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- `requests` — 發送 HTTP 請求 / 串接外部 API
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`, `time`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--urls` | `-` | 網址表，欄位：Name、URL，可加 Expected Status（預設 200）、Contains（頁面要有嘅字）（必填） |
+| `--timeout` | `15` | 每個網址最多等幾多秒 |
+| `--slow` | `5` | 幾多秒當作慢 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def out_path(out, src, name)`（第 102 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 114 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 154 行）
+- 函式 `def main()`（第 184 行）
+
+## 自動檢查注意點
+- ⚠️ 會連線外部網絡（HTTP 請求）。
+
+## 執行方式
+```powershell
+python store/web/uat_env_health.py --urls <值> --timeout <值>
+```
+
+---
+
+## 瀏覽器 HAR 檔慢請求與錯誤分析
+
+- **檔案路徑**：`store/web/uat_har_analyzer.py`
+- **分類**：🌐 網頁 / 爬蟲
+- **規模**：127 行 · 6244 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+讀取瀏覽器匯出嘅 HAR 檔，列出錯誤狀態碼、最慢請求同大檔案，並自動遮住登入資料。
+
+> **程式碼內註解（Docstring）**：
+> 瀏覽器 HAR 檔慢請求與錯誤分析 (covers n300_py_041)
+> 
+> 讀取瀏覽器匯出嘅 HAR 檔，列出錯誤狀態碼、最慢請求同大檔案，並自動遮住登入資料。
+> 
+> Input :
+>     --har        瀏覽器匯出嘅 HAR 檔（必填）
+>     --slow       幾多秒當作慢（預設 2）
+>     --big        幾多 MB 當作大檔案（預設 1）
+> Output:
+>     UAT_HAR.xlsx，工作表：Summary、Requests；網址參數值會遮住，唔會讀取 Cookie 或內容
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_har_analyzer.py --har har.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `json`, `os`, `pathlib`, `re`, `sys`, `urllib`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--har` | `-` | 瀏覽器匯出嘅 HAR 檔（必填） |
+| `--slow` | `2` | 幾多秒當作慢 |
+| `--big` | `1` | 幾多 MB 當作大檔案 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def out_path(out, src, name)`（第 33 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 45 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 85 行）
+- 函式 `def main()`（第 111 行）
+
+## 執行方式
+```powershell
+python store/web/uat_har_analyzer.py --har <值> --slow <值>
+```
+
+---
+
+## 應用程式日誌錯誤摘要
+
+- **檔案路徑**：`store/web/uat_log_errors.py`
+- **分類**：🌐 網頁 / 爬蟲
+- **規模**：161 行 · 7278 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按時間範圍掃描日誌，將相同錯誤歸類，列出首次出現、次數同相關個案時間。
+
+> **程式碼內註解（Docstring）**：
+> 應用程式日誌錯誤摘要 (covers n300_py_042)
+> 
+> 按時間範圍掃描日誌，將相同錯誤歸類，列出首次出現、次數同相關個案時間。
+> 
+> Input :
+>     --log        日誌檔或者資料夾（.log / .txt）（必填）
+>     --from       開始時間，例如 2026-01-31 09:00
+>     --to         結束時間
+>     --words      搜尋字眼，用 ; 分隔（預設 ERROR;FATAL;Exception;CRITICAL）
+> Output:
+>     UAT_Log_Errors.xlsx，工作表：Groups（同類錯誤）、Lines；似密碼、Token 同電郵嘅內容會遮住
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_log_errors.py --log log
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `open()` 讀取檔案
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--log` | `-` | 日誌檔或者資料夾（.log / .txt）（必填） |
+| `--from` | `-` | 開始時間，例如 2026-01-31 09:00 |
+| `--to` | `-` | 結束時間 |
+| `--words` | `ERROR;FATAL;Exception;CRITICAL` | 搜尋字眼，用 ; 分隔 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def txt(v)`（第 33 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def many(v)`（第 42 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def files(folder)`（第 47 行）
+- 函式 `def out_path(out, src, name)`（第 58 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 70 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 110 行）
+- 函式 `def main()`（第 144 行）
+
+## 執行方式
+```powershell
+python store/web/uat_log_errors.py --log <值> --from <值>
+```
+
+---
+
+## 多語言畫面文字匯出檔檢查
+
+- **檔案路徑**：`store/web/ui_translation_check.py`
+- **分類**：🌐 網頁 / 爬蟲
+- **規模**：216 行 · 10513 bytes · 更新時間 `2026-12-22 11:09`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+比較中英文翻譯檔，列出漏譯、變數標記唔一致、過長文字同繁簡混用。
+
+> **程式碼內註解（Docstring）**：
+> 多語言畫面文字匯出檔檢查 (covers n300_py_089)
+> 
+> 比較中英文翻譯檔，列出漏譯、變數標記唔一致、過長文字同繁簡混用。
+> 
+> Input :
+>     --file       翻譯表，要有 Key 同各語言欄（必填）
+>     --base       原文欄名（預設 EN）
+>     --target     譯文欄名（預設 ZH）
+>     --script     譯文應該用嘅字體：trad 繁體、simp 簡體、none 唔檢查（預設 trad）
+>     --max-len    譯文最多字數（留空唔檢查）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Translation_Check.xlsx，列出漏譯、變數標記唔同、太長同繁簡混用
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python ui_translation_check.py --file file.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--file` | `-` | 翻譯表，要有 Key 同各語言欄（必填） |
+| `--base` | `EN` | 原文欄名 |
+| `--target` | `ZH` | 譯文欄名 |
+| `--script` | `trad` | 譯文應該用嘅字體：trad 繁體、simp 簡體、none 唔檢查 |
+| `--max-len` | `-` | 譯文最多字數（留空唔檢查） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 102 行）
+- 函式 `def out_path(out, src, name)`（第 106 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 118 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 158 行）
+- 函式 `def main()`（第 196 行）
+
+## 執行方式
+```powershell
+python store/web/ui_translation_check.py --file <值> --base <值>
+```
+
+---
+
 ## 多網頁 Batch 狀態碼與載入時間檢測
 
 - **檔案路徑**：`store/web/url_health_check.py`
@@ -8016,6 +18403,83 @@ python store/word/bilingual_side_by_side.py --left <值> --right <值>
 
 ---
 
+## 合約到期與續約通知日曆檔
+
+- **檔案路徑**：`store/word/contract_calendar.py`
+- **分類**：📝 Word / 文件
+- **規模**：247 行 · 12483 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由合約表計算通知期限，產生 ICS 日曆檔同九十、六十、三十日跟進清單。
+
+> **程式碼內註解（Docstring）**：
+> 合約到期與續約通知日曆檔 (covers n300_py_137)
+> 
+> 由合約表計算通知期限，產生 ICS 日曆檔同九十、六十、三十日跟進清單。
+> 
+> Input :
+>     --contracts  合約表，欄位：Contract、End Date，可加 Notice Days（通知期日數）、Party、Owner、Auto Renew（必填）
+>     --remind     通知期限之前幾多日提醒，用 ; 分隔（預設 90;60;30）
+>     --asof       計至邊日（留空就係今日）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Contracts.ics（可匯入 Outlook / Google 日曆）同 Contracts_Followup.xlsx
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python contract_calendar.py --contracts contracts.xlsx
+> 
+> Dependencies: pandas, openpyxl
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- `q.write_bytes()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `hashlib`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--contracts` | `-` | 合約表，欄位：Contract、End Date，可加 Notice Days（通知期日數）、Party、Owner、Auto Renew（必填） |
+| `--remind` | `90;60;30` | 通知期限之前幾多日提醒，用 ; 分隔 |
+| `--asof` | `-` | 計至邊日（留空就係今日） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def num(series)`（第 101 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 116 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 129 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 134 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 146 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 186 行）
+- 函式 `def main()`（第 229 行）
+
+## 執行方式
+```powershell
+python store/word/contract_calendar.py --contracts <值> --remind <值>
+```
+
+---
+
 ## Word 合同關鍵條款/日期/金額抽取
 
 - **檔案路徑**：`store/word/contract_terms_extractor.py`
@@ -8080,6 +18544,155 @@ python store/word/bilingual_side_by_side.py --left <值> --right <值>
 ## 執行方式
 ```powershell
 python store/word/contract_terms_extractor.py --folder <值> --out <值>
+```
+
+---
+
+## 已知問題清單自動產生
+
+- **檔案路徑**：`store/word/defect_known_issues.py`
+- **分類**：📝 Word / 文件
+- **規模**：165 行 · 7691 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由延後修復缺陷產生 Word 已知問題清單，包括影響、臨時處理方法同計劃修復版本。
+
+> **程式碼內註解（Docstring）**：
+> 已知問題清單自動產生 (covers n300_py_059)
+> 
+> 由延後修復缺陷產生 Word 已知問題清單，包括影響、臨時處理方法同計劃修復版本。
+> 
+> Input :
+>     --defects    缺陷表，欄位：Defect ID、Title、Status、Severity，可加 Impact、Workaround、Target Version、Module、Owner（必填）
+>     --status     要列入嘅狀態（預設 Deferred;延後;Won't-Fix;On-Hold）
+>     --release    上線版本名稱
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Known_Issues.docx，按嚴重程度排序，未填嘅影響同臨時方法會標示
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_known_issues.py --defects defects.xlsx
+> 
+> Dependencies: pandas, openpyxl, python-docx
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `docx` — 讀寫 Word (.docx) 報表
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Title、Status、Severity，可加 Impact、Workaround、Target Version、Module、Owner（必填） |
+| `--status` | `Deferred;延後;Won't-Fix;On-Hold` | 要列入嘅狀態 |
+| `--release` | `-` | 上線版本名稱 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def many(v)`（第 101 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 106 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def run(a)`（第 118 行）
+- 函式 `def main()`（第 147 行）
+
+## 執行方式
+```powershell
+python store/word/defect_known_issues.py --defects <值> --status <值>
+```
+
+---
+
+## 版本說明與缺陷清單交叉核對
+
+- **檔案路徑**：`store/word/defect_release_note_check.py`
+- **分類**：📝 Word / 文件
+- **規模**：201 行 · 10166 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由 Word 版本說明抽取缺陷編號，對照清單搵出漏寫、狀態未修復或者多寫項目。
+
+> **程式碼內註解（Docstring）**：
+> 版本說明與缺陷清單交叉核對 (covers n300_py_055)
+> 
+> 由 Word 版本說明抽取缺陷編號，對照清單搵出漏寫、狀態未修復或者多寫項目。
+> 
+> Input :
+>     --doc        Word 版本說明檔 (.docx)（必填）
+>     --defects    缺陷表，欄位：Defect ID、Version、Status，可加 Title（必填）
+>     --version    今次交付版本（必填）
+>     --pattern    缺陷編號格式（正規表示式）（預設 [A-Z][A-Z0-9]*-\d+）
+>     --fixed      視為已修復（預設 Resolved;Fixed;Closed;Ready-for-Retest;待重測;已修復;關閉）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Release_Note_Check.xlsx，列出漏寫、未修復但已寫入同清單冇嘅編號
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python defect_release_note_check.py --doc doc.xlsx --defects defects.xlsx --version version
+> 
+> Dependencies: pandas, openpyxl, python-docx
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `docx` — 讀寫 Word (.docx) 報表
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--doc` | `-` | Word 版本說明檔 (.docx)（必填） |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Version、Status，可加 Title（必填） |
+| `--version` | `-` | 今次交付版本（必填） |
+| `--pattern` | `[A-Z][A-Z0-9]*-\d+` | 缺陷編號格式（正規表示式） |
+| `--fixed` | `Resolved;Fixed;Closed;Ready-for-Retest;待重測;已修復;關閉` | 視為已修復 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def many(v)`（第 102 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 107 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 119 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 159 行）
+- 函式 `def main()`（第 181 行）
+
+## 執行方式
+```powershell
+python store/word/defect_release_note_check.py --doc <值> --defects <值>
 ```
 
 ---
@@ -8486,6 +19099,85 @@ python store/word/docx_watermark_footer.py --folder <值> --file <值>
 
 ---
 
+## Go / No-Go 決策資料包
+
+- **檔案路徑**：`store/word/go_nogo_pack.py`
+- **分類**：📝 Word / 文件
+- **規模**：224 行 · 10781 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+整合完成準則、未關閉缺陷、遷移差異同風險，產生 Word 決策摘要，建議由負責人填寫。
+
+> **程式碼內註解（Docstring）**：
+> Go / No-Go 決策資料包 (covers n300_py_113)
+> 
+> 整合完成準則、未關閉缺陷、遷移差異同風險，產生 Word 決策摘要，建議由負責人填寫。
+> 
+> Input :
+>     --criteria   完成準則表，欄位：準則、門檻、實際、結果（可以直接用完成準則評估工具嘅輸出）（必填）
+>     --defects    缺陷表，欄位：Defect ID、Severity、Status，可加 Title、Workaround
+>     --migration  遷移核對表，欄位：資料表、結果（可以直接用控制總數核對工具嘅輸出）
+>     --risks      風險表，欄位：Risk、Impact、Likelihood（1 至 5），可加 Mitigation、Owner
+>     --project    項目名稱（預設 項目）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Go_NoGo.docx，列出事實同未符合項；決定同簽署由負責人填寫
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python go_nogo_pack.py --criteria criteria.xlsx
+> 
+> Dependencies: pandas, openpyxl, python-docx
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `docx` — 讀寫 Word (.docx) 報表
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--criteria` | `-` | 完成準則表，欄位：準則、門檻、實際、結果（可以直接用完成準則評估工具嘅輸出）（必填） |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Severity、Status，可加 Title、Workaround |
+| `--migration` | `-` | 遷移核對表，欄位：資料表、結果（可以直接用控制總數核對工具嘅輸出） |
+| `--risks` | `-` | 風險表，欄位：Risk、Impact、Likelihood（1 至 5），可加 Mitigation、Owner |
+| `--project` | `項目` | 項目名稱 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 46 行）
+- 函式 `def txt(v)`（第 51 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 60 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 103 行）
+- 函式 `def num(series)`（第 107 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def out_path(out, src, name)`（第 122 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def show(v)`（第 134 行） — 報告用文字：日期只顯示日子。
+- 函式 `def is_closed(v)`（第 139 行）
+- 函式 `def severity(v)`（第 143 行） — 嚴重程度統一做 Critical、High、Medium、Low。
+- 函式 `def add_table(doc, head, rows)`（第 152 行） — 喺 Word 加有格線同粗體標題嘅表。
+- 函式 `def run(a)`（第 165 行）
+- 函式 `def main()`（第 204 行）
+
+## 執行方式
+```powershell
+python store/word/go_nogo_pack.py --criteria <值> --defects <值>
+```
+
+---
+
 ## Excel 名單批量套印 Word 信件/通知書
 
 - **檔案路徑**：`store/word/mail_merge_letters.py`
@@ -8838,6 +19530,77 @@ python store/word/monthly_report_filler.py --template <值> --data <值>
 
 ---
 
+## UAT 簽收 Word 批量填寫
+
+- **檔案路徑**：`store/word/signoff_word_fill.py`
+- **分類**：📝 Word / 文件
+- **規模**：214 行 · 9124 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+將各部門測試結果、已知問題同範圍填入統一簽收範本，輸出待簽文件。
+
+> **程式碼內註解（Docstring）**：
+> UAT 簽收 Word 批量填寫 (covers n300_py_112)
+> 
+> 將各部門測試結果、已知問題同範圍填入統一簽收範本，輸出待簽文件。
+> 
+> Input :
+>     --data       簽收資料表，每列一份文件，欄名對應範本變數（必填）
+>     --template   Word 範本檔，用 {{欄名}} 做變數（留空就用內置格式）
+>     --name-col   用邊一欄做檔名（預設 Module）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Signoff 資料夾，每列一份 docx；簽署人同日期會留空俾人簽
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python signoff_word_fill.py --data data.xlsx
+> 
+> Dependencies: pandas, openpyxl, python-docx
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `docx` — 讀寫 Word (.docx) 報表
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--data` | `-` | 簽收資料表，每列一份文件，欄名對應範本變數（必填） |
+| `--template` | `-` | Word 範本檔，用 {{欄名}} 做變數（留空就用內置格式） |
+| `--name-col` | `Module` | 用邊一欄做檔名 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def out_path(out, src, name)`（第 102 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def show(v)`（第 114 行） — 報告用文字：日期只顯示日子。
+- 函式 `def add_table(doc, head, rows)`（第 119 行） — 喺 Word 加有格線同粗體標題嘅表。
+- 函式 `def run(a)`（第 132 行）
+- 函式 `def main()`（第 196 行）
+
+## 執行方式
+```powershell
+python store/word/signoff_word_fill.py --data <值> --template <值>
+```
+
+---
+
 ## 報表 FAQ / SOP 手冊自動由 JSON 生成 Word
 
 - **檔案路徑**：`store/word/sop_from_json.py`
@@ -8911,6 +19674,369 @@ python store/word/monthly_report_filler.py --template <值> --data <值>
 ## 執行方式
 ```powershell
 python store/word/sop_from_json.py --json <值> --sample <值>
+```
+
+---
+
+## 會議紀錄抽取驗收條件清單
+
+- **檔案路徑**：`store/word/uat_acceptance_from_minutes.py`
+- **分類**：📝 Word / 文件
+- **規模**：138 行 · 6113 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由 Word 需求會議紀錄搵出包含必須、應該、不可以嘅句子，輸出待確認嘅驗收條件表。
+
+> **程式碼內註解（Docstring）**：
+> 會議紀錄抽取驗收條件清單 (covers n300_py_012)
+> 
+> 由 Word 需求會議紀錄搵出包含必須、應該、不可以嘅句子，輸出待確認嘅驗收條件表。
+> 
+> Input :
+>     --doc        Word 會議紀錄檔 (.docx)（必填）
+>     --words      關鍵字，用 ; 分隔（預設 必須;應該;不可以;不可;唔可以;一定要;需要;must;shall;should;cannot）
+> Output:
+>     UAT_Acceptance.xlsx，每句一列，附位置、類型同待確認欄
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_acceptance_from_minutes.py --doc doc.xlsx
+> 
+> Dependencies: pandas, openpyxl, python-docx
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `docx` — 讀寫 Word (.docx) 報表
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--doc` | `-` | Word 會議紀錄檔 (.docx)（必填） |
+| `--words` | `必須;應該;不可以;不可;唔可以;一定要;需要;must;shall;should;cannot` | 關鍵字，用 ; 分隔 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 27 行）
+- 函式 `def txt(v)`（第 32 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def many(v)`（第 41 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 46 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 58 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 98 行）
+- 函式 `def main()`（第 123 行）
+
+## 執行方式
+```powershell
+python store/word/uat_acceptance_from_minutes.py --doc <值> --words <值>
+```
+
+---
+
+## UAT 每日狀態報告產生器
+
+- **檔案路徑**：`store/word/uat_daily_report.py`
+- **分類**：📝 Word / 文件
+- **規模**：239 行 · 10821 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+由執行表同缺陷表產生一頁 Word 日報，包括完成率、通過率、阻塞事項同明日計劃。
+
+> **程式碼內註解（Docstring）**：
+> UAT 每日狀態報告產生器 (covers n300_py_106)
+> 
+> 由執行表同缺陷表產生一頁 Word 日報，包括完成率、通過率、阻塞事項同明日計劃。
+> 
+> Input :
+>     --cases      執行表，欄位：Case ID、Result，可加 Date、Module、Title、Remark（必填）
+>     --defects    缺陷表，欄位：Defect ID、Severity、Status，可加 Title、Owner、Created
+>     --date       報告日期（留空就係今日）
+>     --plan       明日計劃，多項用 ; 分隔
+>     --project    項目名稱（預設 UAT）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Daily_日期.docx，一頁式日報
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_daily_report.py --cases cases.xlsx
+> 
+> Dependencies: pandas, openpyxl, python-docx
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `docx` — 讀寫 Word (.docx) 報表
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--cases` | `-` | 執行表，欄位：Case ID、Result，可加 Date、Module、Title、Remark（必填） |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Severity、Status，可加 Title、Owner、Created |
+| `--date` | `-` | 報告日期（留空就係今日） |
+| `--plan` | `-` | 明日計劃，多項用 ; 分隔 |
+| `--project` | `UAT` | 項目名稱 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 47 行）
+- 函式 `def txt(v)`（第 52 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 61 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 104 行）
+- 函式 `def day(series)`（第 108 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def many(v)`（第 121 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 126 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def show(v)`（第 138 行） — 報告用文字：日期只顯示日子。
+- 函式 `def verdict(v)`（第 143 行） — 將各種寫法嘅測試結果統一做：通過、失敗、阻塞、未執行。
+- 函式 `def is_closed(v)`（第 155 行）
+- 函式 `def severity(v)`（第 159 行） — 嚴重程度統一做 Critical、High、Medium、Low。
+- 函式 `def add_table(doc, head, rows)`（第 168 行） — 喺 Word 加有格線同粗體標題嘅表。
+- 函式 `def run(a)`（第 181 行）
+- 函式 `def main()`（第 219 行）
+
+## 執行方式
+```powershell
+python store/word/uat_daily_report.py --cases <值> --defects <值>
+```
+
+---
+
+## 截圖證據自動編成 Word 報告
+
+- **檔案路徑**：`store/word/uat_evidence_report.py`
+- **分類**：📝 Word / 文件
+- **規模**：191 行 · 8758 bytes · 更新時間 `2026-12-22 11:08`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+將每個個案資料夾嘅截圖按步驟排入 Word，加個案編號、測試員、結果同圖片標題。
+
+> **程式碼內註解（Docstring）**：
+> 截圖證據自動編成 Word 報告 (covers n300_py_033)
+> 
+> 將每個個案資料夾嘅截圖按步驟排入 Word，加個案編號、測試員、結果同圖片標題。
+> 
+> Input :
+>     --folder     證據資料夾，每個個案一個子資料夾（必填）
+>     --cases      個案表，欄位：Case ID，可加 Title、Tester、Result、Actual、Expected
+>     --title      報告標題（預設 UAT-測試證據報告）
+>     --width      圖片闊度（厘米）（預設 15）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Evidence.docx，每個個案一節，圖片按檔名次序
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_evidence_report.py --folder folder
+> 
+> Dependencies: pandas, openpyxl, python-docx, Pillow
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `PIL` — 第三方功能套件
+- `docx` — 讀寫 Word (.docx) 報表
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `datetime`, `io`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | 證據資料夾，每個個案一個子資料夾（必填） |
+| `--cases` | `-` | 個案表，欄位：Case ID，可加 Title、Tester、Result、Actual、Expected |
+| `--title` | `UAT-測試證據報告` | 報告標題 |
+| `--width` | `15` | 圖片闊度（厘米） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 47 行）
+- 函式 `def txt(v)`（第 52 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 61 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def files(folder)`（第 104 行）
+- 函式 `def out_path(out, src, name)`（第 115 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def run(a)`（第 127 行）
+- 函式 `def main()`（第 172 行）
+
+## 執行方式
+```powershell
+python store/word/uat_evidence_report.py --folder <值> --cases <值>
+```
+
+---
+
+## UAT 經驗總結報告初稿
+
+- **檔案路徑**：`store/word/uat_lessons_report.py`
+- **分類**：📝 Word / 文件
+- **規模**：236 行 · 10839 bytes · 更新時間 `2026-12-22 11:10`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+整合缺陷原因、延誤同問卷意見，產生做得好、要改善同跟進事項初稿。
+
+> **程式碼內註解（Docstring）**：
+> UAT 經驗總結報告初稿 (covers n300_py_119)
+> 
+> 整合缺陷原因、延誤同問卷意見，產生做得好、要改善同跟進事項初稿。
+> 
+> Input :
+>     --defects    缺陷表，欄位：Defect ID、Cause（原因），可加 Severity、Module、Created、Closed（必填）
+>     --delays     延誤表，欄位：Task、Planned、Actual，可加 Reason
+>     --survey     問卷表，欄位：Module、Score，可加 Comment
+>     --project    項目名稱（預設 UAT）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_Lessons.docx，初稿有數據依據，具體做法由團隊補充
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_lessons_report.py --defects defects.xlsx
+> 
+> Dependencies: pandas, openpyxl, python-docx
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `docx` — 讀寫 Word (.docx) 報表
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `datetime`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--defects` | `-` | 缺陷表，欄位：Defect ID、Cause（原因），可加 Severity、Module、Created、Closed（必填） |
+| `--delays` | `-` | 延誤表，欄位：Task、Planned、Actual，可加 Reason |
+| `--survey` | `-` | 問卷表，欄位：Module、Score，可加 Comment |
+| `--project` | `UAT` | 項目名稱 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 46 行）
+- 函式 `def txt(v)`（第 51 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 60 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 103 行）
+- 函式 `def num(series)`（第 107 行） — 文字數字轉數值，支援 1,234.50、(20.00) 同 20-。
+- 函式 `def day(series)`（第 122 行） — 日期：先認 2026-12-31，再認日先行 31/12/2026。
+- 函式 `def out_path(out, src, name)`（第 135 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def show(v)`（第 147 行） — 報告用文字：日期只顯示日子。
+- 函式 `def add_table(doc, head, rows)`（第 152 行） — 喺 Word 加有格線同粗體標題嘅表。
+- 函式 `def run(a)`（第 165 行）
+- 函式 `def main()`（第 217 行）
+
+## 執行方式
+```powershell
+python store/word/uat_lessons_report.py --defects <值> --delays <值>
+```
+
+---
+
+## 用戶故事轉 Given-When-Then 格式
+
+- **檔案路徑**：`store/word/uat_story_to_gwt.py`
+- **分類**：📝 Word / 文件
+- **規模**：148 行 · 6843 bytes · 更新時間 `2026-12-22 11:06`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+將用戶故事表轉成 Given-When-Then 段落，輸出 Word 初稿俾業務用戶審閱。
+
+> **程式碼內註解（Docstring）**：
+> 用戶故事轉 Given-When-Then 格式 (covers n300_py_013)
+> 
+> 將用戶故事表轉成 Given-When-Then 段落，輸出 Word 初稿俾業務用戶審閱。
+> 
+> Input :
+>     --stories    用戶故事表，欄位：ID、Role、Action、Benefit，可加 Criteria（每行一條驗收條件）（必填）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     UAT_GWT.docx，每個故事有 Given / When / Then 初稿
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python uat_story_to_gwt.py --stories stories.xlsx
+> 
+> Dependencies: pandas, openpyxl, python-docx
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `docx` — 讀寫 Word (.docx) 報表
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `os`, `pathlib`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--stories` | `-` | 用戶故事表，欄位：ID、Role、Action、Benefit，可加 Criteria（每行一條驗收條件）（必填） |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 40 行）
+- 函式 `def txt(v)`（第 45 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 54 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def out_path(out, src, name)`（第 97 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def run(a)`（第 109 行）
+- 函式 `def main()`（第 132 行）
+
+## 執行方式
+```powershell
+python store/word/uat_story_to_gwt.py --stories <值> --map <值>
 ```
 
 ---
@@ -9054,6 +20180,72 @@ python store/word/word_doc_stats.py --input <值> --folder <值>
 
 ---
 
+## Word 文件樣式一致性檢查
+
+- **檔案路徑**：`store/word/word_style_check.py`
+- **分類**：📝 Word / 文件
+- **規模**：171 行 · 7565 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+列出文件字型、字號、標題層級同段落樣式偏離範本嘅位置。
+
+> **程式碼內註解（Docstring）**：
+> Word 文件樣式一致性檢查 (covers n300_py_135)
+> 
+> 列出文件字型、字號、標題層級同段落樣式偏離範本嘅位置。
+> 
+> Input :
+>     --file       要檢查嘅 Word 檔 (.docx)（必填）
+>     --template   標準範本檔（留空就同文件本身最常用格式比較）
+> Output:
+>     Style_Check.xlsx，列出字型、字號、標題層級同手動格式偏離嘅位置；原檔冇改動
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python word_style_check.py --file file.xlsx
+> 
+> Dependencies: pandas, openpyxl, python-docx
+
+**自動推斷主要動作**：
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+- **讀取 / 輸入來源**：無明顯檔案讀取（可能係純參數計算）
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `docx` — 讀寫 Word (.docx) 報表
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--file` | `-` | 要檢查嘅 Word 檔 (.docx)（必填） |
+| `--template` | `-` | 標準範本檔（留空就同文件本身最常用格式比較） |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 28 行）
+- 函式 `def out_path(out, src, name)`（第 33 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 45 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 85 行）
+- 函式 `def main()`（第 156 行）
+
+## 執行方式
+```powershell
+python store/word/word_style_check.py --file <值> --template <值>
+```
+
+---
+
 ## Word 內所有表格批量提取轉 Excel
 
 - **檔案路徑**：`store/word/word_tables_to_excel.py`
@@ -9122,6 +20314,157 @@ python store/word/word_doc_stats.py --input <值> --folder <值>
 ## 執行方式
 ```powershell
 python store/word/word_tables_to_excel.py --input <值> --folder <值>
+```
+
+---
+
+## Word 範本變數檢查器
+
+- **檔案路徑**：`store/word/word_template_vars.py`
+- **分類**：📝 Word / 文件
+- **規模**：208 行 · 10265 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+搵出 Word 範本所有變數標記，對照 Excel 欄名，列出未填、拼錯同多餘變數。
+
+> **程式碼內註解（Docstring）**：
+> Word 範本變數檢查器 (covers n300_py_134)
+> 
+> 搵出 Word 範本所有變數標記，對照 Excel 欄名，列出未填、拼錯同多餘變數。
+> 
+> Input :
+>     --template   Word 範本檔 (.docx)（必填）
+>     --data       資料表，用嚟對照欄名
+>     --style      變數標記：{{}}、[]、<<>> 或 «»（預設 {{}}）
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Template_Vars.xlsx，工作表：Variables、Unused Columns
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python word_template_vars.py --template template.xlsx
+> 
+> Dependencies: pandas, openpyxl, python-docx
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `docx` — 讀寫 Word (.docx) 報表
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `difflib`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--template` | `-` | Word 範本檔 (.docx)（必填） |
+| `--data` | `-` | 資料表，用嚟對照欄名 |
+| `--style` | `{{}}` | 變數標記：{{}}、[]、<<>> 或 «» |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 44 行）
+- 函式 `def txt(v)`（第 49 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 58 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def out_path(out, src, name)`（第 101 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 113 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 153 行）
+- 函式 `def main()`（第 190 行）
+
+## 執行方式
+```powershell
+python store/word/word_template_vars.py --template <值> --data <值>
+```
+
+---
+
+## Word 詞彙與公司名稱用字檢查
+
+- **檔案路徑**：`store/word/word_terms_check.py`
+- **分類**：📝 Word / 文件
+- **規模**：224 行 · 11188 bytes · 更新時間 `2026-12-22 11:24`
+- **狀態**：✅ 語法正常
+
+## 呢個 Python 做緊咩？
+按用字表搵出錯誤簡稱、舊公司名同中英名稱唔一致，輸出段落位置。
+
+> **程式碼內註解（Docstring）**：
+> Word 詞彙與公司名稱用字檢查 (covers n300_py_136)
+> 
+> 按用字表搵出錯誤簡稱、舊公司名同中英名稱唔一致，輸出段落位置。
+> 
+> Input :
+>     --folder     Word 檔資料夾 (.docx)（必填）
+>     --terms      用字表，欄位：Wrong、Correct，可加 Note（必填）
+>     --pairs      中英名稱表，欄位：English、Chinese（同一段有英文但冇中文會提示）
+>     --case       分大小寫
+>     --map        欄名同上面唔同時用，例如 --map "Case ID=個案號碼;Status=結果"
+> Output:
+>     Terms_Check.xlsx，列出檔案、段落位置同建議用字；原檔冇改動
+>     原始檔唔會被改動；同名輸出會自動加 (2)。
+> 
+> Example
+>     python word_terms_check.py --folder folder --terms terms.xlsx
+> 
+> Dependencies: pandas, openpyxl, python-docx
+
+**自動推斷主要動作**：
+- 讀取外部檔案或 `data_in/` 資料
+- 用 pandas 進行表格整理、篩選或計算
+- 產生 / 匯出 Excel (.xlsx) 報表
+
+## 輸入與輸出
+**讀取 / 輸入來源**：
+- `pd.read_csv()` 讀取資料檔
+**寫入 / 輸出結果**：
+- `df.to_excel()` 輸出報表或檔案
+- `pd.ExcelWriter()` 輸出報表或檔案
+- 環境變數 `PYSTORE_DATA_OUT`（`workspace/data_out/`）
+
+## 使用套件
+**第三方套件（需 pip 安裝）**：
+- `docx` — 讀寫 Word (.docx) 報表
+- `openpyxl` — 讀寫與格式化 Excel (.xlsx) 工作簿
+- `pandas` — 表格數據處理、Excel/CSV 合併、分組與對數
+- **Python 標準庫**：`argparse`, `collections`, `os`, `pathlib`, `re`, `sys`
+
+## 可用參數（CLI Arguments）
+| 參數 | 預設值 | 說明 |
+| --- | --- | --- |
+| `--folder` | `-` | Word 檔資料夾 (.docx)（必填） |
+| `--terms` | `-` | 用字表，欄位：Wrong、Correct，可加 Note（必填） |
+| `--pairs` | `-` | 中英名稱表，欄位：English、Chinese（同一段有英文但冇中文會提示） |
+| `--case` | `-` | 分大小寫 |
+| `--map` | `-` | 欄名對照，例如 Case ID=個案號碼;Status=結果 |
+| `--out` | `-` | 輸出檔名（留空自動命名） |
+
+## 程式結構
+- 函式 `def fail(msg)`（第 45 行）
+- 函式 `def txt(v)`（第 50 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 59 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def files(folder)`（第 102 行）
+- 函式 `def out_path(out, src, name)`（第 113 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 125 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def run(a)`（第 165 行）
+- 函式 `def main()`（第 205 行）
+
+## 執行方式
+```powershell
+python store/word/word_terms_check.py --folder <值> --terms <值>
 ```
 
 ---

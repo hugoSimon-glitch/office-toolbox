@@ -375,6 +375,10 @@
             </div>
           </div>
 
+          <div class="toolbar" style="margin: 14px 0 0;">
+            <input type="search" class="input" id="py-idea-search" placeholder="搜尋建議，例如：缺陷、截圖、遷移" aria-label="搜尋 Python 建議" oninput="refreshIdeas('py')" />
+            <select class="input select-sm" id="py-topic-filter" aria-label="按主題篩選" onchange="refreshIdeas('py')"><option value="">全部主題</option></select>
+          </div>
           <div class="pill-group" id="py-status-filter" role="group" aria-label="按狀態篩選" style="margin: 14px 0;"></div>
           <div class="ideas-grid" id="ideas-grid"></div>
         </div>
@@ -406,6 +410,10 @@
               <input type="text" id="vba-idea-desc" class="input" placeholder="需要準備嘅工作表 / 欄位（例如 CoA 表 A 欄 Ref、D 欄 Amount）、處理規則同預期輸出…" />
               <button class="btn btn-primary" id="btn-add-vba-idea">+ 加入 VBA 建議清單</button>
             </div>
+          </div>
+          <div class="toolbar" style="margin: 14px 0 0;">
+            <input type="search" class="input" id="vba-idea-search" placeholder="搜尋建議，例如：缺陷、截圖、遷移" aria-label="搜尋 VBA 建議" oninput="refreshIdeas('vba')" />
+            <select class="input select-sm" id="vba-topic-filter" aria-label="按主題篩選" onchange="refreshIdeas('vba')"><option value="">全部主題</option></select>
           </div>
           <div class="pill-group" id="vba-status-filter" role="group" aria-label="按狀態篩選" style="margin: 14px 0;"></div>
           <div class="ideas-grid" id="vba-ideas-grid"></div>

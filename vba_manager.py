@@ -261,6 +261,7 @@ def list_vba_suggestions() -> list[dict]:
             {
                 "id": item.get("id", ""),
                 "title": item.get("title", ""),
+                "topic": item.get("topic", ""),
                 "category": item.get("category", "reconciliation"),
                 "category_label": VBA_CAT_LABELS.get(item.get("category", ""), item.get("category", "")),
                 "difficulty": item.get("difficulty", "中"),
