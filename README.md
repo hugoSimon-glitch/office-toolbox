@@ -24,7 +24,7 @@
 
 1. 安裝 Python 3.11 或以上，安裝時剔選 **Add python.exe to PATH**。
 2. 將專案資料夾抄過去。**唔好抄** `.venv`、`config.json`、`workspace/data_in/`、`workspace/data_out/`、`workspace/backups/`、`workspace/run_history.json` 同 `workspace/param_presets.json`。
-3. 雙擊 `start.bat`。第一次會自動建立 `.venv` 並安裝 `requirements.txt`（需要上網）。
+3. 雙擊 `start.bat`。第一次會自動建立 `.venv` 並安裝 `requirements.txt`；Python 3.11 會用內附套件，唔使上網。電腦冇 Python 就喺選單揀 5，用內附 Python 3.11.9（`portable/`）。
 
 之後要同步工具：喺「⚙️ 設定」匯出備份 ZIP，再喺另一部電腦還原。還原會合併工具，但**唔會同步刪除**。
 

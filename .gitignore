@@ -55,3 +55,7 @@ Desktop.ini
 /python_choice.txt
 /.direct_python.txt
 /.direct_requirements.installed
+
+# Bundled Python: keep the download, not the unpacked copy
+!/portable/python-3.11.9-embed-amd64.zip
+/portable/python311/

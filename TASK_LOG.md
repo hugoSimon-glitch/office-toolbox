@@ -2,6 +2,7 @@
 
 > 每次由 Antigravity 或 Claude 完成重要改動，於最頂加 1-2 行，方便下一個 AI 快速接手。
 
+- **2026-12-22** [Claude] 新增 `portable/`：內附官方 Python 3.11.9（embeddable）同 `requirements.txt` 全部套件，`start.bat` 揀 5 就可以離線使用；其他 Python 3.11 亦會先用 `portable/wheels`。改 `requirements.txt` 時要更新 wheels（見 `portable/README.md`）。冇 tkinter 時，揀資料夾改用 Windows 視窗。
 - **2026-12-22** [Claude] 全部 537 個工具（275 Python + 262 VBA）補回「要準備嘅工作表 + 欄位對照」：資料喺 `tool_specs.json`，`tool_specs.py` 供介面（卡片、執行 / 預覽視窗）同說明文件使用；`tests/check_tool_specs.py` 會檢查有冇漏。以後新工具必須加規格（見 `CLAUDE.md`）。
 - **2026-12-22** [Claude] 300 個 `n300_*` 點子全部開發完成並標 Done：150 個 `store/**/*.py`（Store 共 275）、150 個 `vba_store/store/**/mod_*.bas`（共 262），用假資料測試；`store/DOCS.md` 已更新，舊版 `vba_store/INDEX.md`、`data/catalog.js` 未更新。`app.py` 修正：標明「必填」嘅 `--log` / `--history` 當輸入檔處理。
 - **2026-12-22** [Claude] 建議頁新增 300 個未開發點子（Python 150 + VBA 150，其中 240 個 UAT；ID `n300_py_001`–`150`、`n300_vba_001`–`150`），`topic` 欄記主題；頁面加搜尋框同主題篩選。寫工具時用 `(covers <ID>)` / `@Covers:`，批量匯入會自動標 Done。

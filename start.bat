@@ -5,6 +5,11 @@ cd /d "%~dp0"
 set "ARG=%~1"
 set "SAVED=python_choice.txt"
 set "VPY=.venv\Scripts\python.exe"
+rem ---- Python 3.11.9 that comes with this toolbox (portable folder)
+set "BZIP=%~dp0portable\python-3.11.9-embed-amd64.zip"
+set "BDIR=%~dp0portable\python311"
+set "BPY=%BDIR%\python.exe"
+set "WHEELS=portable\wheels"
 
 rem ---- Python used last time (or the one the current .venv was made from)
 set "LAST="
@@ -27,10 +32,11 @@ if defined LAST (echo   1. Last used: !LAST!) else (echo   1. Last used: none ye
 echo   2. Find Python installed on this PC
 echo   3. Find portable Python - this folder, USB, Desktop, Documents
 echo   4. Type or drag in the path of python.exe
-echo   5. Exit
+echo   5. Use the Python 3.11.9 that comes with this toolbox - no internet needed
+echo   6. Exit
 echo.
 set "SEL="
-set /p "SEL=Choose 1-5 then press Enter. Enter alone = 1: "
+set /p "SEL=Choose 1-6 then press Enter. Enter alone = 1: "
 if "!SEL!"=="" set "SEL=1"
 if "!SEL!"=="1" (
     if defined LAST (set "PY=!LAST!" & goto use_python)
@@ -39,7 +45,8 @@ if "!SEL!"=="1" (
 if "!SEL!"=="2" goto auto_find
 if "!SEL!"=="3" goto portable
 if "!SEL!"=="4" goto ask_path
-if "!SEL!"=="5" exit /b 0
+if "!SEL!"=="5" goto bundled
+if "!SEL!"=="6" exit /b 0
 goto menu
 
 :auto_find
@@ -48,8 +55,33 @@ for /f "delims=" %%p in ('py -3 -c "import sys;print(sys.executable)" 2^>nul') d
 if not defined PY for /f "delims=" %%p in ('python -c "import sys;print(sys.executable)" 2^>nul') do set "PY=%%p"
 if defined PY goto use_python
 echo.
+if exist "%BZIP%" (
+    echo No installed Python found. Using the one that comes with this toolbox.
+    goto bundled
+)
 echo No installed Python found. Try 3 for portable Python, or 4 to type the path.
 goto bad_choice
+
+:bundled
+set "PY=%BPY%"
+if exist "%BPY%" "%BPY%" -c "import encodings, ssl" >nul 2>nul && goto use_python
+if not exist "%BZIP%" (
+    echo [ERROR] File not found: %BZIP%
+    goto bad_choice
+)
+echo.
+echo Unpacking Python 3.11.9 into portable\python311 ...
+if not exist "%BDIR%" mkdir "%BDIR%"
+if exist "%SystemRoot%\System32\tar.exe" "%SystemRoot%\System32\tar.exe" -xf "%BZIP%" -C "%BDIR%" >nul 2>nul
+if not exist "%BPY%" powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory($env:BZIP, $env:BDIR)"
+if not exist "%BPY%" (
+    echo [ERROR] Could not unpack Python. Unzip it by hand into portable\python311 and try again.
+    goto bad_choice
+)
+rem Without the ._pth file it behaves like a normal Python: packages and UTF-8 settings work
+if exist "%BDIR%\python311._pth" del "%BDIR%\python311._pth"
+if exist ".direct_python.txt" del ".direct_python.txt"
+goto use_python
 
 :portable
 echo.
@@ -100,6 +132,9 @@ echo Using: !PY!
 for %%p in ("!PY!") do set "PYDIR=%%~dpp"
 if "!PYDIR:~-1!"=="\" set "PYDIR=!PYDIR:~0,-1!"
 
+rem ---- The bundled Python never needs a .venv (an existing one is left alone)
+if /i "!PY!"=="%BPY%" goto direct
+
 rem ---- Already set up to use this Python directly
 set "DONE_PY="
 if exist ".direct_python.txt" set /p DONE_PY=<".direct_python.txt"
@@ -122,20 +157,32 @@ goto direct
 :check_packages
 fc /b requirements.txt ".venv\requirements.installed" >nul 2>nul
 if %errorlevel% equ 0 goto ready
+if exist "%WHEELS%" (
+    echo Installing packages from portable\wheels. This can take a minute...
+    "%VPY%" -m pip install --disable-pip-version-check --quiet --no-index --find-links "%WHEELS%" -r requirements.txt 2>nul && goto venv_done
+)
 echo Installing packages. This needs internet and can take a few minutes...
 "%VPY%" -m pip install --disable-pip-version-check -r requirements.txt
 if %errorlevel% neq 0 goto pip_failed
+:venv_done
 copy /y requirements.txt ".venv\requirements.installed" >nul
 goto ready
 
 rem ---- Python that cannot make a .venv (e.g. embeddable): install into it directly
 :direct
-echo This Python cannot make its own environment. Using it directly.
+if /i not "!PY!"=="%BPY%" echo This Python cannot make its own environment. Using it directly.
 set "VPY=!PY!"
 set "DONE_PY="
 if exist ".direct_python.txt" set /p DONE_PY=<".direct_python.txt"
 if /i "!DONE_PY!"=="!PY!" (
     fc /b requirements.txt ".direct_requirements.installed" >nul 2>nul && goto ready
+)
+if /i "!PY!"=="%BPY%" if exist "%WHEELS%" (
+    echo Installing packages from portable\wheels. This can take a minute...
+    for %%w in ("%WHEELS%\pip-*.whl") do set "PYTHONPATH=%%~fw"
+    "!PY!" -m pip install --disable-pip-version-check --quiet --no-warn-script-location --no-index --find-links "%WHEELS%" pip -r requirements.txt && goto direct_done
+    set "PYTHONPATH="
+    echo The packages in portable\wheels do not match requirements.txt. Trying the internet...
 )
 "!PY!" -m pip --version >nul 2>nul
 if errorlevel 1 (
@@ -146,6 +193,8 @@ if errorlevel 1 (
 echo Installing packages into this Python. This needs internet and can take a few minutes...
 "!PY!" -m pip install --disable-pip-version-check -r requirements.txt
 if %errorlevel% neq 0 goto pip_failed
+:direct_done
+set "PYTHONPATH="
 copy /y requirements.txt ".direct_requirements.installed" >nul
 (echo !PY!)>".direct_python.txt"
 

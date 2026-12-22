@@ -984,16 +984,28 @@ def api_pick_folder():
         "path = filedialog.askdirectory(title='選擇輸入資料夾')\n"
         "print(path or '')\n"
     )
+    cmd = [sys.executable, "-c", picker_code]
+    if importlib.util.find_spec("tkinter") is None:  # 內附（embeddable）Python 冇 tkinter，改用 Windows 視窗
+        cmd = [
+            "powershell", "-NoProfile", "-STA", "-Command",
+            "[Console]::OutputEncoding = [Text.Encoding]::UTF8; "
+            "Add-Type -AssemblyName System.Windows.Forms; "
+            "$o = New-Object System.Windows.Forms.Form -Property @{TopMost = $true}; "
+            "$d = New-Object System.Windows.Forms.FolderBrowserDialog; "
+            "if ($d.ShowDialog($o) -eq 'OK') { [Console]::Write($d.SelectedPath) }",
+        ]
     try:
         proc = subprocess.run(
-            [sys.executable, "-c", picker_code],
+            cmd,
             capture_output=True,
             text=True,
             encoding="utf-8",
             errors="replace",
             timeout=120,
         )
-        chosen = (proc.stdout or "").strip()
+        chosen = (proc.stdout or "").strip().lstrip("\ufeff")
+        if not chosen and proc.returncode:
+            return jsonify({"ok": False, "error": "無法開啟資料夾視窗，請將檔案放入 workspace/data_in"}), 500
         if not chosen:
             return jsonify({"ok": False, "cancelled": True})
         p = Path(chosen)
