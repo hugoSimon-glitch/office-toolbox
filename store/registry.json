@@ -15853,7 +15853,7 @@
       {
         "name": "cases",
         "flag": "--cases",
-        "label": "--cases — 執行表，欄位：Case ID、Result，可加 Date、Module、Title、Remark（必填）",
+        "label": "--cases — 執行表，欄位：Case ID、Result，可加 Date、Module、Title、Remark、Round（必填）",
         "default": "",
         "placeholder": "必填",
         "is_bool": false
@@ -15862,6 +15862,14 @@
         "name": "defects",
         "flag": "--defects",
         "label": "--defects — 缺陷表，欄位：Defect ID、Severity、Status，可加 Title、Owner、Created",
+        "default": "",
+        "placeholder": "可留空",
+        "is_bool": false
+      },
+      {
+        "name": "round",
+        "flag": "--round",
+        "label": "--round — 只計邊一輪，例如 R2（留空就每個個案計最新一輪；冇 Round 欄就全部計）",
         "default": "",
         "placeholder": "可留空",
         "is_bool": false
@@ -15910,8 +15918,8 @@
     "covers_ids": [
       "n300_py_106"
     ],
-    "usage_doc": "UAT 每日狀態報告產生器 (covers n300_py_106)\n\n由執行表同缺陷表產生一頁 Word 日報，包括完成率、通過率、阻塞事項同明日計劃。\n\nInput :\n    --cases      執行表，欄位：Case ID、Result，可加 Date、Module、Title、Remark（必填）\n    --defects    缺陷表，欄位：Defect ID、Severity、Status，可加 Title、Owner、Created\n    --date       報告日期（留空就係今日）\n    --plan       明日計劃，多項用 ; 分隔\n    --project    項目名稱（預設 UAT）\n    --map        欄名同上面唔同時用，例如 --map \"Case ID=個案號碼;Status=結果\"\nOutput:\n    UAT_Daily_日期.docx，一頁式日報\n    原始檔唔會被改動；同名輸出會自動加 (2)。\n\nExample\n    python uat_daily_report.py --cases cases.xlsx\n\nDependencies: pandas, openpyxl, python-docx",
-    "updated_at": "2026-12-22"
+    "usage_doc": "UAT 每日狀態報告產生器 (covers n300_py_106)\n\n由執行表同缺陷表產生一頁 Word 日報，包括完成率、通過率、阻塞事項同明日計劃。\n\nInput :\n    --cases      執行表，欄位：Case ID、Result，可加 Date、Module、Title、Remark、Round（必填）\n    --defects    缺陷表，欄位：Defect ID、Severity、Status，可加 Title、Owner、Created\n    --round      只計邊一輪，例如 R2（留空就每個個案計最新一輪；冇 Round 欄就全部計）\n    --date       報告日期（留空就係今日）\n    --plan       明日計劃，多項用 ; 分隔\n    --project    項目名稱（預設 UAT）\n    --map        欄名同上面唔同時用，例如 --map \"Case ID=個案號碼;Status=結果\"\nOutput:\n    UAT_Daily_日期.docx，一頁式日報\n    原始檔唔會被改動；同名輸出會自動加 (2)。\n\nExample\n    python uat_daily_report.py --cases cases.xlsx\n\nDependencies: pandas, openpyxl, python-docx",
+    "updated_at": "2026-12-24"
   },
   {
     "id": "tool_uat_exit_criteria",
@@ -15932,7 +15940,7 @@
       {
         "name": "cases",
         "flag": "--cases",
-        "label": "--cases — 執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence（必填）",
+        "label": "--cases — 執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence、Round（必填）",
         "default": "",
         "placeholder": "必填",
         "is_bool": false
@@ -15943,6 +15951,14 @@
         "label": "--defects — 缺陷表，欄位：Defect ID、Severity、Status（必填）",
         "default": "",
         "placeholder": "必填",
+        "is_bool": false
+      },
+      {
+        "name": "round",
+        "flag": "--round",
+        "label": "--round — 只計邊一輪，例如 R2（留空就每個個案計最新一輪；冇 Round 欄就全部計）",
+        "default": "",
+        "placeholder": "可留空",
         "is_bool": false
       },
       {
@@ -16013,8 +16029,8 @@
     "covers_ids": [
       "n300_py_107"
     ],
-    "usage_doc": "UAT 完成準則 (Exit Criteria) 評估 (covers n300_py_107)\n\n按設定門檻檢查執行率、通過率同嚴重缺陷，逐項顯示符合或未符合同證據位置。\n\nInput :\n    --cases      執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence（必填）\n    --defects    缺陷表，欄位：Defect ID、Severity、Status（必填）\n    --min-exec   最低執行率（百分比）（預設 100）\n    --min-pass   最低通過率（通過 ÷ 已執行，百分比）（預設 95）\n    --max-critical 最多幾多張未關閉 Critical（預設 0）\n    --max-high   最多幾多張未關閉 High（預設 0）\n    --max-medium 最多幾多張未關閉 Medium（預設 10）\n    --must       必須全部通過嘅優先級（預設 P1;Must;必測;High）\n    --map        欄名同上面唔同時用，例如 --map \"Case ID=個案號碼;Status=結果\"\nOutput:\n    UAT_Exit_Criteria.xlsx，工作表：Criteria、Open Items、By Module\n    原始檔唔會被改動；同名輸出會自動加 (2)。\n\nExample\n    python uat_exit_criteria.py --cases cases.xlsx --defects defects.xlsx\n\nDependencies: pandas, openpyxl",
-    "updated_at": "2026-12-22"
+    "usage_doc": "UAT 完成準則 (Exit Criteria) 評估 (covers n300_py_107)\n\n按設定門檻檢查執行率、通過率同嚴重缺陷，逐項顯示符合或未符合同證據位置。\n\nInput :\n    --cases      執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence、Round（必填）\n    --defects    缺陷表，欄位：Defect ID、Severity、Status（必填）\n    --round      只計邊一輪，例如 R2（留空就每個個案計最新一輪；冇 Round 欄就全部計）\n    --min-exec   最低執行率（百分比）（預設 100）\n    --min-pass   最低通過率（通過 ÷ 已執行，百分比）（預設 95）\n    --max-critical 最多幾多張未關閉 Critical（預設 0）\n    --max-high   最多幾多張未關閉 High（預設 0）\n    --max-medium 最多幾多張未關閉 Medium（預設 10）\n    --must       必須全部通過嘅優先級（預設 P1;Must;必測;High）\n    --map        欄名同上面唔同時用，例如 --map \"Case ID=個案號碼;Status=結果\"\nOutput:\n    UAT_Exit_Criteria.xlsx，工作表：Criteria、Open Items、By Module\n    原始檔唔會被改動；同名輸出會自動加 (2)。\n\nExample\n    python uat_exit_criteria.py --cases cases.xlsx --defects defects.xlsx\n\nDependencies: pandas, openpyxl",
+    "updated_at": "2026-12-24"
   },
   {
     "id": "tool_uat_entry_criteria",

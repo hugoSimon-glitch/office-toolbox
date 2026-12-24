@@ -618,3 +618,5 @@ body {
 .uat-stage small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
 .uat-stage:hover { border-color: #93c5fd; }
 .uat-stage.active { border-color: var(--primary); background: #eff6ff; }
+
+.project-warning { margin-top: 6px; padding: 6px 8px; border-radius: 6px; background: #7f1d1d; color: #fff; font-size: 11.5px; line-height: 1.45; overflow-wrap: anywhere; }

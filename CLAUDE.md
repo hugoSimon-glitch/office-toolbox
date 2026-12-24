@@ -40,6 +40,7 @@
 2. 每個欄位：欄名（按位置讀就加 `col` 欄位字母）、必填定可選、亦認得嘅欄名（`aliases`）、改欄名參數（`option`）。
 3. `need`：`must` / `optional` / `either`（同其他來源揀一樣）；工具自動建立嘅表加 `auto: true`。
 4. `remap`：欄名或者工作表名唔同時點改。
+5. 工具會讀埋子資料夾就加 `recursive: true`；填咗另一個參數就唔使嘅表加 `unless: "--參數"`。
 
 檔案好大，搜尋相近工具照格式加，唔好成份讀。改完一定要行 `python tests/check_tool_specs.py`；回覆用戶時亦要列出工作表名同欄位對照。
 

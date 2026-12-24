@@ -311,7 +311,7 @@ Private Function Find_Sources(ByVal c As Range, ByRef src() As TSource) As Long
     ReDim src(1 To toks.Count)
     For i = 1 To toks.Count
         note = ""
-        Set t = Resolve(toks(i), c, note)
+        Set t = Resolve(Full_Token(toks(i), c), c, note)
         If Not t Is Nothing Or Len(note) > 0 Then ' neither = a LET / LAMBDA variable
             n = n + 1
             src(n).Token = toks(i) & IIf(Right$(toks(i), 1) = "(", "...)", "")
@@ -356,8 +356,20 @@ Private Function Resolve(ByVal tok As String, ByVal c As Range, ByRef note As St
         note = "Could not be opened"
     Else
         def = Name_Def(tok, c)
-        If Len(def) > 0 Then note = "Name, defined as " & Short(def, 60)
+        If Len(def) > 0 Then
+            note = "Name, defined as " & Short(def, 60)
+        ElseIf InStr(tok, "[") > 0 Then
+            note = "Table reference that could not be read: check it by hand"
+        End If
     End If
+End Function
+
+Private Function Full_Token(ByVal tok As String, ByVal c As Range) As String
+    ' Inside a table Excel leaves the table name out: [@Amount] = Table1[@Amount]
+    Full_Token = tok
+    If Left$(tok, 1) <> "[" Then Exit Function
+    If End_Bracket(tok, 1) < Len(tok) Then Exit Function ' [Book.xlsx]Sheet1!A1
+    If Not c.ListObject Is Nothing Then Full_Token = c.ListObject.Name & tok
 End Function
 
 Private Function Name_Def(ByVal tok As String, ByVal c As Range) As String
@@ -400,7 +412,7 @@ End Function
 Private Function Ref_Tokens(ByVal f As String) As Collection
     ' Splits a formula into possible references: skips text, numbers and function
     ' names, keeps 'quoted sheets' and [brackets] whole
-    Dim out As New Collection, i As Long, j As Long, ch As String, cur As String, delims As String
+    Dim out As New Collection, i As Long, j As Long, ch As String, cur As String, delims As String, fn As String
     delims = " +-*/^&=<>(),;{}%@" & vbCr & vbLf & vbTab
     f = f & " "
     i = 1
@@ -426,7 +438,8 @@ Private Function Ref_Tokens(ByVal f As String) As Collection
             End If
         ElseIf InStr(delims, ch) > 0 Then
             If ch = "(" And Len(cur) > 0 Then
-                If UCase$(cur) = "INDIRECT" Or UCase$(cur) = "OFFSET" Then Add_Token out, UCase$(cur) & "("
+                fn = UCase$(Mid$(cur, InStrRev(cur, ":") + 1)) ' A1:OFFSET( = OFFSET
+                If fn = "INDIRECT" Or fn = "OFFSET" Then Add_Token out, fn & "("
                 If InStr(cur, ":") > 1 Then Add_Token out, Left$(cur, InStrRev(cur, ":") - 1) ' A1:INDEX(...)
             Else
                 Add_Token out, cur

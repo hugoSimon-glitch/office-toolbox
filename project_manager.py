@@ -9,7 +9,7 @@ import re
 from datetime import datetime
 from pathlib import Path
 
-from json_store import read_json, write_json
+from json_store import JsonDataError, read_json, write_json
 
 BASE_DIR = Path(__file__).resolve().parent
 PROJECTS_DIR = BASE_DIR / "workspace" / "projects"
@@ -25,13 +25,25 @@ def _load() -> dict:
     return {"items": data.get("items", []), "default": data.get("default", {})}
 
 
+def load_error() -> str:
+    """項目清單損壞嘅訊息；正常就係空白。"""
+    try:
+        _load()
+    except JsonDataError as e:
+        return str(e)
+    return ""
+
+
 def list_projects() -> list[dict]:
-    data = _load()
+    """清單損壞時只剩「預設」；所有寫入都會用 _load 報錯，唔會覆寫個檔。"""
+    data = {"items": [], "default": {}} if load_error() else _load()
     first = {"id": DEFAULT_ID, "name": "預設（共用資料夾）", "type": "other", "uat": data["default"].get("uat", {})}
     return [first, *data["items"]]
 
 
 def get_project(pid: str):
+    if pid != DEFAULT_ID:
+        _load()  # 執行期間先損壞就要報錯，唔可以靜靜雞當項目唔存在
     return next((p for p in list_projects() if p["id"] == pid), None)
 
 

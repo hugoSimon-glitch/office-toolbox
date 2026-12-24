@@ -4,8 +4,9 @@
 按設定門檻檢查執行率、通過率同嚴重缺陷，逐項顯示符合或未符合同證據位置。
 
 Input :
-    --cases      執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence（必填）
+    --cases      執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence、Round（必填）
     --defects    缺陷表，欄位：Defect ID、Severity、Status（必填）
+    --round      只計邊一輪，例如 R2（留空就每個個案計最新一輪；冇 Round 欄就全部計）
     --min-exec   最低執行率（百分比）（預設 100）
     --min-pass   最低通過率（通過 ÷ 已執行，百分比）（預設 95）
     --max-critical 最多幾多張未關閉 Critical（預設 0）
@@ -188,14 +189,33 @@ def severity(v):
     return txt(v) or "（空白）"
 
 
+def pick_round(df, want):
+    """回傳（要計嘅個案, 說明）。同 UAT 主頁一樣：揀咗輪次就只計嗰輪，否則每個個案只計最新一輪。"""
+    r = key(df["Round"])
+    if want:
+        hit = df[r.str.casefold() == want.strip().casefold()]
+        if hit.empty:
+            fail(f"執行表冇輪次「{want}」，現有：{'、'.join(sorted(set(r) - {''})) or '冇 Round 欄或者全部空白'}")
+        return hit.reset_index(drop=True), f"輪次 {want}"
+    if (r == "").all():
+        return df, ""
+    def order(x):
+        n = re.search(r"\d+", x)
+        return (int(n.group()) if n else -1, x)
+    ranked = df.assign(_r=r.map(order), _id=key(df["Case ID"])).sort_values("_r", kind="stable")
+    old = ranked["_id"].ne("") & ranked.duplicated("_id", keep="last")
+    return df.loc[sorted(ranked.index[~old])].reset_index(drop=True), "每個個案最新一輪"
+
+
 def run(a):
-    c, d = read(a.cases, "Case ID,Result,Priority?,Module?,Evidence?"), read(a.defects, "Defect ID,Severity,Status")
+    c, d = read(a.cases, "Case ID,Result,Priority?,Module?,Evidence?,Round?"), read(a.defects, "Defect ID,Severity,Status")
     if c.empty:
         fail("執行表冇個案")
+    c, scope = pick_round(c, a.round)
     c["v"], d["s"] = c["Result"].map(verdict), d["Severity"].map(severity)
     n, run, ok = len(c), int((c["v"] != "未執行").sum()), int((c["v"] == "通過").sum())
     op = d[~d["Status"].map(is_closed)]
-    sev, R, src = collections.Counter(op["s"]), [], Path(a.cases).name
+    sev, R, src = collections.Counter(op["s"]), [], Path(a.cases).name + (f"（{scope}）" if scope else "")
     def add(name, want, got, good, where):
         R.append({"準則": name, "門檻": want, "實際": got, "結果": "符合" if good else "❌ 未符合", "證據位置": where})
     ex, ps = run / n * 100, ok / run * 100 if run else 0
@@ -218,15 +238,17 @@ def run(a):
     g = pd.crosstab(key(c["Module"]).replace("", "（空白）"), c["v"]).rename_axis("Module").reset_index()
     p = save({"Criteria": R, "Open Items": I or [{"結果": "冇"}], "By Module": g}, a.out, a.cases, "UAT_Exit_Criteria.xlsx")
     bad = [r["準則"] for r in R if r["結果"] != "符合"]
-    print(f"{'✅ 全部準則符合' if not bad else '❌ 未符合：' + '、'.join(bad)} -> {p}\n結果只供參考，最終決定由業務負責人作出。")
+    shown = f"範圍：{scope}（{n} 個個案）。" if scope else ""
+    print(f"{'✅ 全部準則符合' if not bad else '❌ 未符合：' + '、'.join(bad)} -> {p}\n{shown}結果只供參考，最終決定由業務負責人作出。")
 
 
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(description='UAT 完成準則 (Exit Criteria) 評估')
-    ap.add_argument("--cases", help='執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence（必填）')
+    ap.add_argument("--cases", help='執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence、Round（必填）')
     ap.add_argument("--defects", help='缺陷表，欄位：Defect ID、Severity、Status（必填）')
+    ap.add_argument("--round", default="", help="只計邊一輪，例如 R2（留空就每個個案計最新一輪；冇 Round 欄就全部計）")
     ap.add_argument("--min-exec", default='100', help='最低執行率（百分比）')
     ap.add_argument("--min-pass", default='95', help='最低通過率（通過 ÷ 已執行，百分比）')
     ap.add_argument("--max-critical", default='0', help='最多幾多張未關閉 Critical')

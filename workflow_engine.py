@@ -7,6 +7,7 @@
     {{cases}}          流程開頭填嘅共用檔案（inputs 嘅 key）
     {{step1|cases}}    第 1 步冇執行（略過）就用共用檔案
     {{data_out}} / {{data_in}} / {{project}}   輸出夾 / 輸入夾 / 項目名
+    {{map}} / {{round}}   UAT 頁儲存咗嘅欄名對照 / 輪次
 用戶填過嘅值存喺 workspace/workflow_values.json（可能有客戶檔名，唔會上傳 GitHub），密碼唔會儲存。
 """
 import fnmatch
@@ -105,7 +106,7 @@ UAT_WORKFLOWS = [
         ],
         "steps": [
             _py("uat_env_health.py", "環境健康檢查", {"urls": "{{urls}}"}, True),
-            _py("uat_account_ready.py", "帳戶準備檢查", {"cases": "{{cases}}", "accounts": "{{accounts}}"}, True),
+            _py("uat_account_ready.py", "帳戶準備檢查", {"cases": "{{cases}}", "accounts": "{{accounts}}", "map": "{{map}}"}, True),
             _py("uat_data_precheck.py", "測試資料預檢", {"cases": "{{data_refs}}", "master": "{{master}}"}, True),
             _py("training_check.py", "培訓資格核對", {"training": "{{training}}", "testers": "{{testers}}"}, True),
             _py("uat_entry_criteria.py", "開始準則檢查", {"checklist": "{{checklist}}"}, True),
@@ -123,11 +124,13 @@ UAT_WORKFLOWS = [
             _in("evidence", "證據資料夾（留空就略過證據檢查）", "folder", False, "evidence"),
         ],
         "steps": [
-            _py("uat_merge_results.py", "合併測試員結果", {"master": "{{cases}}", "folder": "{{results}}"}, True),
-            _py("defect_missing_for_fails.py", "失敗個案未開缺陷檢查", {"cases": "{{step1|cases}}", "defects": "{{defects}}"}),
-            _py("defect_aging_sla.py", "缺陷帳齡與 SLA", {"defects": "{{defects}}"}),
-            _py("uat_evidence_gaps.py", "證據缺漏檢查", {"cases": "{{step1|cases}}", "folder": "{{evidence}}"}, True),
-            _py("uat_daily_report.py", "UAT 日報 (Word)", {"cases": "{{step1|cases}}", "defects": "{{defects}}", "project": "{{project}}"}),
+            _py("uat_merge_results.py", "合併測試員結果", {"master": "{{cases}}", "folder": "{{results}}", "map": "{{map}}"}, True),
+            _py("defect_missing_for_fails.py", "失敗個案未開缺陷檢查", {"cases": "{{step1|cases}}", "defects": "{{defects}}", "map": "{{map}}"}),
+            _py("defect_aging_sla.py", "缺陷帳齡與 SLA", {"defects": "{{defects}}", "map": "{{map}}"}),
+            _py("uat_evidence_gaps.py", "證據缺漏檢查", {"cases": "{{step1|cases}}", "folder": "{{evidence}}", "map": "{{map}}"}, True),
+            _py("uat_daily_report.py", "UAT 日報 (Word)", {
+                "cases": "{{step1|cases}}", "defects": "{{defects}}", "project": "{{project}}", "round": "{{round}}", "map": "{{map}}",
+            }),
         ],
     },
     {
@@ -142,10 +145,11 @@ UAT_WORKFLOWS = [
             _in("migration", "遷移核對結果（資料表、結果）", required=False),
         ],
         "steps": [
-            _py("uat_exit_criteria.py", "完成準則評估", {"cases": "{{cases}}", "defects": "{{defects}}"}),
-            _py("defect_known_issues.py", "已知問題清單 (Word)", {"defects": "{{defects}}"}),
+            _py("uat_exit_criteria.py", "完成準則評估", {"cases": "{{cases}}", "defects": "{{defects}}", "round": "{{round}}", "map": "{{map}}"}),
+            _py("defect_known_issues.py", "已知問題清單 (Word)", {"defects": "{{defects}}", "map": "{{map}}"}),
             _py("go_nogo_pack.py", "Go / No-Go 資料包 (Word)", {
                 "criteria": "{{step1}}", "defects": "{{defects}}", "risks": "{{risks}}", "migration": "{{migration}}", "project": "{{project}}",
+                "map": "{{map}}",
             }),
         ],
     },
@@ -166,15 +170,15 @@ def upgrade_saved(workflows: list[dict]) -> list[dict]:
 # ---------- 記住用戶填過嘅值 ----------
 
 def load_values(wf_id: str, project: str) -> dict:
-    rec = read_json(VALUES_PATH, {}).get(wf_id, {})
-    return rec.get("projects", {}).get(project) or rec.get("last") or {}
+    """只攞呢個項目自己填過嘅值；唔可以用其他項目嘅（例如上個月嘅銀行結餘）。"""
+    return read_json(VALUES_PATH, {}).get(wf_id, {}).get("projects", {}).get(project) or {}
 
 
 def save_values(wf_id: str, project: str, values: dict) -> None:
     data = read_json(VALUES_PATH, {})
     rec = data.setdefault(wf_id, {})
     rec.setdefault("projects", {})[project] = values
-    rec["last"] = values
+    rec.pop("last", None)  # 舊版會跨項目帶值，已停用
     write_json(VALUES_PATH, data)
 
 

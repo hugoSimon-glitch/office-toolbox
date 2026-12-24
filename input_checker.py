@@ -65,6 +65,25 @@ def parse_map(text: str) -> dict[str, str]:
     return dict(x.split("=", 1) for x in (text or "").split(";") if "=" in x)
 
 
+def usable_map(text: str, paths: list[Path], spec: dict | None = None) -> str:
+    """淨係留返呢步啱用嘅對照。工具會將同一份對照用喺全部輸入檔，所以：
+    冇檔案有嗰欄就唔傳；另一個檔案已經用緊標準欄名（例如缺陷表嘅 Title），亦唔傳。"""
+    names = {f["name"]: {f["name"], *f.get("aliases", [])} for s in (spec or {}).get("sheets", []) for f in s.get("fields", [])}
+    files = []
+    for p in paths:
+        if p.is_file() and p.suffix.lower() in EXCEL_EXT | TEXT_EXT:
+            try:
+                files.append({c.casefold() for rows in _read_book(p).values() for row in rows for c in row if c})
+            except UnreadableFile:
+                return text  # 讀唔到就照傳，由檢查報錯
+
+    def fits(name, col):
+        standard = {x.casefold() for x in names.get(name, {name})}
+        return any(col in f for f in files) and not any(f & standard and col not in f for f in files)
+
+    return ";".join(f"{k}={v}" for k, v in parse_map(text).items() if fits(k, v.strip().casefold()))
+
+
 def required_flags(code: str, params: list[dict]) -> list[str]:
     """程式碼入面標明必填嘅參數。"""
     out = []
@@ -234,6 +253,8 @@ class Checker:
             flag = s.get("param")
             if s["kind"] == "none" or not flag or flag not in self.params or s.get("auto"):
                 continue
+            if s.get("unless") and self.value(s["unless"]):  # 例如清單喺另一個檔案
+                continue
             seen.add(flag)
             item = {"param": flag, "name": self.params[flag]["name"], "sheet": s["sheet"], "file": "", "status": "ok", "message": "", "missing": [], "headers": []}
             items.append(item)
@@ -255,14 +276,15 @@ class Checker:
             if path.is_file():
                 self._check_file(s, path, item)
             elif path.is_dir():
-                files = sorted(p for p in path.iterdir() if p.suffix.lower() in EXCEL_EXT | TEXT_EXT and not p.name.startswith("~$"))
+                found = path.rglob("*") if s.get("recursive") else path.iterdir()  # 要同工具本身讀法一樣
+                files = sorted(p for p in found if p.is_file() and p.suffix.lower() in EXCEL_EXT | TEXT_EXT and not p.name.startswith("~$"))
                 if s["kind"] == "folder" and s.get("fields"):
                     if not files:
                         item.update(status="error", message="資料夾入面冇 Excel / CSV")
                     for p in files[:MAX_FOLDER_FILES]:
                         self._check_file(s, p, item)
                         if item["status"] == "error":
-                            item["message"] = f"{p.name}：{item['message']}"
+                            item["message"] = f"{p.relative_to(path).as_posix()}：{item['message']}"
                             break
             elif len(parts) > 1 and all(p.exists() for p in parts):
                 for p in parts:

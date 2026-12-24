@@ -4,8 +4,9 @@
 由執行表同缺陷表產生一頁 Word 日報，包括完成率、通過率、阻塞事項同明日計劃。
 
 Input :
-    --cases      執行表，欄位：Case ID、Result，可加 Date、Module、Title、Remark（必填）
+    --cases      執行表，欄位：Case ID、Result，可加 Date、Module、Title、Remark、Round（必填）
     --defects    缺陷表，欄位：Defect ID、Severity、Status，可加 Title、Owner、Created
+    --round      只計邊一輪，例如 R2（留空就每個個案計最新一輪；冇 Round 欄就全部計）
     --date       報告日期（留空就係今日）
     --plan       明日計劃，多項用 ; 分隔
     --project    項目名稱（預設 UAT）
@@ -178,13 +179,37 @@ def add_table(doc, head, rows):
     return t
 
 
+def pick_round(df, want):
+    """回傳（要計嘅個案, 說明）。同 UAT 主頁一樣：揀咗輪次就只計嗰輪，否則每個個案只計最新一輪。"""
+    r = key(df["Round"])
+    if want:
+        hit = df[r.str.casefold() == want.strip().casefold()]
+        if hit.empty:
+            fail(f"執行表冇輪次「{want}」，現有：{'、'.join(sorted(set(r) - {''})) or '冇 Round 欄或者全部空白'}")
+        return hit.reset_index(drop=True), f"輪次 {want}"
+    if (r == "").all():
+        return df, ""
+    def order(x):
+        n = re.search(r"\d+", x)
+        return (int(n.group()) if n else -1, x)
+    ranked = df.assign(_r=r.map(order), _id=key(df["Case ID"])).sort_values("_r", kind="stable")
+    old = ranked["_id"].ne("") & ranked.duplicated("_id", keep="last")
+    return df.loc[sorted(ranked.index[~old])].reset_index(drop=True), "每個個案最新一輪"
+
+
 def run(a):
-    c, D = read(a.cases, "Case ID,Result,Date?,Module?,Title?,Remark?"), pd.Timestamp(a.date) if a.date else pd.Timestamp.today().normalize()
-    c["v"], n = c["Result"].map(verdict), len(c)
-    k, today = collections.Counter(c["v"]), collections.Counter(c["v"][day(c["Date"]).dt.normalize() == D])
+    c, D = read(a.cases, "Case ID,Result,Date?,Module?,Title?,Remark?,Round?"), pd.Timestamp(a.date) if a.date else pd.Timestamp.today().normalize()
+    c["v"] = c["Result"].map(verdict)
+    everything = c
+    c, scope = pick_round(c, a.round)
+    ran = c if a.round else everything  # 今日執行要計埋今日做過嘅舊輪次
+    n, k = len(c), collections.Counter(c["v"])
+    today = collections.Counter(ran["v"][day(ran["Date"]).dt.normalize() == D])
     run = n - k["未執行"]
     doc = Document()
     doc.add_heading(f"{a.project} UAT 日報　{D:%Y-%m-%d}", 0)
+    if scope:
+        doc.add_paragraph(f"範圍：{scope}")
     judged = k["通過"] + k["失敗"]
     add_table(doc, ["總個案", "已執行", "完成率", "通過", "失敗", "阻塞", "通過率", "今日執行"], [[n, run, f"{run / n:.0%}" if n else "-", k["通過"], k["失敗"], k["阻塞"], f"{k['通過'] / judged:.0%}" if judged else "-", sum(v for x, v in today.items() if x != "未執行")]])
     if (key(c["Module"]) != "").any():
@@ -213,15 +238,17 @@ def run(a):
         doc.add_paragraph(x, style="List Bullet")
     p = out_path(a.out, a.cases, f"UAT_Daily_{D:%Y%m%d}.docx")
     doc.save(p)
-    print(f"✅ 完成率 {run}/{n}，通過 {k['通過']}、失敗 {k['失敗']}、阻塞 {k['阻塞']} -> {p}")
+    shown = f"（{scope}）" if scope else ""
+    print(f"✅ 完成率 {run}/{n}，通過 {k['通過']}、失敗 {k['失敗']}、阻塞 {k['阻塞']}{shown} -> {p}")
 
 
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(description='UAT 每日狀態報告產生器')
-    ap.add_argument("--cases", help='執行表，欄位：Case ID、Result，可加 Date、Module、Title、Remark（必填）')
+    ap.add_argument("--cases", help='執行表，欄位：Case ID、Result，可加 Date、Module、Title、Remark、Round（必填）')
     ap.add_argument("--defects", help='缺陷表，欄位：Defect ID、Severity、Status，可加 Title、Owner、Created')
+    ap.add_argument("--round", default="", help="只計邊一輪，例如 R2（留空就每個個案計最新一輪；冇 Round 欄就全部計）")
     ap.add_argument("--date", help='報告日期（留空就係今日）')
     ap.add_argument("--plan", help='明日計劃，多項用 ; 分隔')
     ap.add_argument("--project", default='UAT', help='項目名稱')

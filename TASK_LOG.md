@@ -2,6 +2,7 @@
 
 > 每次由 Claude 或 Gemini（包括 Antigravity）完成重要改動，於最頂加 1-2 行，方便下一個 AI 快速接手。
 
+- **2026-12-24** [Claude] Code review 11 項全部修好：工作流唔再跨項目帶值；UAT 流程跟 UAT 頁嘅檔案 / 欄名對照 / 輪次（`{{map}}`、`{{round}}`）；`uat_exit_criteria`、`uat_daily_report` 加 `--round`，預設每個個案只計最新一輪；工作流執行期間停用會改動輸出夾嘅功能（`TOUCH_OUTPUTS`，新功能會寫輸出夾就要加入）；`tool_specs.json` 新增 `recursive`（連子資料夾檢查）同 `unless`（填咗另一參數就唔使）；`projects.json` 損壞都開到；`mod_Formula_Trace` 認得 `A1:OFFSET(...)` 同 `[@欄]`（真 Excel 測過）。測試 67 + 67 項通過。
 - **2026-12-22** [Gemini] 應要求移除離線 HTML 版：刪除 `build_offline.py`、`workspace/data_out/Office_Toolbox_Offline.html` 及對應 `__pycache__` 檔（保留 `workspace/backups/` 內舊備份）。
 
 - **2026-12-22** [Claude] 新增 2 個 VBA 模組（共 264）：`mod_Macro_Menu`（右鍵「My Macros」+ Ctrl+Shift+M；Excel 2013 起每個視窗有自己嘅右鍵選單，所以用 `Application.OnWindow` 補返）、`mod_Formula_Trace`（逐層追公式來源、返回、輸出來源樹；自己拆公式，唔用 `Precedents`，所以跨表都追到）。用 LibreOffice VBA 模式測過編譯同追蹤邏輯，右鍵選單要喺真 Excel 先試到。

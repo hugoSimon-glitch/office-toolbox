@@ -28,7 +28,7 @@ from backup_manager import BackupError, build_backup, restore_backup
 from batch_importer import attach_idea_matches, parse_markdown_batch, parse_uploaded_file
 from data_masker import mask_table_file
 from formula_analyzer import analyze_formula, autofix_formula, list_formula_templates
-from input_checker import Checker, build_samples, has_sample, required_flags, zip_samples
+from input_checker import Checker, build_samples, has_sample, required_flags, usable_map, zip_samples
 from json_store import JsonDataError, read_json, write_json
 import project_manager as projects
 import uat_dashboard
@@ -80,6 +80,8 @@ def load_config():
     return default
 
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(errors="replace")  # 繁中 Windows（cp950）印唔到部分廣東話字，唔好因此開唔到
 CONFIG = load_config()
 STORE_DIR = BASE_DIR / CONFIG["store_dir"]
 REGISTRY_PATH = STORE_DIR / "registry.json"
@@ -87,7 +89,9 @@ DRAFTS_DIR = BASE_DIR / CONFIG["drafts_dir"]
 DATA_IN_DIR = BASE_DIR / CONFIG["data_in_dir"]
 DATA_OUT_DIR = BASE_DIR / CONFIG["data_out_dir"]
 ACTIVE_PROJECT = projects.DEFAULT_ID
-if projects.get_project(CONFIG.get("active_project", "")) and CONFIG["active_project"] != projects.DEFAULT_ID:
+if projects.load_error():  # 清單損壞都要開到工具箱；介面會顯示警告，亦唔會覆寫個檔
+    print(f"[警告] {projects.load_error()}\n[警告] 暫時用「預設」項目。")
+elif projects.get_project(CONFIG.get("active_project", "")) and CONFIG["active_project"] != projects.DEFAULT_ID:
     ACTIVE_PROJECT = CONFIG["active_project"]
     DATA_IN_DIR, DATA_OUT_DIR = projects.project_dirs(ACTIVE_PROJECT)
 SUGGEST_DIR = BASE_DIR / CONFIG["suggest_dir"]
@@ -138,6 +142,20 @@ def block_foreign_requests():
         foreign_origin = origin is not None and origin != f"{request.scheme}://{request.host}"
         if foreign_origin or request.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site"):
             return jsonify({"ok": False, "error": "已擋住來自其他網站嘅請求"}), 403
+    return None
+
+
+# 會寫入或者刪除輸出夾檔案嘅功能：工作流靠比較輸出夾搵每步嘅結果，執行期間要停用
+TOUCH_OUTPUTS = {
+    "api_draft_run", "api_clear_data_out", "api_files_delete", "api_mask_file", "api_docs_single_tool", "api_docs_single_vba", "api_docs_hub_manual",
+    "api_docs_generate",
+}
+
+
+@app.before_request
+def protect_running_workflow():
+    if request.endpoint in TOUCH_OUTPUTS and (request.method != "GET" or request.args.get("save") == "1") and flows.active_run():
+        return jsonify({"ok": False, "error": "有工作流執行緊，請等佢完成先再試"}), 409
     return None
 
 
@@ -1157,6 +1175,7 @@ def projects_state() -> dict:
         "types": [{"id": k, "label": v} for k, v in projects.TYPES.items()],
         "data_in": str(DATA_IN_DIR),
         "data_out": str(DATA_OUT_DIR),
+        "warning": projects.load_error(),
     }
 
 
@@ -2661,7 +2680,8 @@ def api_workflow_form(wf_id):
         return jsonify({"ok": False, "error": "搵唔到呢個流程"}), 404
     saved = flows.load_values(wf_id, ACTIVE_PROJECT)
     uat = projects.get_project(ACTIVE_PROJECT).get("uat", {})
-    inputs = [{**i, "value": saved.get("inputs", {}).get(i["key"]) or uat.get(i.get("uat") or "", "")} for i in wf.get("inputs", [])]
+    # UAT 頁揀咗嘅檔案優先，否則轉咗新檔之後仍然會用返上次嘅舊檔
+    inputs = [{**i, "value": uat.get(i.get("uat") or "") or saved.get("inputs", {}).get(i["key"], "")} for i in wf.get("inputs", [])]
     steps = []
     for no, st in enumerate(wf["steps"], 1):
         item = {k: st.get(k) for k in ("kind", "title", "exists", "resolved_id")} | {"no": no, "optional": bool(st.get("optional")), "params": []}
@@ -2674,7 +2694,9 @@ def api_workflow_form(wf_id):
             must = required_flags(code, params)
             files = input_flags(script_path.stem)
             must += [s.get("param") for s in (get_spec("py", script_path.stem) or {"sheets": []})["sheets"] if s.get("need") == "must"]
-            preset = {**st.get("params", {}), **old.get("params", {})}
+            base = st.get("params", {})
+            # 舊紀錄嘅空白唔可以蓋過 UAT 頁嘅欄名對照同輪次
+            preset = {**base, **{k: v for k, v in old.get("params", {}).items() if v or base.get(k) not in ("{{map}}", "{{round}}")}}
             item["params"] = [{
                 "name": p["name"], "flag": p.get("flag"), "label": p.get("label"), "is_bool": bool(p.get("is_bool")),
                 "default": p.get("default") or "", "secret": bool(SECRET_FLAG.search(p["name"])),
@@ -2704,6 +2726,7 @@ def api_workflow_run(wf_id):
     inputs = {
         **user_inputs, "data_in": str(DATA_IN_DIR), "data_out": str(DATA_OUT_DIR),
         "project": project["name"] if ACTIVE_PROJECT != projects.DEFAULT_ID else "UAT",
+        "map": project.get("uat", {}).get("map", ""), "round": project.get("uat", {}).get("round", ""),
     }
     stop_on_error = bool(data.get("stop_on_error", True))
     problems, steps, remember = [], [], {}
@@ -2742,6 +2765,10 @@ def api_workflow_run(wf_id):
             preview[name], wait = flows.preview_ref(value, inputs)
             if wait:
                 linked.append(flags.get(name))
+        if params.get("map") == "{{map}}":  # 對照係成個項目共用；呢步啲檔案冇嘅欄就唔好傳
+            code, files = script_path.read_text(encoding="utf-8", errors="replace"), input_flags(script_path.stem)
+            paths = [Path(resolve_input_arg(f, str(preview[n]), DATA_IN_DIR, code, files)) for n, f in flags.items() if f in files and preview.get(n)]
+            params["map"] = preview["map"] = usable_map(inputs["map"], paths, get_spec("py", script_path.stem))
         for item in check_tool_inputs(tool, script_path, preview, linked=linked)["items"]:
             asked = flows.empty_inputs({"x": params.get(item["name"])}, user_inputs)  # 上面「共用檔案」已經講咗未填
             told = item["message"].startswith("搵唔到") and any(p["message"].endswith(item["message"]) for p in problems)

@@ -2,7 +2,7 @@
 
 - **檔案路徑**：`store/excel/uat_exit_criteria.py`
 - **分類**：📊 Excel / 對數
-- **規模**：247 行 · 12686 bytes · 更新時間 `2026-12-22 11:10`
+- **規模**：269 行 · 14024 bytes · 更新時間 `2026-12-24 18:28`
 - **狀態**：✅ 語法正常
 
 ## 呢個 Python 做緊咩？
@@ -14,8 +14,9 @@
 > 按設定門檻檢查執行率、通過率同嚴重缺陷，逐項顯示符合或未符合同證據位置。
 > 
 > Input :
->     --cases      執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence（必填）
+>     --cases      執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence、Round（必填）
 >     --defects    缺陷表，欄位：Defect ID、Severity、Status（必填）
+>     --round      只計邊一輪，例如 R2（留空就每個個案計最新一輪；冇 Round 欄就全部計）
 >     --min-exec   最低執行率（百分比）（預設 100）
 >     --min-pass   最低通過率（通過 ÷ 已執行，百分比）（預設 95）
 >     --max-critical 最多幾多張未關閉 Critical（預設 0）
@@ -40,7 +41,7 @@
 ## 要準備嘅工作表同欄位對照
 
 **1. 第一張工作表（名稱任意）**（參數 `--cases`，必須）
-- 執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence
+- 執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence、Round；有 Round 就每個個案只計最新一輪，或者用 --round 揀
 
 | 欄位 | 必填 | 亦認得 / 改欄名參數 |
 | --- | --- | --- |
@@ -49,6 +50,7 @@
 | Priority | 可選 | 優先級、優先次序 |
 | Module | 可選 | 模組、功能模組 |
 | Evidence | 可選 | - |
+| Round | 可選 | 輪次、Cycle |
 
 **2. 第一張工作表（名稱任意）**（參數 `--defects`，必須）
 - 缺陷表，欄位：Defect ID、Severity、Status
@@ -78,8 +80,9 @@
 ## 可用參數（CLI Arguments）
 | 參數 | 預設值 | 說明 |
 | --- | --- | --- |
-| `--cases` | `-` | 執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence（必填） |
+| `--cases` | `-` | 執行表，欄位：Case ID、Result，可加 Priority、Module、Evidence、Round（必填） |
 | `--defects` | `-` | 缺陷表，欄位：Defect ID、Severity、Status（必填） |
+| `--round` | `-` | 只計邊一輪，例如 R2（留空就每個個案計最新一輪；冇 Round 欄就全部計） |
 | `--min-exec` | `100` | 最低執行率（百分比） |
 | `--min-pass` | `95` | 最低通過率（通過 ÷ 已執行，百分比） |
 | `--max-critical` | `0` | 最多幾多張未關閉 Critical |
@@ -90,18 +93,19 @@
 | `--out` | `-` | 輸出檔名（留空自動命名） |
 
 ## 程式結構
-- 函式 `def fail(msg)`（第 48 行）
-- 函式 `def txt(v)`（第 53 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
-- 函式 `def read(path, cols, sheet, header)`（第 62 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
-- 函式 `def key(series)`（第 105 行）
-- 函式 `def many(v)`（第 109 行） — 將 A;B,C 或者換行分隔文字拆成清單。
-- 函式 `def out_path(out, src, name)`（第 114 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
-- 函式 `def save(sheets, out, src, name, widths)`（第 126 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
-- 函式 `def verdict(v)`（第 166 行） — 將各種寫法嘅測試結果統一做：通過、失敗、阻塞、未執行。
-- 函式 `def is_closed(v)`（第 178 行）
-- 函式 `def severity(v)`（第 182 行） — 嚴重程度統一做 Critical、High、Medium、Low。
-- 函式 `def run(a)`（第 191 行）
-- 函式 `def main()`（第 224 行）
+- 函式 `def fail(msg)`（第 49 行）
+- 函式 `def txt(v)`（第 54 行） — 儲存格轉文字：空白變空字串，1.0 變 1。
+- 函式 `def read(path, cols, sheet, header)`（第 63 行） — 讀 Excel / CSV。cols 列明需要嘅欄（尾加 ? 代表可以冇），欄名唔同可以用 --map 對照。
+- 函式 `def key(series)`（第 106 行）
+- 函式 `def many(v)`（第 110 行） — 將 A;B,C 或者換行分隔文字拆成清單。
+- 函式 `def out_path(out, src, name)`（第 115 行） — 輸出位置：--out，否則工具箱輸出夾，否則輸入檔隔離；同名會加 (2)，唔會覆寫。
+- 函式 `def save(sheets, out, src, name, widths)`（第 127 行） — 寫 Excel：粗體標題、凍結首列、自動欄寬、❌ / ⚠ 標色；以 = 開頭嘅文字唔會變公式。
+- 函式 `def verdict(v)`（第 167 行） — 將各種寫法嘅測試結果統一做：通過、失敗、阻塞、未執行。
+- 函式 `def is_closed(v)`（第 179 行）
+- 函式 `def severity(v)`（第 183 行） — 嚴重程度統一做 Critical、High、Medium、Low。
+- 函式 `def pick_round(df, want)`（第 192 行） — 回傳（要計嘅個案, 說明）。同 UAT 主頁一樣：揀咗輪次就只計嗰輪，否則每個個案只計最新一輪。
+- 函式 `def run(a)`（第 210 行）
+- 函式 `def main()`（第 245 行）
 
 ## 執行方式
 ```powershell

@@ -330,7 +330,7 @@ async function clearDataOut() {
     toast(`已清理 ${data.removed} 個暫存檔`);
     loadFiles();
     loadOverview();
-  }
+  } else toast(data.error || "清理失敗");
 }
 
 async function loadOverview() {
@@ -3471,6 +3471,9 @@ function activeProjectName() {
 function applyProjects(data) {
   if (!data || !data.ok) return;
   _projects = data;
+  const warn = document.getElementById("project-warning");
+  warn.textContent = data.warning ? `⚠ 項目清單讀唔到，暫時用「預設」資料夾。${data.warning}` : "";
+  warn.classList.toggle("hidden", !data.warning);
   const icon = (t) => (data.types.find((x) => x.id === t) || { label: "📁" }).label.split(" ")[0];
   document.getElementById("project-select").innerHTML = data.projects
     .map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === data.active ? "selected" : ""}>${icon(p.type)} ${escapeHtml(p.name)}</option>`)
